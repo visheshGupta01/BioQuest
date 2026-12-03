@@ -81,7 +81,7 @@ function Overview({ onOpen }) {
           ].map(([id, title, desc, tag]) => <button className="cms-content-row" key={id} onClick={() => onOpen(id)}><span className="cms-row-icon">{id === "hero" ? "⌂" : id === "about" ? "▤" : id === "contact" ? "⌖" : "⌕"}</span><span className="cms-row-copy"><strong>{title}</strong><small>{desc}</small></span><span className="cms-row-tag">{tag}</span><span className="cms-row-arrow">→</span></button>)}
         </div>
       </section>
-      <div className="cms-note"><strong>Setup status</strong><p>This is the CMS interface foundation. MongoDB persistence, admin authentication and live publishing will be connected after the Atlas project and credentials are configured.</p></div>
+      <div className="cms-note"><strong>Setup status</strong><p>MongoDB connection, content model and a protected content API are now scaffolded. The admin login and editor-to-database publishing flow still need to be completed before this CMS can manage the live website.</p></div>
     </>
   );
 }
@@ -123,7 +123,7 @@ export default function AdminDashboard() {
         <div className="cms-page">
           {active === "overview" ? <Overview onOpen={setActive} /> : (
             <>
-              <div className="cms-page-heading"><div><span className="cms-kicker">CONTENT EDITOR</span><h1>{currentTitle?.[0]}</h1><p>{currentTitle?.[1]}</p></div><div className="cms-editor-actions"><span className={saved ? "cms-save-state saved" : "cms-save-state"}>{saved ? "✓ Changes saved locally" : "● Unsaved changes"}</span><button className="cms-button secondary" onClick={() => { setContent(initialContent); setSaved(false); }}>Reset</button><button className="cms-button primary" onClick={() => setSaved(true)}>Save changes</button></div></div>
+              <div className="cms-page-heading"><div><span className="cms-kicker">CONTENT EDITOR</span><h1>{currentTitle?.[0]}</h1><p>{currentTitle?.[1]}</p></div><div className="cms-editor-actions"><span className={saved ? "cms-save-state saved" : "cms-save-state"}>{saved ? "✓ Changes saved locally" : "● Unsaved changes"}</span><button className="cms-button secondary" onClick={() => { setContent(initialContent); setSaved(false); }}>Reset</button><button className="cms-button primary" onClick={() => setSaved(true)}>Save local preview</button></div></div>
               <div className="cms-editor-layout">
                 <section className="cms-panel cms-editor-panel">
                   <div className="cms-panel-heading"><div><h2>Content fields</h2><p>Changes are held in this editor preview for now.</p></div><span className="cms-soft-tag">DRAFT</span></div>
