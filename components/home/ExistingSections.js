@@ -1,8 +1,17 @@
 "use client";
+import { useEffect } from "react";
 import AboutCarousel from "./AboutCarousel";
 import ServicesBento from "./ServicesBento";
 import HealthPackages from "./HealthPackages";
-export default function ExistingSections(){return <>        <AboutCarousel />
+export default function ExistingSections(){
+  useEffect(() => {
+    const packageName = new URLSearchParams(window.location.search).get("package");
+    if (packageName) {
+      const select = document.getElementById("package-select");
+      if (select) select.value = packageName;
+    }
+  }, []);
+  return <>        <AboutCarousel />
         <ServicesBento />
         <HealthPackages />
         <section className="pale" id="collection">
