@@ -39,14 +39,14 @@ function PackageCard({ item, index, revealed }) {
     if (select) select.value = item.name;
     const bookingSection = document.getElementById("book");
     if (bookingSection) bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    else window.location.href = \`/?package=\${encodeURIComponent(item.name)}#book\`;
+    else window.location.href = `/?package=${encodeURIComponent(item.name)}#book`;
   };
 
   return (
     <article
       ref={cardRef}
-      className={\`health-package-card \${revealed ? "is-revealed" : ""}\`}
-      style={{ "--card-index": index, "--tilt-x": \`\${tilt.x}deg\`, "--tilt-y": \`\${tilt.y}deg\` }}
+      className={`health-package-card ${revealed ? "is-revealed" : ""}`}
+      style={{ "--card-index": index, "--tilt-x": `${tilt.x}deg`, "--tilt-y": `${tilt.y}deg` }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
     >
@@ -86,7 +86,7 @@ export default function HealthPackages({ showMoreLink = true }) {
   }, []);
 
   return (
-    <section ref={sectionRef} id="packages" className={\`health-packages-section \${revealed ? "is-visible" : ""}\`}>
+    <section ref={sectionRef} id="packages" className={`health-packages-section ${revealed ? "is-visible" : ""}`}>
       <div className="container">
         <div className="health-packages-heading">
           <span className="eyebrow">Preventive care, made simple</span>
