@@ -67,6 +67,8 @@ export async function POST(request) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return jsonError("Invalid request body.");
   if (JSON.stringify(body).length > 12000) return jsonError("Request is too large.", 413);
 
+  if (!["customer", "enquiry", "booking"].includes(body.type)) return jsonError("Unsupported CRM record type.");
+
   try {
     await connectToDatabase();
     const contact = validContact(body);
@@ -131,30 +133,33 @@ export async function PATCH(request) {
     const record = await Model.findById(body.id);
     if (!record) return jsonError("Record not found.", 404);
 
-    if (typeof body.status === "string") {
-      const allowed = isEnquiry
-        ? ["new", "contacted", "follow_up", "converted", "closed"]
-        : ["requested", "confirmed", "completed", "cancelled", "no_show"];
-      if (!allowed.includes(body.status)) return jsonError("Invalid status.");
+    const allowed = isEnquiry
+      ? ["new", "contacted", "follow_up", "converted", "closed"]
+      : ["requested", "confirmed", "completed", "cancelled", "no_show"];
+    if (typeof body.status === "string" && !allowed.includes(body.status)) return jsonError("Invalid status.");
+    if (typeof body.note === "string" && !clean(body.note, 1000)) return jsonError("Note cannot be empty.");
+    if (isBooking && body.appointmentAt && Number.isNaN(new Date(body.appointmentAt).getTime())) return jsonError("Invalid appointment date.");
+
+    const activityEntries = [];
+    if (typeof body.status === "string" && body.status !== record.status) {
       record.status = body.status;
-      await logActivity(body.type, record._id, "status_changed", `Status changed to ${body.status}.`, email);
+      activityEntries.push(["status_changed", `Status changed to ${body.status}.`]);
     }
 
     if (typeof body.note === "string") {
-      const note = clean(body.note, 1000);
-      if (!note) return jsonError("Note cannot be empty.");
-      record.notes.push({ body: note, createdBy: email });
-      await logActivity(body.type, record._id, "note_added", "An internal note was added.", email);
+      record.notes.push({ body: clean(body.note, 1000), createdBy: email });
+      activityEntries.push(["note_added", "An internal note was added."]);
     }
 
     if (isBooking && body.appointmentAt) {
-      const date = new Date(body.appointmentAt);
-      if (Number.isNaN(date.getTime())) return jsonError("Invalid appointment date.");
-      record.appointmentAt = date;
-      await logActivity("booking", record._id, "rescheduled", "Appointment date/time updated.", email);
+      record.appointmentAt = new Date(body.appointmentAt);
+      activityEntries.push(["rescheduled", "Appointment date/time updated."]);
     }
 
     await record.save();
+    for (const [action, description] of activityEntries) {
+      await logActivity(body.type, record._id, action, description, email);
+    }
     return NextResponse.json({ success: true, record });
   } catch (error) {
     console.error("CRM update failed:", error);
