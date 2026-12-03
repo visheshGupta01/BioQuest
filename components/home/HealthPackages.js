@@ -5,22 +5,16 @@ import { useEffect, useRef, useState } from "react";
 export const healthPackages = [
   {
     name: "Essential Health Checkup",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Healthcare professional preparing for a patient checkup",
     tests: ["Complete Blood Count (CBC)", "Blood Sugar Test", "Lipid Profile", "Urine Routine Examination"],
     note: "A thoughtful starting point for routine health monitoring."
   },
   {
     name: "Comprehensive Full Body Checkup",
-    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Modern diagnostic laboratory equipment",
     tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Lipid Profile", "Blood Sugar Test"],
     note: "A broader look at key health markers in one package."
   },
   {
     name: "Advanced Wellness Checkup",
-    image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1000&q=85",
-    imageAlt: "Advanced clinical diagnostic equipment",
     tests: ["Liver and Kidney Function Tests", "Thyroid Profile", "Vitamin D", "Vitamin B12", "HbA1c", "Lipid Profile"],
     note: "Expanded screening for a more detailed wellness overview."
   }
@@ -45,23 +39,17 @@ function PackageCard({ item, index, revealed }) {
     if (select) select.value = item.name;
     const bookingSection = document.getElementById("book");
     if (bookingSection) bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    else window.location.href = `/?package=${encodeURIComponent(item.name)}#book`;
+    else window.location.href = \`/?package=\${encodeURIComponent(item.name)}#book\`;
   };
 
   return (
     <article
       ref={cardRef}
-      className={`health-package-card ${revealed ? "is-revealed" : ""}`}
-      style={{
-        "--card-index": index,
-        "--tilt-x": `${tilt.x}deg`,
-        "--tilt-y": `${tilt.y}deg`
-      }}
+      className={\`health-package-card \${revealed ? "is-revealed" : ""}\`}
+      style={{ "--card-index": index, "--tilt-x": \`\${tilt.x}deg\`, "--tilt-y": \`\${tilt.y}deg\` }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
     >
-      <img className="health-package-image" src={item.image} alt={item.imageAlt} loading="lazy" />
-      <div className="health-package-shade" />
       <div className="health-package-content">
         <span className="health-package-index">0{index + 1} / BIOQUEST CARE</span>
         <h3>{item.name}</h3>
@@ -98,7 +86,7 @@ export default function HealthPackages({ showMoreLink = true }) {
   }, []);
 
   return (
-    <section ref={sectionRef} id="packages" className={`health-packages-section ${revealed ? "is-visible" : ""}`}>
+    <section ref={sectionRef} id="packages" className={\`health-packages-section \${revealed ? "is-visible" : ""}\`}>
       <div className="container">
         <div className="health-packages-heading">
           <span className="eyebrow">Preventive care, made simple</span>
@@ -112,7 +100,7 @@ export default function HealthPackages({ showMoreLink = true }) {
         </div>
         {showMoreLink && (
           <div className="health-packages-more">
-            <a href="/health-packages">View More Packages <span aria-hidden="true">→</span></a>
+            <a href="/health-packages">View All Packages <span aria-hidden="true">→</span></a>
           </div>
         )}
       </div>
