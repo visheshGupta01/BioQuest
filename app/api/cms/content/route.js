@@ -93,6 +93,10 @@ export async function PUT(request) {
     }
 
     if (action === "saveDraft") {
+      // Preserve the old live version when migrating a legacy single-field document.
+      if (!document.publishedSections && document.status === "published" && document.sections) {
+        document.publishedSections = document.sections;
+      }
       document.draftSections = payload.sections;
       document.updatedBy = session.user.email;
       document.status = "draft";
