@@ -33,3 +33,21 @@
 @media(max-width:800px){.about-carousel-section{padding:72px 0}.about-carousel{grid-template-columns:1fr}.carousel-image{min-height:300px;grid-row:1}.carousel-copy{padding:30px}.carousel-heading{align-items:center}.carousel-controls button{width:42px;height:42px}}
 @media(max-width:520px){.carousel-heading{align-items:flex-start}.carousel-heading h2{max-width:240px}.carousel-image{min-height:230px}.carousel-copy h3{font-size:30px}.carousel-controls{gap:6px}.carousel-controls button{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.carousel-copy,.carousel-image{animation:none!important}.carousel-controls button,.carousel-pagination button{transition:none}}
+
+/* Compact carousel layout with side-mounted navigation */
+.about-carousel-section{padding:62px 0}
+.about-carousel-section>.container{max-width:1040px}
+.carousel-heading{margin-bottom:20px}
+.carousel-heading h2{font-size:clamp(26px,3vw,36px)}
+.about-carousel{position:relative;max-width:100%;min-height:320px;grid-template-columns:.92fr 1.08fr;border-radius:18px}
+.carousel-copy{padding:34px 38px}
+.carousel-count{margin-bottom:16px}
+.carousel-copy h3{font-size:clamp(25px,2.7vw,34px);margin-bottom:12px}
+.carousel-copy p{font-size:14px;margin-bottom:14px}
+.carousel-copy ul{gap:7px;margin-bottom:18px}
+.carousel-image{min-height:320px}
+.carousel-controls.carousel-side-controls{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;padding:0 14px}
+.carousel-side-controls button{pointer-events:auto;width:40px;height:40px;box-shadow:0 4px 16px rgba(7,35,59,.16);background:rgba(255,255,255,.94)}
+.carousel-pagination{margin-top:16px}
+@media(max-width:800px){.about-carousel-section{padding:50px 0}.about-carousel{grid-template-columns:1fr}.carousel-image{min-height:230px;grid-row:1}.carousel-copy{padding:28px 34px}.carousel-side-controls{padding:0 10px!important}.carousel-side-controls button{width:36px;height:36px}}
+@media(max-width:520px){.about-carousel-section{padding:42px 0}.carousel-heading{margin-bottom:16px}.carousel-image{min-height:190px}.carousel-copy{padding:24px 28px}.carousel-copy h3{font-size:27px}.carousel-copy p{font-size:13px}.carousel-side-controls{padding:0 8px!important}.carousel-side-controls button{width:34px;height:34px}}
