@@ -8,6 +8,7 @@ import HealthPackages from "../components/home/HealthPackages";
 import HomeCollection from "../components/home/HomeCollection";
 import BookingSection from "../components/home/BookingSection";
 import PatientReviews from "../components/home/PatientReviews";
+import ContactSection from "../components/home/ContactSection";
 import { getPublishedHomepageContent } from "../lib/cms-content";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +39,7 @@ export default async function Home() {
         <HomeCollection />
         <BookingSection />
         <PatientReviews />
+        <ContactSection />
       </main>
       <footer className="footer">
         <div className="container">
