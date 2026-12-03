@@ -1,3 +1,4 @@
+"use client";
 export default function ExistingSections(){return <>        <section id="about">
           <div className="container split">
             <div>
