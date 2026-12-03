@@ -8,14 +8,30 @@ import HealthPackages from "../components/home/HealthPackages";
 import HomeCollection from "../components/home/HomeCollection";
 import BookingSection from "../components/home/BookingSection";
 import PatientReviews from "../components/home/PatientReviews";
+import ContactSection from "../components/home/ContactSection";
+import { getPublishedHomepageContent } from "../lib/cms-content";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata() {
+  const content = await getPublishedHomepageContent();
+  const seo = content?.seo || {};
+  return {
+    title: seo.title || "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
+    description: seo.description || "Book diagnostic tests and health checkup packages with BioQuest Diagnostics.",
+    keywords: seo.keywords || "diagnostics, pathology lab, health checkup",
+  };
+}
+
+export default async function Home() {
+  const content = await getPublishedHomepageContent();
+
   return (
     <>
       <Navbar />
       <main>
         <LogoIntro />
-        <Hero />
+        <Hero content={content?.hero} />
         <TrustSection />
         <HeroSlideshow />
         <ServicesBento />
@@ -23,6 +39,7 @@ export default function Home() {
         <HomeCollection />
         <BookingSection />
         <PatientReviews />
+        <ContactSection />
       </main>
       <footer className="footer">
         <div className="container">
