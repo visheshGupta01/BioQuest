@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { authClient } from "../../lib/auth-client";
+import CrmWorkspace from "./CrmWorkspace";
 import "./admin.css";
 
 const initialContent = {
@@ -43,6 +44,7 @@ const navigation = [
   { id: "about", label: "About section", icon: "▤", group: "WEBSITE CONTENT" },
   { id: "contact", label: "Contact details", icon: "⌖", group: "WEBSITE CONTENT" },
   { id: "seo", label: "SEO settings", icon: "⌕", group: "WEBSITE CONTENT" },
+  { id: "crm", label: "CRM workspace", icon: "▣", group: "OPERATIONS" },
 ];
 
 const sectionTitles = {
@@ -50,6 +52,7 @@ const sectionTitles = {
   about: ["About section", "Update your laboratory introduction and supporting image."],
   contact: ["Contact details", "Keep your public contact information accurate."],
   seo: ["SEO settings", "Control the metadata search engines use for your homepage."],
+  crm: ["CRM workspace", "Manage enquiries, bookings and customer follow-ups."],
 };
 
 function Field({ label, value, onChange, multiline = false, hint }) {
@@ -189,7 +192,7 @@ export default function AdminDashboard({ admin }) {
         </header>
 
         <div className="cms-page">
-          {active === "overview" ? <Overview onOpen={setActive} adminName={admin?.name} draftLoaded={draftLoaded} publishedAt={publishedAt} /> : (
+          {active === "crm" ? <CrmWorkspace /> : active === "overview" ? <Overview onOpen={setActive} adminName={admin?.name} draftLoaded={draftLoaded} publishedAt={publishedAt} /> : (
             <>
               <div className="cms-page-heading"><div><span className="cms-kicker">CONTENT EDITOR</span><h1>{currentTitle?.[0]}</h1><p>{currentTitle?.[1]}</p></div><div className="cms-editor-actions"><span className="cms-save-state">{saveState === "saved" ? "✓ Saved" : saveState === "loading" ? "Loading…" : saveState === "error" ? "● Error" : "● Unsaved changes"}</span><button className="cms-button secondary" onClick={loadContent} disabled={saving}>Reload saved draft</button><button className="cms-button secondary" onClick={() => save("saveDraft")} disabled={saving || !draftLoaded}>{saving ? "Saving…" : "Save draft"}</button><button className="cms-button primary" onClick={() => save("publish")} disabled={saving || !draftLoaded || !content}>{saving ? "Working…" : "Publish"}</button></div></div>
               {notice && <div className="cms-note" role="status"><strong>{saveState === "error" ? "Action needed" : "CMS status"}</strong><p>{notice}</p></div>}
