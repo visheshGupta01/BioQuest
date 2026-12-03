@@ -1,41 +1,6 @@
 "use client";
-export default function ExistingSections(){return <>        <section id="about">
-          <div className="container split">
-            <div>
-              <div className="eyebrow">A smarter standard of care</div>
-              <h2>Clarity that helps you move forward.</h2>
-              <p>
-                BioQuest Diagnostics is a modern medical laboratory built around
-                one simple promise: make every result accurate, understandable,
-                and useful. Our team combines advanced technology with a human
-                approach so patients, doctors, and care teams can make confident
-                next decisions.
-              </p>
-              <div className="checks">
-                <div>
-                  <span>✓</span> Quality assured testing
-                </div>
-                <div>
-                  <span>✓</span> Patient-first service
-                </div>
-                <div>
-                  <span>✓</span> Certified professionals
-                </div>
-                <div>
-                  <span>✓</span> Secure reporting
-                </div>
-              </div>
-              <a className="btn outline" href="#contact">
-                Meet BioQuest →
-              </a>
-            </div>
-            <img
-              className="about-img"
-              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85"
-              alt="Modern diagnostic laboratory interior"
-            />
-          </div>
-        </section>
+import AboutCarousel from "./AboutCarousel";
+export default function ExistingSections(){return <>        <AboutCarousel />
         <section className="pale" id="services">
           <div className="container">
             <div className="section-head">
