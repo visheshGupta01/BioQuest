@@ -55,10 +55,11 @@ export default function ExistingSections(){return <>        <AboutCarousel />
                     "Thank you — your request is ready for confirmation.";
                 }}
               >
-                <select className="input">
-                  <option>Select a test or package</option>
-                  <option>Essential Wellness</option>
-                  <option>Complete Care</option>
+                <select className="input" id="package-select" defaultValue="">
+                  <option value="" disabled>Select a test or package</option>
+                  <option>Essential Health Checkup</option>
+                  <option>Comprehensive Full Body Checkup</option>
+                  <option>Advanced Wellness Checkup</option>
                   <option>Blood Test</option>
                   <option>Other diagnostic service</option>
                 </select>
