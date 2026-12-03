@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import AboutCarousel from "./AboutCarousel";
 import ServicesBento from "./ServicesBento";
 import HealthPackages from "./HealthPackages";
+import PatientReviews from "./PatientReviews";
 export default function ExistingSections(){
   useEffect(() => {
     const packageName = new URLSearchParams(window.location.search).get("package");
@@ -105,46 +106,7 @@ export default function ExistingSections(){
             </div>
           </div>
         </section>
-        <section>
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">People behind the numbers</div>
-                <h2>Trusted by patients and care teams.</h2>
-              </div>
-              <p>
-                Real-world service, thoughtful support, and results that help
-                people take the next step.
-              </p>
-            </div>
-            <div className="quote-grid">
-              <div className="quote">
-                <div className="stars">★★★★★</div>
-                <p>
-                  “The booking was simple, the collection was on time, and the
-                  report was easy to understand.”
-                </p>
-                <strong>— Patient testimonial placeholder</strong>
-              </div>
-              <div className="quote">
-                <div className="stars">★★★★★</div>
-                <p>
-                  “A dependable partner for our referrals. Communication is
-                  quick and the reporting is clear.”
-                </p>
-                <strong>— Physician testimonial placeholder</strong>
-              </div>
-              <div className="quote">
-                <div className="stars">★★★★★</div>
-                <p>
-                  “Our wellness screening day felt organized and genuinely
-                  patient-friendly from start to finish.”
-                </p>
-                <strong>— Corporate client placeholder</strong>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PatientReviews />
         <section className="contact" id="contact">
           <div className="container">
             <div className="section-head">
