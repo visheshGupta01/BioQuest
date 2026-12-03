@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const slides = [
   { src: "/images/slideshow/slide-1.jpeg", alt: "BioQuest Diagnostics laboratory testing and precision pathology services" },
@@ -16,7 +16,7 @@ export default function HeroSlideshow() {
   const rootRef = useRef(null);
   const touchStart = useRef(null);
 
-  const go = (direction) => setActive((current) => (current + direction + slides.length) % slides.length);
+  const go = useCallback((direction) => setActive((current) => (current + direction + slides.length) % slides.length), []);
   const select = (index) => setActive(index);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function HeroSlideshow() {
     if (!inView || paused || reducedMotion) return;
     const timer = window.setInterval(() => go(1), 4600);
     return () => window.clearInterval(timer);
-  }, [inView, paused, reducedMotion]);
+  }, [inView, paused, reducedMotion, go]);
 
   const handleKeyDown = (event) => {
     if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
