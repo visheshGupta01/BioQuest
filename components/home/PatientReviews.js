@@ -19,7 +19,7 @@ function ReviewCard({ review }) {
         <span className="patient-review-avatar patient-review-initials" aria-hidden="true">{initials}</span>
         <div className="patient-review-person"><strong>{review.name}</strong><span className="patient-review-sample-tag">Illustrative sample</span></div>
       </div>
-      <div className="patient-review-stars" aria-label={\`\${review.rating} out of 5 sample stars\`}>
+      <div className="patient-review-stars" aria-label={`${review.rating} out of 5 sample stars`}>
         {"★".repeat(Math.max(0, Math.min(5, review.rating || 0)))}
         <span>{"☆".repeat(5 - Math.max(0, Math.min(5, review.rating || 0)))}</span>
       </div>
@@ -68,7 +68,7 @@ export default function PatientReviews() {
   const stopDrag = () => { setDragging(false); setPaused(false); };
 
   return (
-    <section ref={sectionRef} className={\`patient-reviews-section \${visible ? "is-visible" : ""}\`} aria-labelledby="patient-reviews-title">
+    <section ref={sectionRef} className={`patient-reviews-section ${visible ? "is-visible" : ""}`} aria-labelledby="patient-reviews-title">
       <div className="container">
         <header className="patient-reviews-heading">
           <span className="eyebrow">Patient experiences</span>
@@ -76,7 +76,7 @@ export default function PatientReviews() {
           <p>Your trust inspires us to deliver accurate diagnostics and exceptional care.</p>
           <span className="patient-reviews-demo-note">Demo content · These sample comments are illustrative, not actual patient reviews.</span>
         </header>
-        <div className={\`patient-reviews-viewport \${paused ? "is-paused" : ""} \${dragging ? "is-dragging" : ""}\`}
+        <div className={`patient-reviews-viewport ${paused ? "is-paused" : ""} ${dragging ? "is-dragging" : ""}`}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => { if (!dragging) setPaused(false); }}>
           <div ref={trackRef} className="patient-reviews-track"
