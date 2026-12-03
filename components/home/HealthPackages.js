@@ -43,7 +43,9 @@ function PackageCard({ item, index, revealed }) {
   const bookPackage = () => {
     const select = document.getElementById("package-select");
     if (select) select.value = item.name;
-    document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const bookingSection = document.getElementById("book");
+    if (bookingSection) bookingSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.location.href = `/#book?package=${encodeURIComponent(item.name)}`;
   };
 
   return (
