@@ -1,18 +1,22 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { authClient } from "../../lib/auth-client";
 import "./admin.css";
 
 const initialContent = {
   hero: {
     eyebrow: "ADVANCED DIAGNOSTICS, PERSONAL CARE",
-    heading: "Your Health, Our Priority",
+    heading: "Your Health • Our Priority",
     description: "Trusted diagnostics and accurate results, delivered with care.",
     primaryLabel: "Book a Test",
     primaryHref: "/#book",
     secondaryLabel: "Explore Services",
     secondaryHref: "/#services",
+    image: "",
+    imageAlt: "BioQuest diagnostic laboratory",
+    trustLine: "Accurate results.",
+    trustSubline: "Care you can count on.",
   },
   about: {
     eyebrow: "ABOUT BIOQUEST",
@@ -52,14 +56,15 @@ function Field({ label, value, onChange, multiline = false, hint }) {
   return (
     <label className="cms-field">
       <span>{label}</span>
-      {multiline ? <textarea rows={4} value={value || ""} onChange={(e) => onChange(e.target.value)} /> :
-        <input value={value || ""} onChange={(e) => onChange(e.target.value)} />}
+      {multiline
+        ? <textarea rows={4} value={value || ""} onChange={(e) => onChange(e.target.value)} />
+        : <input value={value || ""} onChange={(e) => onChange(e.target.value)} />}
       {hint && <small>{hint}</small>}
     </label>
   );
 }
 
-function Overview({ onOpen, adminName }) {
+function Overview({ onOpen, adminName, draftLoaded, publishedAt }) {
   return (
     <>
       <div className="cms-welcome">
@@ -67,9 +72,9 @@ function Overview({ onOpen, adminName }) {
         <div className="cms-welcome-mark">B<span>Q</span></div>
       </div>
       <div className="cms-stat-grid">
-        <article className="cms-stat"><span>CONTENT SECTIONS</span><strong>4</strong><small>Ready to configure</small></article>
-        <article className="cms-stat"><span>PUBLISHED PAGES</span><strong>1</strong><small>Homepage structure</small></article>
-        <article className="cms-stat"><span>DRAFT CHANGES</span><strong>0</strong><small>Local preview state</small></article>
+        <article className="cms-stat"><span>CONTENT SECTIONS</span><strong>4</strong><small>Available to edit</small></article>
+        <article className="cms-stat"><span>PUBLISHED VERSION</span><strong>{publishedAt ? "Live" : "—"}</strong><small>{publishedAt ? new Date(publishedAt).toLocaleString() : "No CMS publish yet"}</small></article>
+        <article className="cms-stat"><span>EDITOR STATUS</span><strong>{draftLoaded ? "Ready" : "Loading"}</strong><small>MongoDB-backed workspace</small></article>
       </div>
       <section className="cms-panel">
         <div className="cms-panel-heading"><div><h2>Website content</h2><p>Choose a section to edit its content.</p></div><span className="cms-soft-tag">CMS WORKSPACE</span></div>
@@ -82,7 +87,7 @@ function Overview({ onOpen, adminName }) {
           ].map(([id, title, desc, tag]) => <button className="cms-content-row" key={id} onClick={() => onOpen(id)}><span className="cms-row-icon">{id === "hero" ? "⌂" : id === "about" ? "▤" : id === "contact" ? "⌖" : "⌕"}</span><span className="cms-row-copy"><strong>{title}</strong><small>{desc}</small></span><span className="cms-row-tag">{tag}</span><span className="cms-row-arrow">→</span></button>)}
         </div>
       </section>
-      <div className="cms-note"><strong>Setup status</strong><p>Administrator authentication is enabled. The editor still uses local preview state; database-backed editing and publishing are the next CMS step.</p></div>
+      <div className="cms-note"><strong>Publishing safely</strong><p>Draft edits are stored separately from the live website. Only selecting Publish replaces the public version.</p></div>
     </>
   );
 }
@@ -90,21 +95,76 @@ function Overview({ onOpen, adminName }) {
 export default function AdminDashboard({ admin }) {
   const [active, setActive] = useState("overview");
   const [content, setContent] = useState(initialContent);
-  const [saved, setSaved] = useState(false);
+  const [publishedContent, setPublishedContent] = useState(null);
+  const [draftLoaded, setDraftLoaded] = useState(false);
+  const [publishedAt, setPublishedAt] = useState(null);
+  const [saveState, setSaveState] = useState("loading");
+  const [notice, setNotice] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [search, setSearch] = useState("");
   const [signingOut, setSigningOut] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  async function loadContent() {
+    setSaveState("loading");
+    try {
+      const response = await fetch("/api/cms/content/admin", { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || "Could not load CMS content.");
+      setContent({ ...initialContent, ...(data.draftSections || {}) });
+      setPublishedContent(data.publishedSections);
+      setPublishedAt(data.publishedAt);
+      setDraftLoaded(true);
+      setSaveState("saved");
+      setNotice("");
+    } catch (error) {
+      setSaveState("error");
+      setNotice(error.message || "Unable to load saved content.");
+    }
+  }
+
+  useEffect(() => { loadContent(); }, []);
+
+  async function save(action) {
+    setSaving(true);
+    setNotice("");
+    try {
+      const response = await fetch("/api/cms/content", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(action === "saveDraft"
+          ? { action, sections: content }
+          : { action }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || "The CMS update failed.");
+      setContent({ ...initialContent, ...(data.draftSections || content) });
+      setPublishedContent(data.publishedSections);
+      setPublishedAt(data.publishedAt);
+      setSaveState("saved");
+      setNotice(action === "publish" ? "Published successfully. The live homepage now uses this content." : "Draft saved to MongoDB. The live website has not changed.");
+    } catch (error) {
+      setSaveState("error");
+      setNotice(error.message || "Unable to save changes.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function handleSignOut() {
     setSigningOut(true);
-    await authClient.signOut();
-    window.location.assign("/admin/login");
+    try {
+      await authClient.signOut();
+    } finally {
+      window.location.assign("/admin/login");
+    }
   }
 
   const groups = useMemo(() => [...new Set(navigation.filter((item) => item.group !== "WORKSPACE").map((item) => item.group))], []);
   const update = (section, key, value) => {
     setContent((current) => ({ ...current, [section]: { ...current[section], [key]: value } }));
-    setSaved(false);
+    setSaveState("unsaved");
+    setNotice("");
   };
   const currentTitle = sectionTitles[active];
 
@@ -129,15 +189,16 @@ export default function AdminDashboard({ admin }) {
         </header>
 
         <div className="cms-page">
-          {active === "overview" ? <Overview onOpen={setActive} adminName={admin?.name} /> : (
+          {active === "overview" ? <Overview onOpen={setActive} adminName={admin?.name} draftLoaded={draftLoaded} publishedAt={publishedAt} /> : (
             <>
-              <div className="cms-page-heading"><div><span className="cms-kicker">CONTENT EDITOR</span><h1>{currentTitle?.[0]}</h1><p>{currentTitle?.[1]}</p></div><div className="cms-editor-actions"><span className={saved ? "cms-save-state saved" : "cms-save-state"}>{saved ? "✓ Changes saved locally" : "● Unsaved changes"}</span><button className="cms-button secondary" onClick={() => { setContent(initialContent); setSaved(false); }}>Reset</button><button className="cms-button primary" onClick={() => setSaved(true)}>Save local preview</button></div></div>
+              <div className="cms-page-heading"><div><span className="cms-kicker">CONTENT EDITOR</span><h1>{currentTitle?.[0]}</h1><p>{currentTitle?.[1]}</p></div><div className="cms-editor-actions"><span className="cms-save-state">{saveState === "saved" ? "✓ Saved" : saveState === "loading" ? "Loading…" : saveState === "error" ? "● Error" : "● Unsaved changes"}</span><button className="cms-button secondary" onClick={loadContent} disabled={saving}>Reload saved draft</button><button className="cms-button secondary" onClick={() => save("saveDraft")} disabled={saving || !draftLoaded}>{saving ? "Saving…" : "Save draft"}</button><button className="cms-button primary" onClick={() => save("publish")} disabled={saving || !draftLoaded || !content}>{saving ? "Working…" : "Publish"}</button></div></div>
+              {notice && <div className="cms-note" role="status"><strong>{saveState === "error" ? "Action needed" : "CMS status"}</strong><p>{notice}</p></div>}
               <div className="cms-editor-layout">
                 <section className="cms-panel cms-editor-panel">
-                  <div className="cms-panel-heading"><div><h2>Content fields</h2><p>Changes are held in this editor preview for now; database publishing is not connected yet.</p></div><span className="cms-soft-tag">DRAFT</span></div>
-                  {Object.entries(content[active]).map(([key, value]) => <Field key={key} label={key.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase())} value={value} onChange={(next) => update(active, key, next)} multiline={["description"].includes(key)} hint={key.toLowerCase().includes("href") ? "Use a relative path such as /#book." : undefined} />)}
+                  <div className="cms-panel-heading"><div><h2>Content fields</h2><p>Changes are local until you select Save draft. Publishing is a separate action.</p></div><span className="cms-soft-tag">DRAFT</span></div>
+                  {Object.entries(content[active] || {}).map(([key, value]) => <Field key={key} label={key.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase())} value={value} onChange={(next) => update(active, key, next)} multiline={["description"].includes(key)} hint={key.toLowerCase().includes("href") ? "Use a relative path such as /#book." : key === "image" ? "Use a public image URL or a path under /public." : undefined} />)}
                 </section>
-                <aside className="cms-panel cms-help-panel"><span className="cms-help-icon">✦</span><h3>Publishing workflow</h3><p>Review content carefully before it goes live. The connected version will support drafts, preview and publish actions.</p><div className="cms-help-divider" /><strong>Good to know</strong><ul><li>Keep headings concise and clear.</li><li>Use descriptive image alt text.</li><li>Do not publish unverified patient claims.</li></ul><a href="/" target="_blank" rel="noreferrer">Open current website ↗</a></aside>
+                <aside className="cms-panel cms-help-panel"><span className="cms-help-icon">✦</span><h3>Publishing workflow</h3><p>Saving a draft never changes the live homepage. Publish only after reviewing the updated content.</p><div className="cms-help-divider" /><strong>Current live version</strong><p>{publishedAt ? `Last published: ${new Date(publishedAt).toLocaleString()}` : "No content has been published from this CMS yet."}</p><strong>Good to know</strong><ul><li>Keep headings concise and clear.</li><li>Use descriptive image alt text.</li><li>Do not publish unverified patient claims.</li></ul><a href="/" target="_blank" rel="noreferrer">Open current website ↗</a></aside>
               </div>
             </>
           )}
