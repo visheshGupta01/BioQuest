@@ -42,7 +42,7 @@ export default function AboutCarousel(){
           <button type="button" onClick={next} aria-label="Next slide">→</button>
         </div>
       </div>
-      <div className="about-carousel" aria-live="polite">
+      <div className="about-carousel" aria-live="polite">\n        <div className="carousel-controls carousel-side-controls">\n          <button type="button" onClick={previous} aria-label="Previous slide">←</button>\n          <button type="button" onClick={next} aria-label="Next slide">→</button>\n        </div>
         <div className="carousel-copy" key={active}>
           <div className="carousel-count">0{active+1} <span>/ 0{slides.length}</span></div>
           <div className="eyebrow">{slide.eyebrow}</div>
