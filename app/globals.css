@@ -235,3 +235,94 @@
  .health-package-card{opacity:1;transform:none;will-change:auto}
  .health-package-card.is-revealed{transition-delay:0ms}
 }
+
+
+/* Patient reviews — clean white, continuous testimonial marquee */
+.patient-reviews-section{
+  padding:clamp(66px,8vw,96px) 0;
+  background:#fff;color:#00346B;overflow:hidden;
+}
+.patient-reviews-heading{text-align:center;max-width:720px;margin:0 auto 38px}
+.patient-reviews-heading .eyebrow{color:#0054B8}
+.patient-reviews-heading h2{
+  margin:8px 0 10px;color:#00346B;font:800 clamp(30px,4vw,43px)/1.12 Manrope,sans-serif;
+  letter-spacing:-.045em
+}
+.patient-reviews-heading h2 span{color:#0054B8}
+.patient-reviews-heading p{margin:0;color:#60758a;font-size:15px;line-height:1.65}
+.patient-reviews-viewport{
+  position:relative;width:100%;overflow-x:auto;overflow-y:visible;
+  padding:13px 0 22px;scrollbar-width:none;cursor:grab;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+}
+.patient-reviews-viewport::-webkit-scrollbar{display:none}
+.patient-reviews-viewport.is-dragging{cursor:grabbing;user-select:none}
+.patient-reviews-track{
+  display:flex;width:max-content;animation:patient-review-marquee 58s linear infinite;
+  will-change:transform;
+}
+.patient-reviews-viewport.is-paused .patient-reviews-track{animation-play-state:paused}
+.patient-reviews-viewport.is-dragging .patient-reviews-track{animation:none}
+.patient-reviews-group{display:flex;gap:18px;padding:0 9px}
+.patient-review-card{
+  position:relative;display:flex;flex-direction:column;flex:0 0 clamp(220px,20vw,270px);
+  aspect-ratio:1/1;padding:22px;border:1px solid #dcecff;border-radius:19px;
+  background:#fff;box-shadow:0 8px 24px rgba(0,52,107,.07);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.patient-review-card:hover{
+  transform:translateY(-7px) scale(1.025);border-color:rgba(0,84,184,.42);
+  box-shadow:0 18px 38px rgba(0,52,107,.14),0 0 0 3px rgba(0,84,184,.045)
+}
+.patient-review-quote{
+  position:absolute;right:17px;top:7px;color:rgba(0,84,184,.12);
+  font:700 68px/1 Georgia,serif;pointer-events:none
+}
+.patient-review-top{display:flex;align-items:center;gap:11px;min-width:0;padding-right:27px}
+.patient-review-avatar{
+  flex:0 0 43px;width:43px;height:43px;border-radius:50%;object-fit:cover;
+  border:2px solid #eaf4ff
+}
+.patient-review-initials{
+  display:grid;place-items:center;background:#eaf4ff;color:#0054B8;
+  font-size:13px;font-weight:850
+}
+.patient-review-person{display:flex;flex-direction:column;gap:3px;min-width:0}
+.patient-review-person strong{color:#00346B;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patient-review-verified{color:#39724f;font-size:10px;font-weight:700}
+.patient-review-google{margin-left:auto;flex:0 0 19px;width:19px;height:19px}
+.patient-review-google svg{display:block;width:100%;height:100%}
+.patient-review-stars{margin:17px 0 10px;color:#f2b900;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.patient-review-stars span{color:#d7dee6}
+.patient-review-copy{
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;
+  margin:0;color:#50677e;font-size:13px;line-height:1.65
+}
+.patient-review-date{margin-top:auto;padding-top:10px;color:#8a9aab;font-size:10px}
+.patient-reviews-empty{
+  max-width:510px;margin:0 auto;padding:28px 24px;text-align:center;
+  border:1px solid #e2effb;border-radius:17px;background:#fff;
+}
+.patient-reviews-empty-mark{display:block;height:38px;color:#ffc107;font:700 58px/.9 Georgia,serif}
+.patient-reviews-empty p{margin:10px 0 4px;color:#00346B;font-weight:800;font-size:16px}
+.patient-reviews-empty>span:last-child{color:#73869a;font-size:12px}
+.patient-reviews-section.is-visible .patient-reviews-heading{animation:patient-review-enter .65s ease both}
+@keyframes patient-review-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes patient-review-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.patient-review-card{flex-basis:clamp(220px,32vw,260px)}.patient-reviews-track{animation-duration:48s}}
+@media(max-width:600px){
+ .patient-reviews-section{padding:52px 0}
+ .patient-reviews-heading{margin-bottom:22px;padding:0 12px}
+ .patient-reviews-heading p{font-size:13px}
+ .patient-reviews-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+ .patient-reviews-group{gap:13px;padding:0 7px}
+ .patient-review-card{flex-basis: min(78vw,290px);padding:20px}
+ .patient-reviews-track{animation-duration:40s}
+}
+@media(prefers-reduced-motion:reduce){
+ .patient-reviews-track{animation:none!important;transform:none!important}
+ .patient-reviews-heading{animation:none!important}
+ .patient-review-card{transition:none!important}
+}
