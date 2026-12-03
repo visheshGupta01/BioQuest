@@ -33,7 +33,7 @@ export default function AboutCarousel(){
   const slide=slides[active];
   const previous=()=>setActive((current)=>(current-1+slides.length)%slides.length);
   const next=()=>setActive((current)=>(current+1)%slides.length);
-  return <section className="about-carousel-section" aria-label="Discover BioQuest">
+  return <section className="about-carousel-section" id="discover" aria-label="Discover BioQuest">
     <div className="container">
       <div className="carousel-heading">
         <div><div className="eyebrow">Discover BioQuest</div><h2>Confidence in every result.</h2></div>
