@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getAdminSession } from "../../../../lib/admin-auth";
 import connectToDatabase from "../../../../lib/mongodb";
 import CmsContent from "../../../../models/CmsContent";
 
@@ -19,8 +20,8 @@ export async function GET() {
       content: document?.sections ?? null,
       updatedAt: document?.updatedAt ?? null,
     });
-  } catch (error) {
-    console.error("CMS content read failed:", error.message);
+  } catch {
+    console.error("CMS content read failed.");
     return NextResponse.json(
       { success: false, message: "Unable to load website content." },
       { status: 503 }
@@ -28,13 +29,10 @@ export async function GET() {
   }
 }
 
-// Writes are protected server-to-server until the admin session flow is added.
-// Never expose CMS_WRITE_TOKEN in client-side code.
+// Only the authenticated administrator may write CMS content.
 export async function PUT(request) {
-  const expectedToken = process.env.CMS_WRITE_TOKEN;
-  const suppliedToken = request.headers.get("authorization");
-
-  if (!expectedToken || suppliedToken !== `Bearer ${expectedToken}`) {
+  const session = await getAdminSession(request.headers);
+  if (!session) {
     return NextResponse.json(
       { success: false, message: "Unauthorised." },
       { status: 401 }
@@ -69,7 +67,7 @@ export async function PUT(request) {
           sections: payload.sections,
           status: payload.status === "published" ? "published" : "draft",
           publishedAt: payload.status === "published" ? new Date() : null,
-          updatedBy: "admin",
+          updatedBy: session.user.email,
         },
       },
       { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
@@ -81,8 +79,8 @@ export async function PUT(request) {
       status: document.status,
       updatedAt: document.updatedAt,
     });
-  } catch (error) {
-    console.error("CMS content write failed:", error.message);
+  } catch {
+    console.error("CMS content write failed.");
     return NextResponse.json(
       { success: false, message: "Unable to save website content." },
       { status: 503 }
