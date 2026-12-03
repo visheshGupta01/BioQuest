@@ -110,86 +110,6 @@
 @media(prefers-reduced-motion:reduce){.slideshow-slide,.slideshow-arrow,.slideshow-dot{transition:none!important}.hero-slideshow-section:not(.is-visible) .slideshow-slide{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 
 
-/* BioQuest premium trust & reliability section */
-.trust-reliability{
-  --trust-blue:#0054B8;--trust-navy:#00346B;--trust-gold:#FFC107;
-  --trust-ice:#EAF4FF;
-  position:relative;isolation:isolate;overflow:hidden;
-  padding:clamp(54px,7vw,88px) 0;
-  background:
-    radial-gradient(ellipse at 4% 8%,rgba(255,193,7,.17),transparent 26%),
-    radial-gradient(ellipse at 96% 88%,rgba(255,193,7,.14),transparent 25%),
-    linear-gradient(112deg,#fff 0%,#EAF4FF 48%,#dceeff 100%);
-}
-.trust-reliability::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("/images/trust/trust-background.webp");
-  background-position:center;background-size:cover;opacity:.20;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
-}
-.trust-reliability::after{
-  content:"";position:absolute;z-index:-1;width:340px;height:340px;right:-160px;top:-190px;
-  border-radius:50%;background:rgba(255,255,255,.6);filter:blur(35px);pointer-events:none;
-}
-.trust-reliability-inner{position:relative}
-.trust-reliability-heading{text-align:center;max-width:650px;margin:0 auto 30px}
-.trust-kicker{display:inline-block;margin-bottom:7px;color:var(--trust-blue);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.trust-reliability-heading h2{margin:0;color:var(--trust-navy);font-size:clamp(27px,3.2vw,39px);line-height:1.16;letter-spacing:-.035em}
-.trust-reliability-heading p{margin:10px 0 0;color:#4c6680;font-size:15px}
-.trust-points{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;
-  padding:25px 8px;border:1px solid rgba(255,255,255,.88);border-radius:23px;
-  background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 18px 48px rgba(0,52,107,.09),inset 0 1px 0 rgba(255,255,255,.9);
-}
-.trust-point{
-  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding:12px 19px;min-width:0;opacity:0;transform:translateY(18px);
-  transition:transform .28s ease,opacity .65s ease;
-  transition-delay:calc(var(--trust-index)*100ms);
-}
-.trust-reliability.is-visible .trust-point{opacity:1;transform:translateY(0)}
-.trust-point+.trust-point::before{
-  content:"";position:absolute;left:0;top:13%;height:74%;width:1px;
-  background:linear-gradient(transparent,rgba(0,84,184,.2),transparent);
-}
-.trust-point-icon{
-  display:grid;place-items:center;width:64px;height:64px;margin-bottom:13px;
-  border-radius:19px;color:var(--trust-blue);
-  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(234,244,255,.9));
-  border:1px solid rgba(0,84,184,.10);
-  box-shadow:0 7px 18px rgba(0,52,107,.07);
-  transition:transform .3s ease,box-shadow .3s ease,color .3s ease;
-}
-.trust-point-icon svg{overflow:visible}
-.trust-point-icon svg path:nth-child(2){stroke:var(--trust-gold)}
-.trust-point h3{margin:0 0 7px;color:var(--trust-navy);font-size:15px;line-height:1.35;font-weight:800}
-.trust-point p{max-width:205px;margin:0;color:#536b82;font-size:12.5px;line-height:1.55}
-.trust-point:hover{transform:translateY(-5px)!important}
-.trust-point:hover .trust-point-icon{transform:scale(1.09);box-shadow:0 9px 24px rgba(255,193,7,.22),0 0 0 5px rgba(255,193,7,.09);color:var(--trust-navy)}
-@media(max-width:1000px){
- .trust-points{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
- .trust-point:nth-child(4)::before{display:none}
-}
-@media(max-width:620px){
- .trust-reliability{padding:48px 0}
- .trust-reliability-heading{margin-bottom:22px}
- .trust-points{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 8px;border-radius:18px}
- .trust-point{padding:15px 10px}
- .trust-point:nth-child(odd)::before{display:none}
- .trust-point:nth-child(4)::before{display:block}
- .trust-point:last-child{grid-column:1/-1;max-width:50%;width:100%;justify-self:center}
- .trust-point-icon{width:56px;height:56px;border-radius:16px;margin-bottom:10px}
- .trust-point h3{font-size:14px}
- .trust-point p{font-size:12px}
-}
-@media(prefers-reduced-motion:reduce){
- .trust-point,.trust-point-icon{transition:none!important}
- .trust-point{opacity:1;transform:none}
-}
-
-
 /* Compact centered animated statistics bar */
 .stats-section{
   position:relative;z-index:1;
@@ -228,4 +148,181 @@
 }
 @media(prefers-reduced-motion:reduce){
  .stats-bar-item{opacity:1;transform:none;transition:none}
+}
+
+
+/* BioQuest health packages — premium photographic bento cards */
+.health-packages-section{
+  --hp-blue:#0054B8;--hp-navy:#00346B;--hp-gold:#FFC107;--hp-ice:#EAF4FF;
+  padding:clamp(66px,8vw,100px) 0;
+  background:linear-gradient(180deg,#fff 0%,#f7fbff 100%);
+  overflow:hidden;
+}
+.health-packages-heading{text-align:center;max-width:680px;margin:0 auto 38px}
+.health-packages-heading .eyebrow{color:var(--hp-blue)}
+.health-packages-heading h2{
+  margin:8px 0 9px;color:var(--hp-navy);font-family:Manrope,sans-serif;
+  font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.045em
+}
+.health-packages-heading p{margin:0;color:#60758a;font-size:15px}
+.health-packages-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1200px}
+.health-package-card{
+  position:relative;isolation:isolate;aspect-ratio:1/1;min-width:0;overflow:hidden;
+  border-radius:23px;background:#0a3763;box-shadow:0 15px 38px rgba(0,52,107,.14);
+  transform:translateY(22px) scale(.985);opacity:0;
+  transition:opacity .65s ease,transform .5s cubic-bezier(.2,.75,.25,1),box-shadow .4s ease,border-color .3s ease;
+  border:1px solid rgba(0,84,184,.12);
+  transform-style:preserve-3d;will-change:transform;
+}
+.health-package-card.is-revealed{opacity:1;transform:translateY(0) scale(1);transition-delay:calc(var(--card-index)*110ms)}
+.health-package-card:hover{
+  transform:translateY(-8px) scale(1.025) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  box-shadow:0 28px 58px rgba(0,52,107,.24),0 0 0 1px rgba(255,193,7,.45),0 0 24px rgba(0,84,184,.13);
+  z-index:2;
+}
+.health-package-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.health-package-card:hover .health-package-image{transform:scale(1.075)}
+.health-package-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,30,62,.05) 0%,rgba(0,35,73,.34) 34%,rgba(0,30,64,.94) 100%)}
+.health-package-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;
+  padding:clamp(18px,2vw,27px);color:#fff;transform:translateZ(22px)
+}
+.health-package-index{font-size:9px;font-weight:800;letter-spacing:.16em;color:#ffe08a}
+.health-package-content h3{margin:12px 0 5px;max-width:95%;font:800 clamp(18px,1.7vw,23px)/1.15 Manrope,sans-serif;color:#fff;letter-spacing:-.025em;text-wrap:balance}
+.health-package-note{margin:0 0 10px;color:rgba(255,255,255,.82);font-size:11px;line-height:1.4}
+.health-package-content ul{list-style:none;padding:0;margin:4px 0 13px;display:grid;gap:5px;width:100%}
+.health-package-content li{position:relative;padding-left:15px;color:rgba(255,255,255,.94);font-size:clamp(10px,.9vw,12px);line-height:1.35}
+.health-package-content li::before{content:"";position:absolute;left:0;top:.48em;width:6px;height:6px;border-radius:50%;background:var(--hp-gold);box-shadow:0 0 8px rgba(255,193,7,.35)}
+.health-package-book{
+  display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:auto;
+  padding:11px 16px;border:0;border-radius:999px;background:var(--hp-gold);color:var(--hp-navy);
+  font:800 13px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 7px 18px rgba(0,0,0,.16);
+  transition:transform .25s ease,background .25s ease,box-shadow .25s ease
+}
+.health-package-book span{font-size:18px;line-height:1;transition:transform .25s ease}
+.health-package-book:hover{background:#ffd34d;transform:translateY(-2px);box-shadow:0 10px 23px rgba(0,0,0,.2)}
+.health-package-book:hover span{transform:translateX(4px)}
+.health-packages-more{display:flex;justify-content:flex-end;margin-top:23px}
+.health-packages-more a{
+  display:inline-flex;align-items:center;gap:12px;padding:12px 19px;border-radius:999px;
+  background:var(--hp-blue);color:#fff;font-size:13px;font-weight:800;
+  box-shadow:0 8px 20px rgba(0,84,184,.16);transition:background .25s ease,transform .25s ease
+}
+.health-packages-more a:hover{background:var(--hp-navy);transform:translateY(-2px)}
+.health-packages-more a span{font-size:18px;transition:transform .25s ease}
+.health-packages-more a:hover span{transform:translateX(4px)}
+@media(max-width:900px){
+ .health-packages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .health-package-card:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}
+ .health-package-content{padding:20px}
+}
+@media(max-width:600px){
+ .health-packages-section{padding:55px 0}
+ .health-packages-heading{margin-bottom:25px}
+ .health-packages-grid{grid-template-columns:1fr;gap:16px;max-width:420px;margin:auto}
+ .health-package-card,.health-package-card:last-child{grid-column:auto;width:100%;aspect-ratio:1/1}
+ .health-package-content{padding:23px}
+ .health-package-content h3{font-size:22px}
+ .health-package-content li{font-size:12px}
+ .health-packages-more{justify-content:center}
+}
+@media(hover:none){
+ .health-package-card:hover{transform:translateY(0) scale(1)}
+ .health-package-card:hover .health-package-image{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .health-package-card,.health-package-image,.health-package-book,.health-packages-more a{transition:none!important}
+ .health-package-card{opacity:1;transform:none;will-change:auto}
+ .health-package-card.is-revealed{transition-delay:0ms}
+}
+
+
+/* Patient reviews — clean white, continuous testimonial marquee */
+.patient-reviews-section{
+  padding:clamp(66px,8vw,96px) 0;
+  background:#fff;color:#00346B;overflow:hidden;
+}
+.patient-reviews-heading{text-align:center;max-width:720px;margin:0 auto 38px}
+.patient-reviews-heading .eyebrow{color:#0054B8}
+.patient-reviews-heading h2{
+  margin:8px 0 10px;color:#00346B;font:800 clamp(30px,4vw,43px)/1.12 Manrope,sans-serif;
+  letter-spacing:-.045em
+}
+.patient-reviews-heading h2 span{color:#0054B8}
+.patient-reviews-heading p{margin:0;color:#60758a;font-size:15px;line-height:1.65}
+.patient-reviews-viewport{
+  position:relative;width:100%;overflow-x:auto;overflow-y:visible;
+  padding:13px 0 22px;scrollbar-width:none;cursor:grab;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+}
+.patient-reviews-viewport::-webkit-scrollbar{display:none}
+.patient-reviews-viewport.is-dragging{cursor:grabbing;user-select:none}
+.patient-reviews-track{
+  display:flex;width:max-content;animation:patient-review-marquee 58s linear infinite;
+  will-change:transform;
+}
+.patient-reviews-viewport.is-paused .patient-reviews-track{animation-play-state:paused}
+.patient-reviews-viewport.is-dragging .patient-reviews-track{animation:none}
+.patient-reviews-group{display:flex;gap:18px;padding:0 9px}
+.patient-review-card{
+  position:relative;display:flex;flex-direction:column;flex:0 0 clamp(220px,20vw,270px);
+  aspect-ratio:1/1;padding:22px;border:1px solid #dcecff;border-radius:19px;
+  background:#fff;box-shadow:0 8px 24px rgba(0,52,107,.07);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.patient-review-card:hover{
+  transform:translateY(-7px) scale(1.025);border-color:rgba(0,84,184,.42);
+  box-shadow:0 18px 38px rgba(0,52,107,.14),0 0 0 3px rgba(0,84,184,.045)
+}
+.patient-review-quote{
+  position:absolute;right:17px;top:7px;color:rgba(0,84,184,.12);
+  font:700 68px/1 Georgia,serif;pointer-events:none
+}
+.patient-review-top{display:flex;align-items:center;gap:11px;min-width:0;padding-right:27px}
+.patient-review-avatar{
+  flex:0 0 43px;width:43px;height:43px;border-radius:50%;object-fit:cover;
+  border:2px solid #eaf4ff
+}
+.patient-review-initials{
+  display:grid;place-items:center;background:#eaf4ff;color:#0054B8;
+  font-size:13px;font-weight:850
+}
+.patient-review-person{display:flex;flex-direction:column;gap:3px;min-width:0}
+.patient-review-person strong{color:#00346B;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patient-review-verified{color:#39724f;font-size:10px;font-weight:700}
+.patient-review-google{margin-left:auto;flex:0 0 19px;width:19px;height:19px}
+.patient-review-google svg{display:block;width:100%;height:100%}
+.patient-review-stars{margin:17px 0 10px;color:#f2b900;font-size:17px;letter-spacing:2px;white-space:nowrap}
+.patient-review-stars span{color:#d7dee6}
+.patient-review-copy{
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;
+  margin:0;color:#50677e;font-size:13px;line-height:1.65
+}
+.patient-review-date{margin-top:auto;padding-top:10px;color:#8a9aab;font-size:10px}
+.patient-reviews-empty{
+  max-width:510px;margin:0 auto;padding:28px 24px;text-align:center;
+  border:1px solid #e2effb;border-radius:17px;background:#fff;
+}
+.patient-reviews-empty-mark{display:block;height:38px;color:#ffc107;font:700 58px/.9 Georgia,serif}
+.patient-reviews-empty p{margin:10px 0 4px;color:#00346B;font-weight:800;font-size:16px}
+.patient-reviews-empty>span:last-child{color:#73869a;font-size:12px}
+.patient-reviews-section.is-visible .patient-reviews-heading{animation:patient-review-enter .65s ease both}
+@keyframes patient-review-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes patient-review-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.patient-review-card{flex-basis:clamp(220px,32vw,260px)}.patient-reviews-track{animation-duration:48s}}
+@media(max-width:600px){
+ .patient-reviews-section{padding:52px 0}
+ .patient-reviews-heading{margin-bottom:22px;padding:0 12px}
+ .patient-reviews-heading p{font-size:13px}
+ .patient-reviews-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+ .patient-reviews-group{gap:13px;padding:0 7px}
+ .patient-review-card{flex-basis: min(78vw,290px);padding:20px}
+ .patient-reviews-track{animation-duration:40s}
+}
+@media(prefers-reduced-motion:reduce){
+ .patient-reviews-track{animation:none!important;transform:none!important}
+ .patient-reviews-heading{animation:none!important}
+ .patient-review-card{transition:none!important}
 }
