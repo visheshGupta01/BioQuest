@@ -11,6 +11,7 @@ export default function Home() {
       <main>
         <LogoIntro />
         <Hero />
+        <HeroSlideshow />
         <TrustSection />
         <ExistingSections />
       </main>
