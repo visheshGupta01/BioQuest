@@ -58,21 +58,6 @@ export default function ServicesBento() {
           </div>
         </div>
       </section>
-      <section className="services-detail-section" id="all-services">
-        <div className="container">
-          <div className="eyebrow">Explore our capabilities</div>
-          <h2>Diagnostic services, explained.</h2>
-          <div className="services-detail-grid">
-            {services.map((service) => (
-              <article className="services-detail" id={`${service.id}-details`} key={service.id}>
-                <h3>{service.name}</h3>
-                <p>{service.description}</p>
-                <a href="#book">Enquire about this service <span aria-hidden="true">→</span></a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

@@ -4,6 +4,7 @@ import Hero from "../components/home/Hero";
 import HeroSlideshow from "../components/home/HeroSlideshow";
 import TrustSection from "../components/home/TrustSection";
 import ExistingSections from "../components/home/ExistingSections";
+import ServicesBento from "../components/home/ServicesBento";
 export default function Home() {
   return (
     <>
@@ -11,8 +12,10 @@ export default function Home() {
       <main>
         <LogoIntro />
         <Hero />
+              <TrustSection />
         <HeroSlideshow />
-        <TrustSection />
+                    <ServicesBento />
+              
         <ExistingSections />
       </main>
       <footer className="footer">
