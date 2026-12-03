@@ -51,3 +51,34 @@
 .carousel-pagination{margin-top:16px}
 @media(max-width:800px){.about-carousel-section{padding:50px 0}.about-carousel{grid-template-columns:1fr}.carousel-image{min-height:230px;grid-row:1}.carousel-copy{padding:28px 34px}.carousel-side-controls{padding:0 10px!important}.carousel-side-controls button{width:36px;height:36px}}
 @media(max-width:520px){.about-carousel-section{padding:42px 0}.carousel-heading{margin-bottom:16px}.carousel-image{min-height:190px}.carousel-copy{padding:24px 28px}.carousel-copy h3{font-size:27px}.carousel-copy p{font-size:13px}.carousel-side-controls{padding:0 8px!important}.carousel-side-controls button{width:34px;height:34px}}
+
+/* BioQuest services: asymmetric photo-led Bento */
+.services-bento-section{width:100%;padding:76px 0 84px;background:#f1f5f8;position:relative;overflow:hidden}
+.services-bento-section .container{max-width:1160px}
+.services-bento-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.services-bento-heading h2{margin:5px 0 0;color:var(--navy);font-family:Manrope, sans-serif;font-size:clamp(32px,4vw,44px);line-height:1.1}
+.services-more-link{display:inline-flex;align-items:center;gap:14px;padding:13px 20px;border:1px solid rgba(15,48,72,.22);border-radius:999px;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.78);transition:background .22s,color .22s,border-color .22s,transform .22s}
+.services-more-link span{font-size:18px;line-height:1}.services-more-link:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
+.services-bento-grid{display:grid;grid-template-columns:1.04fr 1fr;grid-template-rows:repeat(2,minmax(190px,1fr));gap:18px;min-height:490px}
+.service-bento-card{position:relative;display:flex;align-items:flex-end;min-width:0;overflow:hidden;border-radius:22px;background-color:#24445b;background-image:var(--service-image);background-position:center;background-size:cover;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 10px 28px rgba(19,48,68,.10);transition:transform .28s ease,box-shadow .28s ease}
+.service-bento-card:before{content:"";position:absolute;inset:0;background-image:var(--service-image);background-size:cover;background-position:center;z-index:-2;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.service-bento-card .service-card-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,40,.02) 22%,rgba(8,26,40,.18) 48%,rgba(8,26,40,.78) 100%);z-index:-1}
+.service-bento-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(19,48,68,.16)}
+.service-bento-card:hover:before{transform:scale(1.045)}
+.service-card-content{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:28px;max-width:580px}
+.service-card-content strong{font-family:Manrope,sans-serif;font-size:clamp(23px,2.5vw,32px);line-height:1.1;letter-spacing:-.025em}
+.service-card-content>span{max-width:480px;font-size:14px;line-height:1.65;color:rgba(255,255,255,.94)}
+.pathology-card{grid-column:1;grid-row:1 / span 2;min-height:490px}
+.histopathology-card{grid-column:2;grid-row:1}
+.molecular-card{grid-column:2;grid-row:2}
+.services-detail-section{padding:76px 0;background:#fff}
+.services-detail-section h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:clamp(28px,3.5vw,38px);margin:8px 0 28px}
+.services-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.services-detail{padding:24px;border:1px solid #e2e9ee;border-radius:16px;background:#fff;scroll-margin-top:100px}
+.services-detail h3{margin:0 0 10px;color:var(--navy);font-size:20px}
+.services-detail p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.7}
+.services-detail a{color:var(--navy);font-size:13px;font-weight:700;text-decoration:none}
+.services-detail a span{color:#c28a18;margin-left:5px}
+@media(max-width:800px){.services-bento-section{padding:60px 0}.services-bento-grid{min-height:420px;grid-template-rows:repeat(2,minmax(165px,1fr));gap:14px}.pathology-card{min-height:420px}.service-card-content{padding:22px}.service-card-content>span{font-size:13px}.services-detail-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.services-bento-section{padding:48px 0}.services-bento-heading{align-items:flex-start;flex-direction:column;margin-bottom:20px}.services-more-link{padding:11px 16px}.services-bento-grid{display:flex;flex-direction:column;min-height:0}.service-bento-card,.pathology-card{min-height:230px}.service-card-content{padding:20px}.service-card-content strong{font-size:25px}.services-detail-section{padding:52px 0}.services-detail-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.service-bento-card,.service-bento-card:before,.services-more-link{transition:none!important}}
