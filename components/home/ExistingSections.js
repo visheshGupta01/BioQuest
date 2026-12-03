@@ -1,63 +1,8 @@
 "use client";
 import AboutCarousel from "./AboutCarousel";
+import ServicesBento from "./ServicesBento";
 export default function ExistingSections(){return <>        <AboutCarousel />
-        <section className="pale" id="services">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Our capabilities</div>
-                <h2>Diagnostics made simpler.</h2>
-              </div>
-              <p>
-                From everyday wellness to complex investigations, our services
-                are designed for dependable answers and a smoother patient
-                journey.
-              </p>
-            </div>
-            <div className="service-grid">
-              <div className="service">
-                <div className="icon">◒</div>
-                <b>Blood Tests</b>
-                <p>Routine, preventive, and specialized blood work.</p>
-              </div>
-              <div className="service">
-                <div className="icon">✚</div>
-                <b>Complete Health Checkups</b>
-                <p>Thoughtful panels that show the bigger picture.</p>
-              </div>
-              <div className="service">
-                <div className="icon">⌬</div>
-                <b>Biochemistry</b>
-                <p>Reliable analysis for metabolic health.</p>
-              </div>
-              <div className="service">
-                <div className="icon">◉</div>
-                <b>Hematology</b>
-                <p>Clear insights into blood and immune health.</p>
-              </div>
-              <div className="service">
-                <div className="icon">⌁</div>
-                <b>Microbiology</b>
-                <p>Precision testing for infections and cultures.</p>
-              </div>
-              <div className="service">
-                <div className="icon">◌</div>
-                <b>Hormone Testing</b>
-                <p>Support for endocrine and reproductive health.</p>
-              </div>
-              <div className="service">
-                <div className="icon">⌁</div>
-                <b>Genetic & Molecular</b>
-                <p>Advanced testing for deeper answers.</p>
-              </div>
-              <div className="service">
-                <div className="icon">+</div>
-                <b>Preventive Packages</b>
-                <p>Curated plans for every stage of life.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ServicesBento />
         <section id="packages">
           <div className="container">
             <div className="section-head">
