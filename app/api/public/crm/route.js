@@ -28,8 +28,8 @@ function validateContact(body) {
   const name = clean(body.name, 120);
   const phone = clean(body.phone, 24);
   const email = clean(body.email, 254).toLowerCase();
-  if (!name || !phone || phone.replace(/\\D/g, "").length < 7) return null;
-  if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return null;
+  if (!name || !phone || phone.replace(/\D/g, "").length < 7) return null;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   return { name, phone, email };
 }
 
