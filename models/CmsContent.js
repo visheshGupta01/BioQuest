@@ -3,11 +3,10 @@ import mongoose from "mongoose";
 const CmsContentSchema = new mongoose.Schema(
   {
     key: { type: String, required: true, unique: true, index: true },
-    sections: {
-      type: mongoose.Schema.Types.Mixed,
-      required: true,
-      default: {},
-    },
+    // Keep the legacy fields during migration so existing documents remain readable.
+    sections: { type: mongoose.Schema.Types.Mixed, default: undefined },
+    draftSections: { type: mongoose.Schema.Types.Mixed, default: {} },
+    publishedSections: { type: mongoose.Schema.Types.Mixed, default: null },
     status: {
       type: String,
       enum: ["draft", "published"],
@@ -16,6 +15,7 @@ const CmsContentSchema = new mongoose.Schema(
     },
     publishedAt: { type: Date, default: null },
     updatedBy: { type: String, default: "admin" },
+    publishedBy: { type: String, default: null },
   },
   { timestamps: true, minimize: false }
 );
