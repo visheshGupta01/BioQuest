@@ -1,70 +1,10 @@
 "use client";
 import AboutCarousel from "./AboutCarousel";
 import ServicesBento from "./ServicesBento";
+import HealthPackages from "./HealthPackages";
 export default function ExistingSections(){return <>        <AboutCarousel />
         <ServicesBento />
-        <section id="packages">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Choose your care path</div>
-                <h2>Health packages for real life.</h2>
-              </div>
-              <p>
-                Flexible starting points for preventive care, with the freedom
-                to add what matters to you.
-              </p>
-            </div>
-            <div className="package-grid">
-              <div className="package">
-                <h3>Essential Wellness</h3>
-                <div className="price">
-                  ₹ — <small>placeholder</small>
-                </div>
-                <ul>
-                  <li>CBC & ESR</li>
-                  <li>Blood sugar profile</li>
-                  <li>Lipid profile</li>
-                  <li>Liver & kidney screening</li>
-                </ul>
-                <a className="btn outline" href="#book">
-                  Book package
-                </a>
-              </div>
-              <div className="package featured">
-                <span className="tag">Most chosen</span>
-                <h3>Complete Care</h3>
-                <div className="price">
-                  ₹ — <small>placeholder</small>
-                </div>
-                <ul>
-                  <li>Everything in Essential</li>
-                  <li>Thyroid profile</li>
-                  <li>Vitamin screening</li>
-                  <li>Doctor-friendly summary</li>
-                </ul>
-                <a className="btn primary" href="#book">
-                  Book package
-                </a>
-              </div>
-              <div className="package">
-                <h3>Family Protect</h3>
-                <div className="price">
-                  ₹ — <small>placeholder</small>
-                </div>
-                <ul>
-                  <li>Custom family panels</li>
-                  <li>Preventive risk markers</li>
-                  <li>Home collection included</li>
-                  <li>Priority support</li>
-                </ul>
-                <a className="btn outline" href="#book">
-                  Book package
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HealthPackages />
         <section className="pale" id="collection">
           <div className="container">
             <div className="section-head">
