@@ -49,7 +49,18 @@ function ReviewCard({ review }) {
 export default function PatientReviews() {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
-  const reviews = SAMPLE_REVIEWS;
+  const [managedReviews, setManagedReviews] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && Array.isArray(data.content?.reviews)) {
+        const approved = data.content.reviews.filter((item) => item.approved === true).map((item, index) => ({ ...item, id: item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
+        if (approved.length) setManagedReviews(approved);
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  const reviews = managedReviews || SAMPLE_REVIEWS;
   const [duration, setDuration] = useState(48);
 
   useEffect(() => {
