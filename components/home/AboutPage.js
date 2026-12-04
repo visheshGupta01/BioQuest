@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./AboutPage.module.css";
 
@@ -36,23 +36,18 @@ const advantages = [
 ];
 
 function Reveal({ children, className = "" }) {
+  const ref = useRef(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    const node = document.querySelector(\`[data-reveal-id="\${id}"]\`);
-    if (!node) return;
+    if (!ref.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { setShown(true); return; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setShown(true); observer.disconnect(); }
     }, { threshold: 0.12 });
-    observer.observe(node);
+    observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  const id = ReactUseIdFallback();
-  return <div data-reveal-id={id} className={\`\${styles.reveal} \${shown ? styles.revealed : ""} \${className}\`}>{children}</div>;
-}
-function ReactUseIdFallback() {
-  const [id] = useState(() => \`reveal-\${Math.random().toString(36).slice(2)}\`);
-  return id;
+  return <div ref={ref} className={`${styles.reveal} ${shown ? styles.revealed : ""} ${className}`}>{children}</div>;
 }
 
 export default function AboutPage() {

@@ -60,7 +60,7 @@ export async function POST(request) {
       <p><strong>Mobile:</strong> \${escapeHtml(phone)}</p>
       <p><strong>Email:</strong> \${escapeHtml(email || "Not provided")}</p>
       <p><strong>Enquiry type:</strong> \${escapeHtml(type)}</p>
-      <p><strong>Message:</strong></p><p>\${escapeHtml(message).replace(/\\n/g, "<br>")}</p>
+      <p><strong>Message:</strong></p><p>\${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
     \`;
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",

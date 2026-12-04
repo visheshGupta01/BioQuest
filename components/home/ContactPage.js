@@ -6,8 +6,8 @@ import styles from "./ContactPage.module.css";
 
 const phone = "+917250261090";
 const email = "bioquestdiagnosticscenter@gmail.com";
-const address = "CN Honda Showroom, Bariyatu, Ranchi, Jharkhand, India";
-const mapQuery = "BioQuest Diagnostics, CN Honda Showroom, Bariyatu, Ranchi, Jharkhand, India";
+const address = "Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Bariatu, Ranchi, Jharkhand 834009";
+const mapQuery = "Apple Diagnostics Centre, Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Ranchi, Jharkhand 834009";
 const mapUrl = \`https://www.google.com/maps/search/?api=1&query=\${encodeURIComponent(mapQuery)}\`;
 const waUrl = \`https://wa.me/917250261090?text=\${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}\`;
 const photos = [
@@ -76,8 +76,6 @@ function ContactForm() {
 export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reverse, setReverse] = useState(false);
-  const trackRef = useRef(null);
   const galleryRef = useRef(null);
   function moveGallery(direction) {
     setPaused(true);
