@@ -8,8 +8,20 @@ export const dynamic = "force-dynamic";
 
 const SECTIONS = ["healthPackages", "services", "reviews", "contact", "trustStats"];
 const DEFAULTS = {
-  healthPackages: [],
-  services: [],
+  healthPackages: [
+    { name: "Essential Health Checkup", description: "A basic preventive health screening designed to assess general health.", tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"], image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85", visible: true },
+    { name: "Comprehensive Full Body Checkup", description: "A broader health assessment covering multiple major organ systems.", tests: ["Complete Blood Count (CBC)", "Liver Function Test (LFT)", "Kidney Function Test (KFT)", "Thyroid Profile", "Lipid Profile", "Fasting Blood Sugar", "HbA1c", "Urine Routine Examination"], image: "https://images.unsplash.com/photo-1581093458791-9d42e3c3e9d3?auto=format&fit=crop&w=1100&q=85", visible: true },
+    { name: "Advanced Wellness Checkup", description: "A preventive package covering nutritional, metabolic and wellness parameters.", tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Vitamin D", "Vitamin B12", "HbA1c", "Lipid Profile", "Serum Calcium", "Iron Profile"], image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1100&q=85", visible: true },
+    { name: "Diabetes Care Package", description: "A specialised screening package for blood sugar assessment and diabetes monitoring.", tests: ["Fasting Blood Sugar", "Postprandial Blood Sugar", "HbA1c", "Lipid Profile", "Kidney Function Test", "Urine Albumin-to-Creatinine Ratio"], image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1100&q=85", visible: true },
+    { name: "Heart Health Checkup", description: "A screening package focused on cardiovascular risk factors and metabolic health.", tests: ["Total Cholesterol", "HDL Cholesterol", "LDL Cholesterol", "Triglycerides", "Fasting Blood Sugar", "HbA1c", "Kidney Function Test"], image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85", visible: true },
+    { name: "Senior Citizen Health Checkup", description: "A health screening package designed to support older adults.", tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Lipid Profile", "HbA1c", "Vitamin D", "Vitamin B12", "Serum Calcium", "Urine Routine Examination"], image: "https://images.unsplash.com/photo-1576765608866-5b51046452b3?auto=format&fit=crop&w=1100&q=85", visible: true }
+  ],
+  services: [
+    { id: "pathology", name: "Pathology", category: "Diagnostics", description: "Examination of blood, urine and other body samples to help diagnose diseases and monitor health.", image: "/images/services/path.jpeg", features: ["Biological sample examination", "Routine diagnostic analysis", "Health monitoring support"], visible: true },
+    { id: "histopathology", name: "Histopathology", category: "Diagnostics", description: "Microscopic examination of tissue samples to help identify abnormal tissue changes and disease.", image: "/images/services/histo.jpeg", features: ["Tissue sample examination", "Microscopic tissue assessment", "Evaluation of abnormal tissue changes"], visible: true },
+    { id: "molecular-biology", name: "Molecular Biology", category: "Diagnostics", description: "DNA and RNA-based diagnostic methods used to investigate specific genetic material associated with disease.", image: "/images/services/mole.jpeg", features: ["DNA and RNA analysis", "Molecular diagnostic methods"], visible: true },
+    { id: "microbiology", name: "Microbiology", category: "Diagnostics", description: "Study of microorganisms in clinical specimens to help investigate possible infectious causes of illness.", image: "/images/services/micro.jpeg", features: ["Microscopic examination of specimens", "Culture-based laboratory methods"], visible: true }
+  ],
   reviews: [],
   contact: {
     phone: "+917250261090",
