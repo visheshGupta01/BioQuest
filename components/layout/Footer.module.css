@@ -41,3 +41,127 @@
 @media(max-width:900px){.top{align-items:flex-start;flex-direction:column;gap:24px}.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 42px}.brandColumn{grid-column:1/-1}.description{max-width:560px}}
 @media(max-width:560px){.inner{width:min(calc(100% - 34px),460px)}.top{padding:32px 0 26px;gap:22px}.brandLine strong{font-size:19px}.columns{grid-template-columns:1fr;gap:27px;padding:32px 0}.brandColumn{grid-column:auto}.linkColumn h3{margin-bottom:12px}.linkColumn ul{gap:10px}.bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0;gap:13px}}
 @media(prefers-reduced-motion:reduce){.top,.brandColumn,.linkColumn,.whatsapp,.linkColumn a,.linkColumn a:after,.contactButton,.topButton{transition:none!important}.top,.brandColumn,.linkColumn{opacity:1;transform:none}}
+
+
+/* Footer contact and location feature */
+.footerContactSection {
+  padding: 42px 0 48px;
+  color: #fff;
+}
+.footerContactHeading {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+.footerEyebrow {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--g);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.footerContactHeading h2 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(27px, 3vw, 40px)/1.16 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.footerContactHeading > p {
+  max-width: 470px;
+  margin: 0 0 2px auto;
+  color: #c9d4df;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.footerContactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.footerContactCard {
+  min-width: 0;
+  padding: 27px 28px;
+  border: 1px solid rgba(210, 225, 239, .2);
+  border-radius: 21px;
+  background: rgba(255,255,255,.055);
+}
+.footerContactCard h3 {
+  margin: 0 0 20px;
+  color: var(--g);
+  font-size: 20px;
+  font-weight: 800;
+}
+.footerDetails {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footerDetails li {
+  display: grid;
+  grid-template-columns: 19px minmax(0,1fr);
+  align-items: start;
+  gap: 10px;
+  color: #d8e2ec;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.footerDetails li > svg,.hoursMark {color:var(--g);margin-top:2px}
+.footerDetails a {color:#e6edf4;overflow-wrap:anywhere;transition:color .2s}
+.footerDetails a:hover {color:var(--g)}
+.hoursMark {font-size:19px;line-height:1}
+.emailTeamButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: var(--g);
+  color: #20243f;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform .2s,background .2s;
+}
+.emailTeamButton:hover {transform:translateY(-2px);background:#ffc247}
+.mapDescription {margin:-7px 0 18px;color:#d8e2ec;font-size:14px}
+.mapPreview {
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 22% 25%,rgba(255,255,255,.5),transparent 32%),
+    linear-gradient(135deg,#dce9ed,#a9c3ce);
+  color: #102b43;
+  text-align: center;
+  transition:filter .2s,transform .2s;
+}
+.mapPreview:hover {filter:brightness(1.04);transform:translateY(-2px)}
+.mapPin {display:grid;place-items:center;color:#c17c00}
+.mapPreview strong {font-size:17px}
+.mapAction {font-size:12px;font-weight:800;color:#31536a}
+.locationNote {margin:12px 0 0;color:#c2d0dc;font-size:11px;line-height:1.5}
+@media(max-width:900px) {
+  .footerContactHeading {grid-template-columns:1fr;gap:13px}
+  .footerContactHeading > p {margin:0;max-width:600px}
+}
+@media(max-width:600px) {
+  .footerContactSection {padding:32px 0 36px}
+  .footerContactGrid {grid-template-columns:1fr;gap:14px}
+  .footerContactCard {padding:22px 19px;border-radius:17px}
+  .footerContactCard h3 {font-size:18px}
+  .footerDetails li {font-size:13px}
+  .mapPreview {min-height:175px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .emailTeamButton,.mapPreview {transition:none}
+}
