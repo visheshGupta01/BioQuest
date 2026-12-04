@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 const services = [
   {
     id: "pathology",
@@ -26,6 +30,18 @@ const services = [
 ];
 
 export default function ServicesBento() {
+  const [managedServices, setManagedServices] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && Array.isArray(data.content?.services)) {
+        const published = data.content.services.filter((item) => item.visible !== false);
+        if (published.length) setManagedServices(published.map((item, index) => ({ id: item.id || `service-${index}`, name: item.name || "Service", description: item.description || "", image: item.image || "", className: index === 0 ? "service-bento-card pathology-card" : index === 1 ? "service-bento-card histopathology-card" : "service-bento-card molecular-card" })));
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  const visibleServices = managedServices || services;
   return (
     <>
       <section className="services-bento-section" id="services">
@@ -40,7 +56,7 @@ export default function ServicesBento() {
             </a>
           </div>
           <div className="services-bento-grid">
-            {services.map((service) => (
+            {visibleServices.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.id}-details`}
