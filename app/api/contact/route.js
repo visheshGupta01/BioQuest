@@ -15,6 +15,9 @@ function escapeHtml(value) {
 
 export async function POST(request) {
   try {
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > 10000) return NextResponse.json({ error: "Your message is too large. Please shorten it and try again." }, { status: 413 });
+
     const origin = request.headers.get("origin");
     const host = request.headers.get("host");
     if (origin && host) {
@@ -33,7 +36,7 @@ export async function POST(request) {
 
     const body = await request.json();
     // A hidden honeypot field catches simple automated form submissions.
-    if (clean(body.website, 200)) return NextResponse.json({ ok: true });
+    if (clean(body.website, 200)) return NextResponse.json({ error: "Unable to submit this enquiry." }, { status: 400 });
     const name = clean(body.name, 90);
     const phone = clean(body.phone, 20);
     const email = clean(body.email, 160);
