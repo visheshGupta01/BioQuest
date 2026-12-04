@@ -10,27 +10,16 @@ const slides = [
 
 export default function Hero() {
   const [active, setActive] = useState(0);
-  const [animate, setAnimate] = useState(true);
+
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setAnimate(true);
-      setActive((current) => current + 1);
+      setActive((current) => (current + 1) % slides.length);
     }, 3000);
     return () => window.clearInterval(timer);
   }, []);
 
-  const handleTransitionEnd = () => {
-    if (active === slides.length) {
-      setAnimate(false);
-      setActive(0);
-    }
-  };
-
-  const goToSlide = (index) => {
-    setAnimate(true);
-    setActive(index);
-  };
+  const goToSlide = (index) => setActive(index);
 
   return (
     <section className="hero" id="home">
@@ -58,27 +47,16 @@ export default function Hero() {
 
         <div className="hero-art hero-slideshow" aria-label="BioQuest laboratory image slideshow">
           <div className="hero-slideshow-viewport">
-            <div
-              className={`hero-slideshow-track${animate ? " is-animated" : ""}`}
-              style={{ transform: `translateX(-${active * 100}%)` }}
-              onTransitionEnd={handleTransitionEnd}
-            >
-              {slides.map((slide, index) => (
-                <img
-                  className="hero-slideshow-image"
-                  src={slide.src}
-                  alt={slide.alt}
-                  key={slide.src}
-                  loading={index === 0 ? "eager" : "lazy"}
-                />
-              ))}
+            {slides.map((slide, index) => (
               <img
-                className="hero-slideshow-image"
-                src={slides[0].src}
-                alt={slides[0].alt}
-                aria-hidden="true"
+                key={slide.src}
+                className={`hero-slideshow-image${active === index ? " is-active" : ""}`}
+                src={slide.src}
+                alt={slide.alt}
+                loading={index === 0 ? "eager" : "lazy"}
+                aria-hidden={active !== index}
               />
-            </div>
+            ))}
           </div>
           <div className="hero-slideshow-dots" aria-label="Choose slideshow image">
             {slides.map((slide, index) => (
