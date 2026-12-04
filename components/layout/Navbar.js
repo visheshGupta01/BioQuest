@@ -22,7 +22,7 @@ export default function Navbar() {
     <>
       <div className="topbar"><div className="container">
         <span><strong>New:</strong> Home sample collection now available in select locations</span>
-        <span>Mon–Sat · 7:00 AM–8:00 PM</span>
+        <span>Call ahead to confirm opening hours</span>
       </div></div>
       <header>
         <div className="container nav">

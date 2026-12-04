@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./Footer.module.css";
 
-const phone = "+918420072725";
-const email = "bioquestpathlabs2026@gmail.com";
-const address = "222/1, MC Garden Rd, Jheel Bagan, 2nd Lane, CRPFCamp, Kolkata, West Bengal 700030";
+const phone = "+917250261090";
+const email = "bioquestdiagnosticscenter@gmail.com";
+const address = "Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Bariatu, Ranchi, Jharkhand 834009";
 
 function Icon({ name, size = 18 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -57,11 +57,11 @@ export default function Footer() {
           <a href="/#home" className={styles.logoLink}><img src="/logo.png" alt="Bio-Quest Path Labs"/></a>
           <p className={styles.description}>Bio-Quest Path Labs is committed to delivering accurate, reliable and advanced diagnostic services to support better healthcare and healthier lives.</p>
           <ul className={styles.contactList}>
-            <li><Icon name="phone"/><a href="tel:+918420072725">{phone}</a></li>
+            <li><Icon name="phone"/><a href="tel:+917250261090">{phone}</a></li>
             <li><Icon name="mail"/><a href={`mailto:${email}`}>{email}</a></li>
-            <li><Icon name="pin"/><a href="https://www.google.com/maps/search/?api=1&query=222%2F1%2C+MC+Garden+Rd%2C+Jheel+Bagan%2C+Kolkata%2C+West+Bengal+700030" target="_blank" rel="noreferrer">{address}</a></li>
+            <li><Icon name="pin"/><a href="https://www.google.com/maps/search/?api=1&query=Dev+Damodar+Building%2C+First+Floor%2C+Bariatu+Road%2C+Behind+C+N+Honda+Showroom%2C+Ranchi+Jharkhand+834009" target="_blank" rel="noreferrer">{address}</a></li>
           </ul>
-          <a className={styles.whatsapp} href="https://wa.me/918420072725" target="_blank" rel="noreferrer"><Icon name="whatsapp"/> Chat on WhatsApp</a>
+          <a className={styles.whatsapp} href="https://wa.me/917250261090" target="_blank" rel="noreferrer"><Icon name="whatsapp"/> Chat on WhatsApp</a>
         </section>
         {groups.map(group=><nav className={styles.linkColumn} aria-label={group.title} key={group.title}><h3>{group.title}</h3><ul>{group.links.map(([label,href])=><li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
         <nav className={styles.linkColumn} aria-label="Help and support"><h3>Help &amp; Support</h3><ul>
