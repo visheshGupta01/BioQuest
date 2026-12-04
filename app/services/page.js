@@ -1,17 +1,17 @@
 import Navbar from "../../components/layout/Navbar";
-import ServicesBento from "../../components/home/ServicesBento";
+import ServicesDetailed from "../../components/home/ServicesDetailed";
 import Footer from "../../components/layout/Footer";
 
 export const metadata = {
-  title: "Our Services | BioQuest Diagnostics",
-  description: "Explore Pathology, Histopathology and Molecular Biology services at BioQuest Diagnostics."
+  title: "Diagnostic Services | BioQuest Diagnostics",
+  description: "Explore BioQuest Diagnostics laboratory services, including Pathology, Histopathology and Molecular Biology."
 };
 
 export default function ServicesPage() {
   return (
     <>
       <Navbar />
-      <main><ServicesBento /></main>
+      <ServicesDetailed />
       <Footer />
     </>
   );
