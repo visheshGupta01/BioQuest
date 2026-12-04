@@ -30,6 +30,15 @@ const services = [
     detail: "Molecular diagnostic techniques analyse genetic material and can support the investigation of selected infections and molecular abnormalities.",
     areas: ["DNA and RNA analysis", "Molecular diagnostic methods", "Investigation of genetic material"],
     benefits: ["Examines specific genetic material", "Supports detailed molecular investigation", "Provides information for clinical assessment"]
+  },
+  {
+    id: "microbiology", number: "04", name: "Microbiology",
+    headline: "Understanding Microorganisms Through Laboratory Science",
+    image: "/images/services/micro.jpeg", alt: "Microbiology laboratory with culture plates and microscope",
+    intro: "Microbiology focuses on the study of microorganisms in clinical specimens to help investigate possible infectious causes of illness.",
+    detail: "Depending on the tests available and the specimen submitted, microbiology methods may include microscopic examination, culture and other laboratory techniques. Results are interpreted alongside the patient's clinical information.",
+    areas: ["Study of clinically relevant microorganisms", "Microscopic examination of specimens", "Culture-based laboratory methods"],
+    benefits: ["Can help investigate suspected infections", "May support identification of microorganisms", "Can guide further clinical assessment"]
   }
 ];
 
@@ -115,7 +124,7 @@ export default function ServicesDetailed() {
             <article className={styles.serviceCard} id={service.id} key={service.id}>
               <div className={styles.photoWrap}>
                 <img src={service.image} alt={service.alt} loading={index === 0 ? "eager" : "lazy"} />
-                <span className={styles.photoNumber}>{service.number} <i>/ 03</i></span>
+                <span className={styles.photoNumber}>{service.number} <i>/ 04</i></span>
               </div>
               <div className={styles.content}>
                 <div className={styles.cardEyebrow}>BIOQUEST DIAGNOSTICS <span>•</span> SERVICE {service.number}</div>
