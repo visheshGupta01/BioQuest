@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./ServicesDetailed.module.css";
 
-const services = [
+const DEFAULT_SERVICES = [
   {
     id: "pathology", number: "01", name: "Pathology",
     headline: "Understanding Health Through Laboratory Analysis",
@@ -50,7 +50,27 @@ const strengths = [
 ];
 
 export default function ServicesDetailed() {
-  const [activeService, setActiveService] = useState(services[0].id);
+  const [services, setServices] = useState(DEFAULT_SERVICES);
+  const [activeService, setActiveService] = useState(DEFAULT_SERVICES[0].id);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && Array.isArray(data.content?.services)) {
+        const published = data.content.services.filter((item) => item.visible !== false);
+        if (published.length) {
+          const next = published.map((item, index) => {
+            const fallback = DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
+            const id = item.id || String(item.name || ("service-" + index)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            return { ...fallback, id, number: String(index + 1).padStart(2, "0"), name: item.name || fallback.name, headline: item.headline || fallback.headline, image: item.image || fallback.image, intro: item.description || item.intro || fallback.intro, detail: item.detail || item.description || fallback.detail, areas: Array.isArray(item.features) && item.features.length ? item.features : fallback.areas, benefits: Array.isArray(item.benefits) && item.benefits.length ? item.benefits : fallback.benefits };
+          });
+          setServices(next);
+          setActiveService(next[0].id);
+        }
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const nodes = services.map(({ id }) => document.getElementById(id)).filter(Boolean);
@@ -79,7 +99,7 @@ export default function ServicesDetailed() {
       revealObserver.disconnect();
       activeObserver.disconnect();
     };
-  }, []);
+  }, [services]);
 
   const jumpToService = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
