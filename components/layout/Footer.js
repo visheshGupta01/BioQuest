@@ -86,9 +86,9 @@ export default function Footer() {
               <li><Icon name="pin" size={17}/><span>{contactAddress}</span></li>
               <li><Icon name="phone" size={17}/><a href={`tel:${contactPhone}`}>{contactPhone}</a></li>
               <li><Icon name="mail" size={17}/><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
-              <li><span className={styles.hoursMark}>◷</span><span>Call us to confirm current opening hours and home collection availability.</span></li>
+              <li><span className={styles.hoursMark}>◷</span><span>{hoursText}</span></li>
             </ul>
-            <a className={styles.emailTeamButton} href={`mailto:${email}?subject=${encodeURIComponent("Enquiry for BioQuest Diagnostics")}`}>Email our team <span aria-hidden="true">→</span></a>
+            <a className={styles.emailTeamButton} href={`mailto:${contactEmail}?subject=${encodeURIComponent("Enquiry for BioQuest Diagnostics")}`}>Email our team <span aria-hidden="true">→</span></a>
           </div>
           <div className={styles.footerContactCard}>
             <h3>Find a centre</h3>
