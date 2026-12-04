@@ -42,12 +42,12 @@ export default function ServicesDetailed() {
   useEffect(() => {
     const nodes = services.map(({ id }) => document.getElementById(id)).filter(Boolean);
     if (!("IntersectionObserver" in window) || !nodes.length) return;
-    const observer = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries) => {\n      entries.forEach((entry) => {\n        if (entry.isIntersecting) {\n          entry.target.classList.add(styles.revealed);\n          revealObserver.unobserve(entry.target);\n        }\n      });\n    }, { threshold: 0.12 });\n    nodes.forEach((node) => revealObserver.observe(node));\n    const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActiveService(visible.target.id);
     }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] });
     nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); revealObserver.disconnect(); };
   }, []);
 
   const jumpToService = (id) => {
