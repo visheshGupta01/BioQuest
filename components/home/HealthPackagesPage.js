@@ -303,7 +303,7 @@ export default function HealthPackagesPage() {
         <span className={styles.eyebrow}>YOUR WELLNESS JOURNEY STARTS HERE</span>
         <h2>Take the First Step Towards a Healthier Tomorrow</h2>
         <p>Discover the right health checkup package for your healthcare needs.</p>
-        <div className={styles.ctaActions}><button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Checkup <span>→</span></button><Link href="/#footer-contact" className={styles.ctaSecondary}>Contact Our Team</Link></div>
+        <div className={styles.ctaActions}>{packages.length > 0 ? <button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Checkup <span>→</span></button> : <Link href="/contact" className={styles.ctaPrimary}>Contact Our Team <span>→</span></Link>}<Link href="/#footer-contact" className={styles.ctaSecondary}>Contact Our Team</Link></div>
       </section>
       {selected && <BookingModal selected={selected} onClose={() => setSelected(null)} />}
     </div>
