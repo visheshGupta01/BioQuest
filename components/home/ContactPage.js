@@ -101,8 +101,9 @@ export default function ContactPage() {
   const mapUrl = siteContact?.mapUrl || DEFAULT_MAP_URL;
   const whatsappNumber = (siteContact?.whatsapp || phone).replace(/\D/g, "");
   const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}`;
-  const openingHours = (siteContact?.openingHours || []).filter((item) => item.day).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
+  const openingHours = (siteContact?.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
   const hoursNote = siteContact?.hoursNote || "Please call to confirm current opening hours.";
+  const contactFaqs = faqs.map(([question, answer]) => question.toLowerCase().includes("opening hours") ? [question, openingHours || hoursNote] : [question, answer]);
   const [openFaq, setOpenFaq] = useState(0);
   const [paused, setPaused] = useState(false);
   const galleryRef = useRef(null);
@@ -147,7 +148,7 @@ export default function ContactPage() {
     <section className={`${styles.section} ${styles.faqSection}`}>
       <div className={styles.wrap}>
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>NEED TO KNOW?</span><h2>Frequently asked <em>questions.</em></h2><p>Helpful starting points. For current test availability, policies and schedules, please confirm directly with the laboratory.</p></Reveal>
-        <div className={styles.faqList}>{faqs.map(([question, answer], index) => <article className={`${styles.faqItem} ${openFaq === index ? styles.faqOpen : ""}`} key={question}><button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index}><span>{question}</span><i>{openFaq === index ? "−" : "+"}</i></button><div className={styles.faqAnswer} aria-hidden={openFaq !== index}><p>{answer}</p></div></article>)}</div>
+        <div className={styles.faqList}>{contactFaqs.map(([question, answer], index) => <article className={`${styles.faqItem} ${openFaq === index ? styles.faqOpen : ""}`} key={question}><button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index}><span>{question}</span><i>{openFaq === index ? "−" : "+"}</i></button><div className={styles.faqAnswer} aria-hidden={openFaq !== index}><p>{answer}</p></div></article>)}</div>
       </div>
     </section>
 
