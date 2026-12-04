@@ -23,7 +23,7 @@ export default function Hero() {
         {slides.map((slide, index) => (
           <div
             key={slide.src}
-            className={`hero-background-slide${active === index ? " is-active" : ""}`}
+            className={`hero-background-slide${active === index ? " is-active" : index === (active + 1) % slides.length ? " is-next" : index === (active - 1 + slides.length) % slides.length ? " is-previous" : " is-hidden"}`}
             style={{ backgroundImage: `url("${slide.src}")` }}
           />
         ))}

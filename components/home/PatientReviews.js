@@ -13,10 +13,6 @@ const SAMPLE_REVIEWS = [
   { id: "sample-06", name: "Sample Patient 06", text: "Well managed service, friendly assistance and a smooth visit. I felt looked after throughout.", rating: 5, demo: true },
 ];
 
-function getInitials(name = "") {
-  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-}
-
 function GoogleReviewsMark() {
   return (
     <svg viewBox="0 0 48 48" role="img" aria-label="Google review" focusable="false">
@@ -35,11 +31,6 @@ function ReviewCard({ review }) {
     <article className="patient-review-card">
       <span className="patient-review-quote" aria-hidden="true">“</span>
       <div className="patient-review-top">
-        {review.avatarUrl ? (
-          <img className="patient-review-avatar" src={review.avatarUrl} alt="" loading="lazy" />
-        ) : (
-          <span className="patient-review-avatar patient-review-initials" aria-hidden="true">{getInitials(name)}</span>
-        )}
         <div className="patient-review-person">
           <strong>{name}</strong>
           {review.demo ? <span className="patient-review-demo">Demo content</span> : review.verified && <span className="patient-review-verified"><span aria-hidden="true">✓</span> Verified patient</span>}
