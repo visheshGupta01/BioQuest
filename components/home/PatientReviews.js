@@ -8,6 +8,15 @@ import { useEffect, useRef, useState } from "react";
  * source?: "google" | "website", date?, published: true }] }.
  * The public endpoint must return only patient-approved, published reviews.
  */
+const SAMPLE_REVIEWS = [
+  { id: "sample-01", name: "Sample Patient 01", text: "The staff were welcoming and guided me through the entire process. The experience felt smooth and well organised.", rating: 5, demo: true },
+  { id: "sample-02", name: "Sample Patient 02", text: "Booking the test was straightforward, and I appreciated the clear instructions and professional service.", rating: 5, demo: true },
+  { id: "sample-03", name: "Sample Patient 03", text: "A clean and comfortable centre with a helpful team. Everything was explained clearly from start to finish.", rating: 5, demo: true },
+  { id: "sample-04", name: "Sample Patient 04", text: "The process was efficient and the staff were courteous. I had a reassuring experience during my visit.", rating: 5, demo: true },
+  { id: "sample-05", name: "Sample Patient 05", text: "The team was attentive and made the diagnostic process easy to understand. Thank you for the care.", rating: 5, demo: true },
+  { id: "sample-06", name: "Sample Patient 06", text: "Well managed service, friendly assistance and a smooth visit. I felt looked after throughout.", rating: 5, demo: true },
+];
+
 function getInitials(name = "") {
   return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 }
@@ -37,7 +46,7 @@ function ReviewCard({ review }) {
         )}
         <div className="patient-review-person">
           <strong>{name}</strong>
-          {review.verified && <span className="patient-review-verified"><span aria-hidden="true">✓</span> Verified patient</span>}
+          {review.demo ? <span className="patient-review-demo">Demo content</span> : review.verified && <span className="patient-review-verified"><span aria-hidden="true">✓</span> Verified patient</span>}
         </div>
         {review.source === "google" && <span className="patient-review-google"><GoogleReviewsMark /></span>}
       </div>
@@ -53,7 +62,7 @@ function ReviewCard({ review }) {
 export default function PatientReviews() {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
-  const [reviews, setReviews] = useState([]);
+  const [reviews, setReviews] = useState(SAMPLE_REVIEWS);
   const [loading, setLoading] = useState(true);
   const [duration, setDuration] = useState(48);
 
@@ -72,7 +81,7 @@ export default function PatientReviews() {
           ? items.filter((review) => review && review.published === true && review.name && review.text)
           : []);
       } catch (error) {
-        if (error.name !== "AbortError") setReviews([]);
+        if (error.name !== "AbortError") setReviews(SAMPLE_REVIEWS);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
