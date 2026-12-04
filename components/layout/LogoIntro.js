@@ -28,11 +28,7 @@ export default function LogoIntro() {
   if (!visible) return null;
 
   return (
-    <div className={styles.overlay} role="presentation" onAnimationEnd={(event) => {
-      if (event.target === event.currentTarget && event.animationName === styles.exit) {
-        dismiss();
-      }
-    }}>
+    <div className={styles.overlay} role="presentation">
       <video
         ref={videoRef}
         className={styles.video}
