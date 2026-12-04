@@ -56,7 +56,7 @@ export default function ServicesDetailed() {
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && Array.isArray(data.content?.services)) {
+      if (active && data.success && data.configured && Array.isArray(data.content?.services)) {
         const published = data.content.services.filter((item) => item.visible !== false);
         if (published.length) {
           const next = published.map((item, index) => {
