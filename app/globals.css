@@ -349,3 +349,27 @@
 .patient-review-sample-tag{
   color:#8b6a17;font-size:9px;font-weight:800;letter-spacing:.04em;
 }
+
+
+/* BioQuest health package cards — off-white and gold finish */
+.health-package-card{
+  background:#f7fbff;
+  border:2px solid var(--hp-gold);
+  box-shadow:0 10px 28px rgba(0,52,107,.10);
+}
+.health-package-card::before{
+  background:none;
+}
+.health-package-card:hover{
+  background:#f7fbff;
+  box-shadow:0 20px 42px rgba(0,52,107,.16);
+}
+.health-package-content h3{
+  color:var(--hp-navy);
+}
+.health-package-note{
+  color:#50677e;
+}
+.health-package-content li{
+  color:#50677e;
+}
