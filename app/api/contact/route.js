@@ -43,7 +43,8 @@ export async function POST(request) {
     const type = clean(body.type, 80);
     const message = clean(body.message, 2000);
 
-    if (name.length < 2 || !/^[+()\d\s.-]{8,20}$/.test(phone) || message.length < 10 || !type) {
+    const allowedTypes = ["General Enquiry", "Book a Laboratory Test", "Health Package Enquiry", "Appointment Booking", "Home Sample Collection Enquiry", "Test Report Enquiry", "Other"];
+    if (name.length < 2 || !/^[+()\d\s.-]{8,20}$/.test(phone) || message.length < 10 || !allowedTypes.includes(type)) {
       return NextResponse.json({ error: "Please check your name, mobile number and message." }, { status: 400 });
     }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
