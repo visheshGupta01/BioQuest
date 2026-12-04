@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Public CMS contract: GET /api/public/patient-reviews
- * Return { reviews: [{ id, name, text, rating, avatarUrl?, verified?,
- * source?: "google" | "website", date?, published: true }] }.
- * The public endpoint must return only patient-approved, published reviews.
  */
 const SAMPLE_REVIEWS = [
   { id: "sample-01", name: "Sample Patient 01", text: "The staff were welcoming and guided me through the entire process. The experience felt smooth and well organised.", rating: 5, demo: true },
@@ -62,33 +58,8 @@ function ReviewCard({ review }) {
 export default function PatientReviews() {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
-  const [reviews, setReviews] = useState(SAMPLE_REVIEWS);
-  const [loading, setLoading] = useState(true);
+  const reviews = SAMPLE_REVIEWS;
   const [duration, setDuration] = useState(48);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    async function loadReviews() {
-      try {
-        const response = await fetch("/api/public/patient-reviews", {
-          signal: controller.signal,
-          headers: { Accept: "application/json" },
-        });
-        if (!response.ok) throw new Error("Patient reviews are unavailable");
-        const payload = await response.json();
-        const items = Array.isArray(payload) ? payload : payload.reviews;
-        setReviews(Array.isArray(items)
-          ? items.filter((review) => review && review.published === true && review.name && review.text)
-          : []);
-      } catch (error) {
-        if (error.name !== "AbortError") setReviews(SAMPLE_REVIEWS);
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-    loadReviews();
-    return () => controller.abort();
-  }, []);
 
   useEffect(() => {
     const group = groupRef.current;
@@ -134,8 +105,8 @@ export default function PatientReviews() {
         ) : (
           <div className="patient-reviews-empty" role="status">
             <span className="patient-reviews-empty-mark" aria-hidden="true">“</span>
-            <p>{loading ? "Loading patient experiences…" : "Patient stories will appear here soon."}</p>
-            {!loading && <span>Only approved patient reviews are displayed.</span>}
+            <p>"Patient stories will appear here soon."</p>
+            <span>Sample testimonials are displayed for layout preview.</span>
           </div>
         )}
       </div>
