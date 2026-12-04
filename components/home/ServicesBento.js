@@ -35,7 +35,7 @@ export default function ServicesBento() {
               <div className="eyebrow">What we do</div>
               <h2>Our Services</h2>
             </div>
-            <a className="services-more-link" href="#all-services">
+            <a className="services-more-link" href="/services">
               More Services Info <span aria-hidden="true">→</span>
             </a>
           </div>
