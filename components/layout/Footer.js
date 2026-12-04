@@ -35,7 +35,7 @@ export default function Footer() {
   const contactPhone = siteContact?.phone || phone;
   const contactEmail = siteContact?.email || email;
   const contactAddress = siteContact?.address || address;
-  const contactWhatsapp = (siteContact?.whatsapp || contactPhone).replace(/\\D/g, "");
+  const contactWhatsapp = (siteContact?.whatsapp || contactPhone).replace(/\D/g, "");
   const contactMap = siteContact?.mapUrl || "https://www.google.com/maps/search/?api=1&query=Dev+Damodar+Building%2C+First+Floor%2C+Bariatu+Road%2C+Behind+C+N+Honda+Showroom%2C+Bariatu%2C+Ranchi%2C+Jharkhand+834009";
   const openingHours = (siteContact?.openingHours || []).filter((item) => item.day).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Call to confirm"}`).join(" · ");
   const hoursText = openingHours || siteContact?.hoursNote || "Call us to confirm current opening hours and home collection availability.";
