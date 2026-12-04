@@ -1,5 +1,6 @@
 import Navbar from "../../components/layout/Navbar";
 import ServicesBento from "../../components/home/ServicesBento";
+import Footer from "../../components/layout/Footer";
 
 export const metadata = {
   title: "Our Services | BioQuest Diagnostics",
@@ -10,15 +11,8 @@ export default function ServicesPage() {
   return (
     <>
       <Navbar />
-      <main>
-        <ServicesBento />
-      </main>
-      <footer className="footer">
-        <div className="container">
-          <img src="/bioquest-logo.svg" alt="BioQuest Diagnostics" />
-          <small>© 2026 BioQuest Diagnostics.</small>
-        </div>
-      </footer>
+      <main><ServicesBento /></main>
+      <Footer />
     </>
   );
 }
