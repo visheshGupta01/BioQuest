@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./HealthPackagesPage.module.css";
 
-const packages = [
+const DEFAULT_PACKAGES = [
   {
     number: "01",
     name: "Essential Health Checkup",
@@ -196,7 +196,7 @@ function PackageCard({ item, index, onBook }) {
         </div>
         <div className={styles.testSummary}>
           <span>{item.tests.length} listed tests</span>
-          <span className={styles.priceNote}>Pricing: Contact BioQuest</span>
+          <span className={styles.priceNote}>{item.price ? `Price: ${item.price}` : "Pricing: Contact BioQuest"}</span>
         </div>
         <div className={styles.packageActions}>
           <button className={styles.primaryButton} type="button" onClick={() => onBook(item)}>Book Package <span>→</span></button>
@@ -213,7 +213,28 @@ function PackageCard({ item, index, onBook }) {
 }
 
 export default function HealthPackagesPage() {
+  const [packages, setPackages] = useState(DEFAULT_PACKAGES);
   const [selected, setSelected] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && Array.isArray(data.content?.healthPackages)) {
+        const published = data.content.healthPackages.filter((item) => item.visible !== false);
+        if (published.length) setPackages(published.map((item, index) => ({
+          number: String(index + 1).padStart(2, "0"),
+          name: item.name || "Health Package",
+          description: item.description || item.note || "",
+          tests: Array.isArray(item.tests) ? item.tests : [],
+          benefits: item.benefits || "Please contact BioQuest for package details.",
+          suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
+          price: item.price || "",
+          image: item.image || DEFAULT_PACKAGES[index % DEFAULT_PACKAGES.length]?.image,
+          imageAlt: item.imageAlt || item.name || "Health package"
+        })));
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, []);
