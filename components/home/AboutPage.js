@@ -68,7 +68,7 @@ export default function AboutPage() {
     <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroImage} />
-        <div className={styles.heroShade} />
+        <div className={styles.heroShade} /><span className={styles.heroPhotoNote}>Illustrative stock photography</span>
         <div className={styles.wrap}>
           <span className={styles.eyebrow}>ABOUT BIOQUEST DIAGNOSTICS</span>
           <h1>Precision in Diagnostics.<br /><em>Excellence in Healthcare.</em></h1>
