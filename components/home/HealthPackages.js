@@ -65,7 +65,7 @@ function PackageCard({ item, index, revealed }) {
 
 export default function HealthPackages({ showMoreLink = true }) {
   const sectionRef = useRef(null);
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(false);\n  const [managedPackages, setManagedPackages] = useState(null);\n\n  useEffect(() => {\n    let active = true;\n    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {\n      if (active && data.success && Array.isArray(data.content?.healthPackages)) {\n        const published = data.content.healthPackages.filter((item) => item.visible !== false);\n        if (published.length) setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));\n      }\n    }).catch(() => {});\n    return () => { active = false; };\n  }, []);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -94,7 +94,7 @@ export default function HealthPackages({ showMoreLink = true }) {
           <p>Comprehensive health checkups designed for a healthier tomorrow.</p>
         </div>
         <div className="health-packages-grid">
-          {healthPackages.map((item, index) => (
+          {(managedPackages || healthPackages).map((item, index) => (
             <PackageCard key={item.name} item={item} index={index} revealed={revealed} />
           ))}
         </div>
