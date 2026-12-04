@@ -18,8 +18,8 @@ function Icon({ name, size = 18 }) {
   return <svg {...common}>{paths[name]}</svg>;
 }
 const groups = [
-  { title: "Quick Links", links: [["Home","/#home"],["About Us","/#discover"],["Our Services","/services"],["Health Packages","/health-packages"],["Patient Reviews","/#patient-reviews"],["Contact Us","#footer-contact"]] },
-  { title: "Our Services", links: [["Pathology","/services#pathology"],["Microbiology","/services#microbiology"],["Histopathology","/services#histopathology"],["Molecular Biology","/services#molecular-biology"],["Health Checkup Packages","/health-packages"],["Home Sample Collection","/#collection"]] }
+  { title: "Quick Links", links: [["Home","/#home"],["About Us","/#home"],["Our Services","/services"],["Health Packages","/health-packages"],["Patient Reviews","/#patient-reviews"],["Contact Us","#footer-contact"]] },
+  { title: "Our Services", links: [["Pathology","/services"],["Microbiology","/services"],["Histopathology","/services"],["Molecular Biology","/services"],["Health Checkup Packages","/health-packages"],["Home Sample Collection","/#collection"]] }
 ];
 const policy = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
