@@ -100,7 +100,7 @@ export default function HealthPackages({ showMoreLink = true }) {
         </div>
         {showMoreLink && (
           <div className="health-packages-more">
-            <a href="/health-packages">View All Packages <span aria-hidden="true">→</span></a>
+            <a href="/health-packages">View More Packages <span aria-hidden="true">→</span></a>
           </div>
         )}
       </div>
