@@ -58,14 +58,14 @@ export default function ServicesDetailed() {
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (active && data.success && data.configured && Array.isArray(data.content?.services)) {
         const published = data.content.services.filter((item) => item.visible !== false);
-        if (published.length) {
+        {
           const next = published.map((item, index) => {
             const fallback = DEFAULT_SERVICES[index % DEFAULT_SERVICES.length];
             const id = item.id || String(item.name || ("service-" + index)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
             return { ...fallback, id, number: String(index + 1).padStart(2, "0"), name: item.name || fallback.name, headline: item.headline || fallback.headline, image: item.image || fallback.image, intro: item.description || item.intro || fallback.intro, detail: item.detail || item.description || fallback.detail, areas: Array.isArray(item.features) && item.features.length ? item.features : fallback.areas, benefits: Array.isArray(item.benefits) && item.benefits.length ? item.benefits : fallback.benefits };
           });
           setServices(next);
-          setActiveService(next[0].id);
+          setActiveService(next[0]?.id || "");
         }
       }
     }).catch(() => {});
