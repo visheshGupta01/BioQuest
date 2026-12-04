@@ -2237,22 +2237,6 @@ section {
   min-width: 0;
   padding-right: 27px;
 }
-.patient-review-avatar {
-  flex: 0 0 43px;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #eaf4ff;
-}
-.patient-review-initials {
-  display: grid;
-  place-items: center;
-  background: #eaf4ff;
-  color: #0054b8;
-  font-size: 13px;
-  font-weight: 850;
-}
 .patient-review-person {
   display: flex;
   flex-direction: column;
