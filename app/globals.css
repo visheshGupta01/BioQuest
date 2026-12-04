@@ -1514,8 +1514,9 @@ section {
   height: clamp(300px, 42vw, 510px);
   max-width: 1120px;
   margin: 0 auto;
-  perspective: 1400px;
+  perspective: 1500px;
   isolation: isolate;
+  overflow: hidden;
 }
 .slideshow-slide {
   position: absolute;
@@ -1531,11 +1532,12 @@ section {
   cursor: pointer;
   box-shadow: 0 16px 44px rgba(7, 35, 59, 0.15);
   transition:
-    transform 0.72s cubic-bezier(0.22, 0.75, 0.25, 1),
+    transform 0.78s cubic-bezier(0.22, 0.75, 0.25, 1),
     opacity 0.72s ease,
     filter 0.72s ease,
     box-shadow 0.72s ease;
   will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 .slideshow-slide img {
   display: block;
@@ -1548,31 +1550,33 @@ section {
   z-index: 3;
   opacity: 1;
   filter: none;
-  transform: translate(-50%, -50%) scale(1);
-  box-shadow: 0 22px 54px rgba(7, 35, 59, 0.2);
+  transform: translate(-50%, -50%) scale(1) translateZ(35px);
+  box-shadow: 0 24px 58px rgba(7, 35, 59, 0.22);
   cursor: default;
 }
 .slideshow-slide.is-left {
   z-index: 2;
-  opacity: 0.62;
-  filter: saturate(0.82);
-  transform: translate(-132%, -50%) scale(0.84);
+  opacity: 0.68;
+  filter: saturate(0.82) brightness(0.88);
+  transform: translate(-125%, -50%) scale(0.84) rotateY(9deg);
+  transform-origin: center;
 }
 .slideshow-slide.is-right {
   z-index: 2;
-  opacity: 0.62;
-  filter: saturate(0.82);
-  transform: translate(82%, -50%) scale(0.84);
+  opacity: 0.68;
+  filter: saturate(0.82) brightness(0.88);
+  transform: translate(25%, -50%) scale(0.84) rotateY(-9deg);
+  transform-origin: center;
 }
 .hero-slideshow-section:not(.is-visible) .slideshow-slide {
   opacity: 0;
   transform: translate(-50%, -46%) scale(0.94);
 }
 .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-left {
-  transform: translate(-132%, -46%) scale(0.8);
+  transform: translate(-125%, -46%) scale(0.8) rotateY(9deg);
 }
 .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-right {
-  transform: translate(82%, -46%) scale(0.8);
+  transform: translate(25%, -46%) scale(0.8) rotateY(-9deg);
 }
 .slideshow-controls {
   display: flex;
@@ -1642,20 +1646,20 @@ section {
     max-width: 620px;
   }
   .slideshow-slide {
-    width: 88%;
+    width: 84%;
     border-radius: 16px;
   }
   .slideshow-slide.is-left {
-    transform: translate(-137%, -50%) scale(0.82);
+    transform: translate(-125%, -50%) scale(0.82) rotateY(8deg);
   }
   .slideshow-slide.is-right {
-    transform: translate(87%, -50%) scale(0.82);
+    transform: translate(25%, -50%) scale(0.82) rotateY(-8deg);
   }
   .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-left {
-    transform: translate(-137%, -46%) scale(0.78);
+    transform: translate(-125%, -46%) scale(0.78) rotateY(8deg);
   }
   .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-right {
-    transform: translate(87%, -46%) scale(0.78);
+    transform: translate(25%, -46%) scale(0.78) rotateY(-8deg);
   }
   .slideshow-controls {
     margin-top: 18px;
@@ -1674,18 +1678,22 @@ section {
     width: 100%;
   }
   .slideshow-slide {
-    width: 100%;
+    width: 82%;
     border-radius: 14px;
   }
-  .slideshow-slide.is-left,
-  .slideshow-slide.is-right {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%) scale(0.92);
+  .slideshow-slide.is-left {
+    opacity: 0.58;
+    transform: translate(-125%, -50%) scale(0.78) rotateY(7deg);
   }
-  .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-left,
+  .slideshow-slide.is-right {
+    opacity: 0.58;
+    transform: translate(25%, -50%) scale(0.78) rotateY(-7deg);
+  }
+  .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-left {
+    transform: translate(-125%, -46%) scale(0.74) rotateY(7deg);
+  }
   .hero-slideshow-section:not(.is-visible) .slideshow-slide.is-right {
-    transform: translate(-50%, -46%) scale(0.9);
+    transform: translate(25%, -46%) scale(0.74) rotateY(-7deg);
   }
   .slideshow-arrow {
     width: 38px;
@@ -1707,7 +1715,7 @@ section {
     transform: translate(-50%, -50%) scale(1);
   }
 }
-
+ 
 /* Compact centered animated statistics bar */
 .stats-section {
   position: relative;
