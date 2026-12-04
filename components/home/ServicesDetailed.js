@@ -41,14 +41,21 @@ export default function ServicesDetailed() {
 
   useEffect(() => {
     const nodes = services.map(({ id }) => document.getElementById(id)).filter(Boolean);
-    if (!nodes.length) return;\n    if (!("IntersectionObserver" in window)) {\n      nodes.forEach((node) => node.classList.add(styles.revealed));\n      return;\n    }
+    if (!nodes.length) return;
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach((node) => node.classList.add(styles.revealed));
+      return;
+    }
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add(styles.revealed);
           revealObserver.unobserve(entry.target);
         }
-      });\n    }, { threshold: 0.12 });\n    nodes.forEach((node) => revealObserver.observe(node));\n    const observer = new IntersectionObserver((entries) => {
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach((node) => revealObserver.observe(node));
+    const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActiveService(visible.target.id);
     }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] });
