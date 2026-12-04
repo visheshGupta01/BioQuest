@@ -3,6 +3,7 @@ import Hero from "../components/home/Hero";
 import HeroSlideshow from "../components/home/HeroSlideshow";
 import TrustSection from "../components/home/TrustSection";
 import ServicesBento from "../components/home/ServicesBento";
+import WhyChooseUs from "../components/home/WhyChooseUs";
 import HealthPackages from "../components/home/HealthPackages";
 import HomeCollection from "../components/home/HomeCollection";
 import BookingSection from "../components/home/BookingSection";
@@ -17,6 +18,7 @@ export default function Home() {
         <TrustSection />
         <HeroSlideshow />
         <ServicesBento />
+        <WhyChooseUs />
         <HealthPackages />
         <HomeCollection />
         <BookingSection />

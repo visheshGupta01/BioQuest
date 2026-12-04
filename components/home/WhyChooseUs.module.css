@@ -1,0 +1,188 @@
+.section {
+  --why-navy: #222640;
+  --why-gold: #F9A825;
+  --why-white: #FFFFFF;
+  --why-offwhite: #F8F9FC;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(64px, 7.2vw, 104px) 0;
+  background: linear-gradient(135deg, #fff 0%, var(--why-offwhite) 100%);
+  color: var(--why-navy);
+}
+.pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    radial-gradient(ellipse at 9% 15%, transparent 0 30px, rgba(34,38,64,.15) 31px 32px, transparent 33px),
+    radial-gradient(ellipse at 92% 80%, transparent 0 44px, rgba(249,168,37,.22) 45px 46px, transparent 47px);
+  background-size: 170px 190px, 220px 240px;
+}
+.inner {
+  width: min(95%, 1440px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(340px, .84fr);
+  align-items: center;
+  gap: clamp(34px, 5vw, 76px);
+}
+.left { min-width: 0; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: #8B641D;
+  font: 800 11px/1.4 "Inter", sans-serif;
+  letter-spacing: .17em;
+}
+.eyebrow span { width: 26px; height: 2px; background: var(--why-gold); border-radius: 3px; }
+.left h2 {
+  max-width: 690px;
+  margin: 0;
+  color: var(--why-navy);
+  font: 800 clamp(32px, 3.7vw, 49px)/1.12 "Plus Jakarta Sans", "Poppins", sans-serif;
+  letter-spacing: -.045em;
+}
+.left h2 span { color: var(--why-gold); }
+.intro {
+  max-width: 620px;
+  margin: 17px 0 27px;
+  color: #697084;
+  font: 400 14px/1.8 "Inter", sans-serif;
+}
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.feature {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: 1px solid rgba(34,38,64,.075);
+  border-radius: 15px;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 5px 18px rgba(34,38,64,.035);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .35s cubic-bezier(.2,.75,.25,1), border-color .3s ease, box-shadow .3s ease, background .3s ease;
+  transition-delay: calc(var(--item-index) * 85ms);
+}
+.visible .feature { opacity: 1; transform: translateY(0); }
+.feature:hover {
+  transform: translate(5px, -3px) scale(1.025);
+  border-color: rgba(249,168,37,.48);
+  background: #fff;
+  box-shadow: 0 13px 28px rgba(249,168,37,.15), 0 7px 18px rgba(34,38,64,.06);
+  z-index: 1;
+}
+.featureIcon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--why-navy);
+  background: linear-gradient(145deg, #fff5df, #fff);
+  border: 1px solid rgba(249,168,37,.36);
+}
+.featureIcon svg { width: 22px; height: 22px; animation: icon-drift 4s ease-in-out infinite; }
+.feature:nth-child(even) .featureIcon svg { color: #B77B13; animation-delay: -1.6s; }
+.featureTitle { color: var(--why-navy); font: 700 12px/1.45 "Inter", sans-serif; }
+.featureArrow { margin-left: auto; color: #C58A20; font-size: 17px; opacity: 0; transform: translate(-4px, 4px); transition: .25s ease; }
+.feature:hover .featureArrow { opacity: 1; transform: translate(0,0); }
+.hoursCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(27px, 3vw, 40px);
+  border: 1px solid rgba(249,168,37,.82);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #2B304D 0%, #222640 54%, #191D34 100%);
+  color: #fff;
+  box-shadow: 0 25px 55px rgba(34,38,64,.2), 0 8px 18px rgba(34,38,64,.12), inset 0 1px 0 rgba(255,255,255,.1);
+  opacity: 0;
+  transform: translateX(34px) scale(.985);
+  transition: opacity .8s ease .25s, transform .8s cubic-bezier(.2,.75,.25,1) .25s;
+}
+.visible .hoursCard { opacity: 1; transform: translateX(0) scale(1); }
+.cardGlow {
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  top: -150px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(249,168,37,.16);
+  filter: blur(12px);
+}
+.hoursTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.clockWrap {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(249,168,37,.45);
+  border-radius: 19px;
+  color: var(--why-gold);
+  background: rgba(249,168,37,.1);
+}
+.clockIcon { width: 39px; height: 39px; animation: clock-breathe 3.8s ease-in-out infinite; }
+.openLabel { display: inline-flex; align-items: center; gap: 8px; color: #F7D58D; font: 800 9px/1.4 "Inter", sans-serif; letter-spacing: .13em; }
+.openLabel i { width: 7px; height: 7px; border-radius: 50%; background: #8DDAA9; box-shadow: 0 0 0 4px rgba(141,218,169,.12); }
+.hoursCard h3 { margin: 23px 0 5px; color: #fff; font: 800 clamp(28px, 3vw, 37px)/1.15 "Plus Jakarta Sans", "Poppins", sans-serif; letter-spacing: -.04em; }
+.hoursCard h3 span { color: var(--why-gold); }
+.hoursIntro { margin: 0 0 23px; color: rgba(255,255,255,.68); font: 400 13px/1.6 "Inter", sans-serif; }
+.hoursList { border-top: 1px solid rgba(255,255,255,.13); }
+.hoursRow { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.13); font-family: "Inter", sans-serif; }
+.hoursRow span { color: rgba(255,255,255,.72); font-size: 11px; }
+.hoursRow strong { color: #fff; text-align: right; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.hoursRow .alwaysOpen { color: var(--why-gold); }
+.callButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--why-gold);
+  color: var(--why-navy);
+  box-shadow: 0 8px 22px rgba(249,168,37,.2);
+  font: 800 13px/1.2 "Inter", sans-serif;
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease, background .28s ease;
+}
+.callButton:hover { transform: translateY(-3px) scale(1.025); background: #FFC04A; box-shadow: 0 12px 30px rgba(249,168,37,.34), 0 0 22px rgba(249,168,37,.17); }
+.callButton svg { width: 17px; height: 17px; }
+.callButton span { margin-left: auto; font-size: 18px; }
+.cardFoot { margin: 17px 0 0; text-align: center; color: rgba(255,255,255,.5); font: 400 10px/1.5 "Inter", sans-serif; }
+@keyframes icon-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes clock-breathe { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.06); } }
+@media (max-width: 920px) {
+  .inner { grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 26px; }
+  .features { grid-template-columns: 1fr; gap: 9px; }
+  .feature { min-height: 64px; }
+}
+@media (max-width: 700px) {
+  .section { padding: 56px 0; }
+  .inner { width: min(92%, 560px); grid-template-columns: 1fr; gap: 28px; }
+  .left h2 { font-size: clamp(30px, 8vw, 40px); }
+  .features { grid-template-columns: 1fr; }
+  .hoursCard { padding: 27px 23px; }
+  .hoursRow { gap: 8px; }
+  .hoursRow span, .hoursRow strong { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .hoursRow { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .hoursRow strong { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature, .hoursCard, .featureIcon svg, .clockIcon, .callButton { animation: none !important; transition: none !important; }
+  .feature, .hoursCard { opacity: 1; transform: none; }
+}
