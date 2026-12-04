@@ -3,16 +3,16 @@
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: clamp(145px, 19vw, 210px);
-  padding: 12px 20px;
+  min-height: clamp(220px, 27vw, 320px);
+  padding: 16px 20px;
   overflow: hidden;
   background: linear-gradient(110deg, #f7fbfd 0%, #fff 58%, #fff9e8 100%);
 }
 
 .loopVideo {
   display: block;
-  width: min(760px, 92vw);
-  max-height: 190px;
+  width: min(1040px, 96vw);
+  max-height: 300px;
   height: auto;
   object-fit: contain;
 }
@@ -43,13 +43,13 @@
 
 @media (max-width: 600px) {
   .logoStage {
-    min-height: 125px;
-    padding: 8px 12px;
+    min-height: 190px;
+    padding: 10px 8px;
   }
 
   .loopVideo {
-    width: 96vw;
-    max-height: 145px;
+    width: 100vw;
+    max-height: 210px;
   }
 }
 
