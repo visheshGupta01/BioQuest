@@ -107,8 +107,8 @@ export default function PatientReviews() {
         ) : (
           <div className="patient-reviews-empty" role="status">
             <span className="patient-reviews-empty-mark" aria-hidden="true">“</span>
-            <p>"Patient stories will appear here soon."</p>
-            <span>Sample testimonials are displayed for layout preview.</span>
+            <p>No approved patient reviews are published yet.</p>
+            <span>Approved reviews added in the admin dashboard will appear here.</span>
           </div>
         )}
       </div>
