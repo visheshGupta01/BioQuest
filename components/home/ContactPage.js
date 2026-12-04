@@ -98,16 +98,6 @@ export default function ContactPage() {
         </div>
       </div>
     </section>
-
-    <section className={`${styles.section} ${styles.formSection}`}>
-      <div className={styles.wrap}>
-        <div className={styles.formLayout}>
-          <div className={styles.formVisual}><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=85" alt="Illustrative stock photograph of a healthcare professional" /><span>Illustrative stock photography</span><div className={styles.formVisualCaption}><small>WE’RE LISTENING</small><h2>How Can We <em>Assist You?</em></h2><p>Share your question with us. Our team will help you understand the next step.</p></div></div>
-          <div className={styles.formPanel}><span className={styles.eyebrow}>SEND AN ENQUIRY</span><h2>Let’s start a <em>conversation.</em></h2><p className={styles.formIntro}>Fill in the details below and we’ll get back to you.</p><ContactForm /></div>
-        </div>
-      </div>
-    </section>
-
     <section className={styles.section}>
       <div className={styles.wrap}>
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>FIND OUR LOCATION</span><h2>Visit <em>BioQuest Diagnostics.</em></h2><p>Our listed area is Bariyatu, Ranchi. Confirm the exact location pin with the laboratory before travelling.</p></Reveal>
@@ -117,19 +107,14 @@ export default function ContactPage() {
         </div>
       </div>
     </section>
-
-    <section className={`${styles.section} ${styles.photoSection}`}>
+        <section className={`${styles.section} ${styles.formSection}`}>
       <div className={styles.wrap}>
-        <div className={styles.galleryHead}><div><span className={styles.eyebrow}>INSIDE THE EXPERIENCE</span><h2>A glimpse of <em>diagnostic care.</em></h2><p>Illustrative stock photographs. Replace these with approved BioQuest facility images when available.</p></div><div className={styles.galleryControls}><button onClick={() => moveGallery(-1)} aria-label="Scroll gallery left">←</button><button onClick={() => moveGallery(1)} aria-label="Scroll gallery right">→</button><button onClick={() => setPaused((value) => !value)} aria-pressed={paused}>{paused ? "Play" : "Pause"}</button></div></div>
-        <div className={styles.photoScroller} ref={galleryRef} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)}>
-          <div className={`${styles.photoTrack} ${paused ? styles.photoPaused : ""}`}>
-            {[...photos, ...photos].map((item, index) => <figure className={styles.photoTile} key={`${item.title}-${index}`}><img src={item.image} alt={`${item.title} — illustrative stock photograph`} loading="lazy" /><figcaption>{item.title}<small>Illustrative image</small></figcaption></figure>)}
-          </div>
+        <div className={styles.formLayout}>
+          <div className={styles.formVisual}><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=85" alt="Illustrative stock photograph of a healthcare professional" /><span>Illustrative stock photography</span><div className={styles.formVisualCaption}><small>WE’RE LISTENING</small><h2>How Can We <em>Assist You?</em></h2><p>Share your question with us. Our team will help you understand the next step.</p></div></div>
+          <div className={styles.formPanel}><span className={styles.eyebrow}>SEND AN ENQUIRY</span><h2>Let’s start a <em>conversation.</em></h2><p className={styles.formIntro}>Fill in the details below and we’ll get back to you.</p><ContactForm /></div>
         </div>
-        <p className={styles.galleryNote}>Use the arrows to browse manually, or pause the moving gallery.</p>
       </div>
     </section>
-
     <section className={`${styles.section} ${styles.faqSection}`}>
       <div className={styles.wrap}>
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>NEED TO KNOW?</span><h2>Frequently asked <em>questions.</em></h2><p>Helpful starting points. For current test availability, policies and schedules, please confirm directly with the laboratory.</p></Reveal>

@@ -12,7 +12,7 @@ export default function Navbar() {
     { label: "Discover", href: "/#discover" },
     { label: "About", href: "/about", route: true },
     { label: "Services", href: "/services", route: true },
-    { label: "Packages", href: "/#packages" },
+    { label: "Packages", href: "/health-packages", route: true },
     { label: "Home Collection", href: "/#collection" },
     { label: "Contact", href: "/contact", route: true },
   ];

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const stats = [
   { value: 12000, suffix: "+", label: "Tests completed" },
-  { value: 98, suffix: "%", label: "Accuracy rate" },
+  { value: 100, suffix: "%", label: "Accuracy rate" },
   { value: 25, suffix: "+", label: "Test categories" },
   { value: 24, suffix: "/7", label: "Care support" },
 ];

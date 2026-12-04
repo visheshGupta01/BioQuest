@@ -113,23 +113,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={styles.section}>
-        <div className={styles.wrap}>
-          <Reveal className={styles.sectionHead}>
-            <span className={styles.eyebrow}>OUR CAPABILITIES</span>
-            <h2>Our diagnostic <em>expertise.</em></h2>
-            <p>A multidisciplinary approach to laboratory testing, with each department supporting a different part of the diagnostic journey.</p>
-          </Reveal>
-          <div className={styles.departmentGrid}>
-            {departments.map((item, index) => <Reveal key={item.name} className={styles.departmentCard}>
-              <div className={styles.departmentImage}><img src={item.image} alt={`${item.name} laboratory — illustrative photograph`} loading="lazy" /></div>
-              <div className={styles.departmentBody}><span className={styles.cardIndex}>DEPARTMENT 0{index + 1}</span><h3>{item.name}</h3><p>{item.text}</p></div>
-            </Reveal>)}
-          </div>
-          <div className={styles.centerAction}><Link className={styles.primaryButton} href="/services">Explore Our Services <span>→</span></Link></div>
-        </div>
-      </section>
-
       <section className={`${styles.section} ${styles.gallerySection}`}>
         <div className={styles.wrap}>
           <Reveal className={styles.sectionHead}>
