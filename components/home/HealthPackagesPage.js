@@ -76,7 +76,7 @@ const faqs = [
   { q: "How often should I get a health checkup?", a: "The appropriate frequency depends on your age, medical history, risk factors and clinician advice. Your healthcare professional can recommend a suitable screening schedule." }
 ];
 
-function BookingModal({ selected, onClose }) {
+function BookingModal({ selected, onClose, whatsappNumber }) {
   const [form, setForm] = useState({ name: "", age: "", phone: "", email: "", date: "", time: "", notes: "" });
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
@@ -105,7 +105,7 @@ function BookingModal({ selected, onClose }) {
       form.notes ? `Additional requirements: ${form.notes}` : ""
     ].filter(Boolean).join("\n");
     setError("");
-    setWhatsappUrl(`https://wa.me/918420072725?text=${encodeURIComponent(message)}`);
+    setWhatsappUrl(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
     setSent(true);
   };
 
@@ -218,7 +218,7 @@ export default function HealthPackagesPage() {
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
+      if (active && data.success && data.configured && data.content?.contact) {\n        const contactNumber = data.content.contact.whatsapp || data.content.contact.phone;\n        if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\\D/g, ""));\n      }\n      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
         const published = data.content.healthPackages.filter((item) => item.visible !== false);
         setPackages(published.map((item, index) => ({
           number: String(index + 1).padStart(2, "0"),
@@ -305,7 +305,7 @@ export default function HealthPackagesPage() {
         <p>Discover the right health checkup package for your healthcare needs.</p>
         <div className={styles.ctaActions}>{packages.length > 0 ? <button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Checkup <span>→</span></button> : <Link href="/contact" className={styles.ctaPrimary}>Contact Our Team <span>→</span></Link>}<Link href="/#footer-contact" className={styles.ctaSecondary}>Contact Our Team</Link></div>
       </section>
-      {selected && <BookingModal selected={selected} onClose={() => setSelected(null)} />}
+      {selected && <BookingModal selected={selected} onClose={() => setSelected(null)} whatsappNumber={whatsappNumber} />}
     </div>
   );
 }
