@@ -14,7 +14,6 @@ export default function Navbar() {
     { label: "Services", href: "/services", route: true },
     { label: "Packages", href: "/#packages" },
     { label: "Home Collection", href: "/#collection" },
-    { label: "For Doctors", href: "/#doctors" },
     { label: "Contact", href: "/contact", route: true },
   ];
   const active = (item) => item.route && pathname === item.href;
