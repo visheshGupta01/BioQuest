@@ -122,7 +122,7 @@ export default function ContactPage() {
       <div className={styles.wrap}>
         <div className={styles.galleryHead}><div><span className={styles.eyebrow}>INSIDE THE EXPERIENCE</span><h2>A glimpse of <em>diagnostic care.</em></h2><p>Illustrative stock photographs. Replace these with approved BioQuest facility images when available.</p></div><div className={styles.galleryControls}><button onClick={() => moveGallery(-1)} aria-label="Scroll gallery left">←</button><button onClick={() => moveGallery(1)} aria-label="Scroll gallery right">→</button><button onClick={() => setPaused((value) => !value)} aria-pressed={paused}>{paused ? "Play" : "Pause"}</button></div></div>
         <div className={styles.photoScroller} ref={galleryRef} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)}>
-          <div ref={trackRef} className={`${styles.photoTrack} ${paused ? styles.photoPaused : ""} ${reverse ? styles.photoReverse : ""}`}>
+          <div className={`${styles.photoTrack} ${paused ? styles.photoPaused : ""}`}>
             {[...photos, ...photos].map((item, index) => <figure className={styles.photoTile} key={`${item.title}-${index}`}><img src={item.image} alt={`${item.title} — illustrative stock photograph`} loading="lazy" /><figcaption>{item.title}<small>Illustrative image</small></figcaption></figure>)}
           </div>
         </div>
