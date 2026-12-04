@@ -124,7 +124,7 @@ export default function ServicesDetailed() {
           </div>
           <div className={styles.ctaActions}>
             <a href="/#book" className={styles.primaryButton}>Book a Test <span aria-hidden="true">→</span></a>
-            <a href="/#contact" className={styles.secondaryButton}>Contact Us</a>
+            <a href="/#footer-contact" className={styles.secondaryButton}>Contact Us</a>
           </div>
         </div>
       </section>
