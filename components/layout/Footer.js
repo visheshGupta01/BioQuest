@@ -45,11 +45,6 @@ export default function Footer() {
         <section className={styles.brandColumn} id="footer-contact">
           <a href="/#home" className={styles.logoLink}><img src="/logo.png" alt="Bio-Quest Path Labs"/></a>
           <p className={styles.description}>Bio-Quest Path Labs is committed to delivering accurate, reliable and advanced diagnostic services to support better healthcare and healthier lives.</p>
-          <ul className={styles.contactList}>
-            <li><Icon name="phone"/><a href="tel:+917250261090">{phone}</a></li>
-            <li><Icon name="mail"/><a href={`mailto:${email}`}>{email}</a></li>
-            <li><Icon name="pin"/><a href="https://www.google.com/maps/search/?api=1&query=Dev+Damodar+Building%2C+First+Floor%2C+Bariatu+Road%2C+Behind+C+N+Honda+Showroom%2C+Ranchi+Jharkhand+834009" target="_blank" rel="noreferrer">{address}</a></li>
-          </ul>
           <a className={styles.whatsapp} href="https://wa.me/917250261090" target="_blank" rel="noreferrer"><Icon name="whatsapp"/> Chat on WhatsApp</a>
         </section>
         {groups.map(group=><nav className={styles.linkColumn} aria-label={group.title} key={group.title}><h3>{group.title}</h3><ul>{group.links.map(([label,href])=><li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
