@@ -11,21 +11,29 @@ const slides = [
 export default function Hero() {
   const [active, setActive] = useState(0);
 
-
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
-    }, 3000);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, []);
 
-  const goToSlide = (index) => setActive(index);
-
   return (
-    <section className="hero" id="home">
-      <div className="container">
-        <div>
-          <div className="eyebrow">Trusted diagnostics · Thoughtful care</div>
+    <section className="hero hero-fullscreen" id="home" aria-label="BioQuest Path Labs introduction">
+      <div className="hero-background" aria-hidden="true">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.src}
+            className={`hero-background-slide${active === index ? " is-active" : ""}`}
+            style={{ backgroundImage: `url("${slide.src}")` }}
+          />
+        ))}
+        <div className="hero-background-overlay" />
+      </div>
+
+      <div className="hero-content-wrap">
+        <div className="hero-content" key={active}>
+          <div className="eyebrow hero-eyebrow">TRUSTED DIAGNOSTICS · THOUGHTFUL CARE</div>
           <h1>
             Test Today <span>•</span>
             <br />
@@ -44,33 +52,19 @@ export default function Hero() {
             </a>
           </div>
         </div>
+      </div>
 
-        <div className="hero-art hero-slideshow" aria-label="BioQuest laboratory image slideshow">
-          <div className="hero-slideshow-viewport">
-            {slides.map((slide, index) => (
-              <img
-                key={slide.src}
-                className={`hero-slideshow-image${active === index ? " is-active" : ""}`}
-                src={slide.src}
-                alt={slide.alt}
-                loading={index === 0 ? "eager" : "lazy"}
-                aria-hidden={active !== index}
-              />
-            ))}
-          </div>
-          <div className="hero-slideshow-dots" aria-label="Choose slideshow image">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                className={`hero-slideshow-dot${(active % slides.length) === index ? " is-active" : ""}`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Show image ${index + 1}`}
-                aria-current={(active % slides.length) === index ? "true" : undefined}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="hero-fullscreen-dots" aria-label="Choose hero background image">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.src}
+            type="button"
+            className={`hero-fullscreen-dot${active === index ? " is-active" : ""}`}
+            onClick={() => setActive(index)}
+            aria-label={`Show background image ${index + 1}`}
+            aria-current={active === index ? "true" : undefined}
+          />
+        ))}
       </div>
     </section>
   );
