@@ -48,6 +48,17 @@ export default function TrustSection() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [managedStats, setManagedStats] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && Array.isArray(data.content?.trustStats)) {
+        const published = data.content.trustStats.filter((item) => item.visible === true);
+        if (published.length) setManagedStats(published.map((item) => ({ ...item, value: Number(item.value) || 0, suffix: item.suffix || "" })));
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -78,7 +89,7 @@ export default function TrustSection() {
       aria-label="BioQuest at a glance"
     >
       <div className="stats-bar">
-        {stats.map((stat) => (
+        {(managedStats || stats).map((stat) => (
           <AnimatedStat
             key={stat.label}
             {...stat}
@@ -87,10 +98,7 @@ export default function TrustSection() {
           />
         ))}
       </div>
-      <p className="stats-demo-note">
-        Illustrative demo figures — replace with verified BioQuest data before
-        publishing.
-      </p>
+      {!managedStats && <p className="stats-demo-note">Illustrative demo figures — replace with verified BioQuest data before publishing.</p>}
     </section>
   );
 }
