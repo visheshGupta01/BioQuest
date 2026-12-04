@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { toNextJsHandler } from "better-auth/next-js";
-import { auth } from "../../../../lib/auth";
+import { auth, ensureAuthMongoConnection } from "../../../../lib/auth";
 
 const handlers = toNextJsHandler(auth);
 
@@ -12,7 +12,16 @@ async function guardPublicSignUp(request, handler) {
       { status: 403 }
     );
   }
-  return handler(request);
+  try {
+    await ensureAuthMongoConnection();
+    return await handler(request);
+  } catch (error) {
+    console.error("Better Auth MongoDB request failed:", error);
+    return NextResponse.json(
+      { message: "Authentication service is temporarily unavailable. Check the MongoDB connection and try again." },
+      { status: 503 }
+    );
+  }
 }
 
 export const GET = (request) => guardPublicSignUp(request, handlers.GET);
