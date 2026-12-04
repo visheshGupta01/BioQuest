@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./AboutPage.module.css";
 
-const photo = (id, width = 1200) => \`https://images.unsplash.com/\${id}?auto=format&fit=crop&w=\${width}&q=85\`;
+const photo = (id, width = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 const departments = [
   { name: "Pathology", text: "Examination of blood, urine and other biological samples to support disease diagnosis and health monitoring.", image: "/images/services/path.jpeg" },
   { name: "Microbiology", text: "Detection of microorganisms associated with infections, including bacteria, fungi, viruses and parasites.", image: "/images/services/micro.jpeg" },
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={\`\${styles.section} \${styles.intro}\`}>
+      <section className={`${styles.section} ${styles.intro}`}>
         <div className={styles.wrap}>
           <Reveal className={styles.introGrid}>
             <div className={styles.introVisual}>
@@ -97,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={\`\${styles.section} \${styles.valuesSection}\`}>
+      <section className={`${styles.section} ${styles.valuesSection}`}>
         <div className={styles.wrap}>
           <Reveal className={styles.sectionHead}>
             <span className={styles.eyebrow}>WHAT GUIDES US</span>
@@ -122,7 +122,7 @@ export default function AboutPage() {
           </Reveal>
           <div className={styles.departmentGrid}>
             {departments.map((item, index) => <Reveal key={item.name} className={styles.departmentCard}>
-              <div className={styles.departmentImage}><img src={item.image} alt={\`\${item.name} laboratory — illustrative photograph\`} loading="lazy" /></div>
+              <div className={styles.departmentImage}><img src={item.image} alt={`${item.name} laboratory — illustrative photograph`} loading="lazy" /></div>
               <div className={styles.departmentBody}><span className={styles.cardIndex}>DEPARTMENT 0{index + 1}</span><h3>{item.name}</h3><p>{item.text}</p></div>
             </Reveal>)}
           </div>
@@ -130,7 +130,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={\`\${styles.section} \${styles.gallerySection}\`}>
+      <section className={`${styles.section} ${styles.gallerySection}`}>
         <div className={styles.wrap}>
           <Reveal className={styles.sectionHead}>
             <span className={styles.eyebrow}>A CLOSER LOOK</span>
@@ -138,8 +138,8 @@ export default function AboutPage() {
             <p>A visual introduction to diagnostic environments and equipment. These stock photographs are illustrative placeholders, not verified BioQuest facility photographs.</p>
           </Reveal>
           <div className={styles.galleryGrid}>
-            {gallery.map((item, index) => <button className={\`\${styles.galleryItem} \${styles[\`galleryItem\${index + 1}\`]}\`} key={item.title} onClick={() => setActiveImage(index)} aria-label={\`Open photo: \${item.title}\`}>
-              <img src={item.image} alt={\`\${item.title} — illustrative stock photograph\`} loading="lazy" /><span>{item.title}<small>Illustrative image</small></span>
+            {gallery.map((item, index) => <button className={`${styles.galleryItem} ${styles[`galleryItem${index + 1}`]}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
+              <img src={item.image} alt={`${item.title} — illustrative stock photograph`} loading="lazy" /><span>{item.title}<small>Illustrative image</small></span>
             </button>)}
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={\`\${styles.section} \${styles.whySection}\`}>
+      <section className={`${styles.section} ${styles.whySection}`}>
         <div className={styles.wrap}>
           <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>THE BIOQUEST APPROACH</span><h2>Why choose <em>BioQuest Diagnostics?</em></h2><p>We aim to make every step of the diagnostic experience clear, considered and patient-focused.</p></Reveal>
           <div className={styles.advantageGrid}>

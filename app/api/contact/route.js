@@ -54,22 +54,22 @@ export async function POST(request) {
       return NextResponse.json({ error: "The enquiry service is not configured yet. Please call or WhatsApp BioQuest directly." }, { status: 503 });
     }
 
-    const html = \`
+    const html = `
       <h2>New BioQuest website enquiry</h2>
-      <p><strong>Name:</strong> \${escapeHtml(name)}</p>
-      <p><strong>Mobile:</strong> \${escapeHtml(phone)}</p>
-      <p><strong>Email:</strong> \${escapeHtml(email || "Not provided")}</p>
-      <p><strong>Enquiry type:</strong> \${escapeHtml(type)}</p>
-      <p><strong>Message:</strong></p><p>\${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
-    \`;
+      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+      <p><strong>Mobile:</strong> ${escapeHtml(phone)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email || "Not provided")}</p>
+      <p><strong>Enquiry type:</strong> ${escapeHtml(type)}</p>
+      <p><strong>Message:</strong></p><p>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
+    `;
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: \`Bearer \${apiKey}\`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: sender,
         to: [recipient],
         reply_to: email || undefined,
-        subject: \`BioQuest website enquiry — \${type}\`,
+        subject: `BioQuest website enquiry — ${type}`,
         html,
       }),
       cache: "no-store",
