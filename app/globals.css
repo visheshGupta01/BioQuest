@@ -2140,7 +2140,7 @@ section {
   letter-spacing: -0.045em;
 }
 .patient-reviews-heading h2 span {
-  color: #0054b8;
+  color: var(--gold);
 }
 .patient-reviews-heading p {
   margin: 0;
