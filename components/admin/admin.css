@@ -53,3 +53,23 @@
 .site-content-help code{background:#f1f5f8;border-radius:4px;padding:2px 4px;color:#496984}
 @media(max-width:800px){.site-content-layout{grid-template-columns:1fr}.site-content-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.site-content-json{min-height:360px}}
 @media(max-width:520px){.site-content-nav{grid-template-columns:1fr}.site-content-actions{justify-content:stretch}.site-content-actions button{flex:1}}
+
+.site-content-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.site-content-full{grid-column:1/-1}
+.site-content-items{display:grid;gap:13px}
+.site-content-item{border:1px solid #e5ebf1;border-radius:11px;padding:15px;background:#fff}
+.site-content-item-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.site-content-item-head>strong{font:800 12px Manrope;color:#18334c}
+.crm-action.danger{border-color:#f2d0ce;background:#fff5f4;color:#ad3d35}
+.site-content-add{margin-top:14px}
+.site-content-empty{padding:18px;border:1px dashed #d5e0e9;border-radius:9px;text-align:center;color:#8192a2;font-size:11px}
+.site-content-check{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;color:#405970}
+.site-content-check input,.site-hours-row label input{accent-color:#0054b8}
+.site-hours-editor{margin-top:24px;padding-top:18px;border-top:1px solid #e5ebf1}
+.site-hours-editor h3{font:800 13px Manrope;color:#00346b;margin:0}
+.site-hours-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(100px,.8fr) minmax(100px,.8fr) 90px;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #edf1f5}
+.site-hours-row>strong{font-size:10px;color:#405970}
+.site-hours-row>input{width:100%;min-width:0;height:34px;border:1px solid #dfe7ee;border-radius:7px;padding:0 8px;font:10px 'DM Sans';color:#405970}
+.site-hours-row>input:disabled{background:#f4f6f8;opacity:.6}
+.site-hours-row label{display:flex;align-items:center;gap:5px;font-size:9px;color:#718397}
+@media(max-width:650px){.site-content-fields{grid-template-columns:1fr}.site-content-full{grid-column:auto}.site-hours-row{grid-template-columns:1fr 1fr 1fr;gap:7px}.site-hours-row>strong{grid-column:1/-1}.site-hours-row label{grid-column:1/-1}}
