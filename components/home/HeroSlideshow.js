@@ -37,7 +37,7 @@ export default function HeroSlideshow() {
 
   useEffect(() => {
     if (!inView || paused || reducedMotion) return;
-    const timer = window.setInterval(() => go(1), 4600);
+    const timer = window.setInterval(() => go(1), 5000);
     return () => window.clearInterval(timer);
   }, [inView, paused, reducedMotion, go]);
 
