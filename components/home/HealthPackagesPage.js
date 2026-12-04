@@ -222,7 +222,8 @@ export default function HealthPackagesPage() {
       if (active && data.success && data.configured && data.content?.contact) {
         const contactNumber = data.content.contact.whatsapp || data.content.contact.phone;
         if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\D/g, ""));
-      }\n      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
+      }
+      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
         const published = data.content.healthPackages.filter((item) => item.visible !== false);
         setPackages(published.map((item, index) => ({
           number: String(index + 1).padStart(2, "0"),
