@@ -18,7 +18,7 @@ function Icon({ name, size = 18 }) {
   return <svg {...common}>{paths[name]}</svg>;
 }
 const groups = [
-  { title: "Quick Links", links: [["Home","/#home"],["About Us","/#home"],["Our Services","/services"],["Health Packages","/health-packages"],["Patient Reviews","/#patient-reviews"],["Contact Us","#footer-contact"]] },
+  { title: "Quick Links", links: [["Home","/#home"],["About Us","/about"],["Our Services","/services"],["Health Packages","/health-packages"],["Patient Reviews","/#patient-reviews"],["Contact Us","/contact"]] },
   { title: "Our Services", links: [["Pathology","/services"],["Microbiology","/services"],["Histopathology","/services"],["Molecular Biology","/services"],["Health Checkup Packages","/health-packages"],["Home Sample Collection","/#collection"]] }
 ];
 const policy = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
@@ -69,10 +69,10 @@ export default function Footer() {
           <li><a href={policy("Terms and Conditions request")}>Terms &amp; Conditions</a></li>
           <li><a href={policy("Refund and Cancellation Policy request")}>Refund &amp; Cancellation Policy</a></li>
           <li><a href={policy("Frequently Asked Questions")}>Frequently Asked Questions</a></li>
-          <li><a href="#footer-contact">Contact Us</a></li>
+          <li><a href="/contact">Contact Us</a></li>
         </ul></nav>
       </div>
-      <div className={styles.bottom}><p>© 2026 Bio-Quest Path Labs. All Rights Reserved.</p><div className={styles.bottomActions}><a className={styles.contactButton} href="tel:+918420072725"><Icon name="phone" size={16}/> Contact Us</a><button className={styles.topButton} type="button" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})} aria-label="Back to top"><Icon name="arrow" size={17}/></button></div></div>
+      <div className={styles.bottom}><p>© 2026 Bio-Quest Path Labs. All Rights Reserved.</p><div className={styles.bottomActions}><a className={styles.contactButton} href="/contact"><Icon name="phone" size={16}/> Contact Us</a><button className={styles.topButton} type="button" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})} aria-label="Back to top"><Icon name="arrow" size={17}/></button></div></div>
     </div>
   </footer>;
 }
