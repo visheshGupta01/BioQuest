@@ -61,6 +61,37 @@ export default function Footer() {
           <li><a href="/contact">Contact Us</a></li>
         </ul></nav>
       </div>
+      <section className={styles.footerContactSection} aria-labelledby="footer-contact-heading">
+        <div className={styles.footerContactHeading}>
+          <div>
+            <span className={styles.footerEyebrow}>WE'RE HERE TO HELP</span>
+            <h2 id="footer-contact-heading">Let’s make your next step easier.</h2>
+          </div>
+          <p>Reach out to our team for appointment enquiries, diagnostic information and home sample collection availability.</p>
+        </div>
+        <div className={styles.footerContactGrid}>
+          <div className={styles.footerContactCard}>
+            <h3>Contact BioQuest</h3>
+            <ul className={styles.footerDetails}>
+              <li><Icon name="pin" size={17}/><span>{address}</span></li>
+              <li><Icon name="phone" size={17}/><a href="tel:+917250261090">{phone}</a></li>
+              <li><Icon name="mail" size={17}/><a href={`mailto:${email}`}>{email}</a></li>
+              <li><span className={styles.hoursMark}>◷</span><span>Call us to confirm current opening hours and home collection availability.</span></li>
+            </ul>
+            <a className={styles.emailTeamButton} href={`mailto:${email}?subject=${encodeURIComponent("Enquiry for BioQuest Diagnostics")}`}>Email our team <span aria-hidden="true">→</span></a>
+          </div>
+          <div className={styles.footerContactCard}>
+            <h3>Find a centre</h3>
+            <p className={styles.mapDescription}>Bariatu, Ranchi, Jharkhand</p>
+            <a className={styles.mapPreview} href="https://www.google.com/maps/search/?api=1&query=Dev+Damodar+Building%2C+First+Floor%2C+Bariatu+Road%2C+Behind+C+N+Honda+Showroom%2C+Bariatu%2C+Ranchi%2C+Jharkhand+834009" target="_blank" rel="noreferrer" aria-label="Open BioQuest location search in Google Maps">
+              <span className={styles.mapPin}><Icon name="pin" size={25}/></span>
+              <strong>View location on Google Maps</strong>
+              <span className={styles.mapAction}>Get directions ↗</span>
+            </a>
+            <p className={styles.locationNote}>Please call ahead to confirm the exact visitor location before travelling.</p>
+          </div>
+        </div>
+      </section>
       <div className={styles.bottom}><p>© 2026 Bio-Quest Path Labs. All Rights Reserved.</p><div className={styles.bottomActions}><a className={styles.contactButton} href="/contact"><Icon name="phone" size={16}/> Contact Us</a><button className={styles.topButton} type="button" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})} aria-label="Back to top"><Icon name="arrow" size={17}/></button></div></div>
     </div>
   </footer>;
