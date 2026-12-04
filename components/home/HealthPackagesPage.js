@@ -14,7 +14,6 @@ const packages = [
     suitable: "Adults looking for routine preventive health screening.",
     image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Healthcare professional preparing a blood sample collection",
-    services: ["Sample collection", "Laboratory analysis", "Diagnostic report"]
   },
   {
     number: "02",
@@ -25,7 +24,6 @@ const packages = [
     suitable: "Adults seeking a broader preventive health assessment.",
     image: "https://images.unsplash.com/photo-1581093458791-9d42e3c3e9d3?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Modern diagnostic laboratory equipment",
-    services: ["Sample collection", "Multi-parameter analysis", "Diagnostic report"]
   },
   {
     number: "03",
@@ -36,7 +34,6 @@ const packages = [
     suitable: "Individuals experiencing fatigue, nutritional concerns or seeking advanced wellness screening.",
     image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Advanced laboratory testing equipment and sample tubes",
-    services: ["Sample collection", "Nutritional marker analysis", "Diagnostic report"]
   },
   {
     number: "04",
@@ -47,7 +44,6 @@ const packages = [
     suitable: "Individuals with diabetes, prediabetes or relevant risk factors.",
     image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Blood glucose testing equipment in a clinical setting",
-    services: ["Sample collection", "Glucose and metabolic analysis", "Diagnostic report"]
   },
   {
     number: "05",
@@ -58,7 +54,6 @@ const packages = [
     suitable: "Individuals with high cholesterol, diabetes or a family history of heart disease.",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Cardiology consultation in a professional healthcare environment",
-    services: ["Sample collection", "Cardiometabolic marker analysis", "Diagnostic report"]
   },
   {
     number: "06",
@@ -69,7 +64,6 @@ const packages = [
     suitable: "Senior citizens seeking preventive healthcare and regular health monitoring.",
     image: "https://images.unsplash.com/photo-1576765608866-5b51046452b3?auto=format&fit=crop&w=1100&q=85",
     imageAlt: "Older couple speaking with a healthcare professional",
-    services: ["Sample collection", "Multi-parameter analysis", "Diagnostic report"]
   }
 ];
 
@@ -86,6 +80,7 @@ function BookingModal({ selected, onClose }) {
   const [form, setForm] = useState({ name: "", age: "", phone: "", email: "", date: "", time: "", notes: "" });
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
 
   const submit = (event) => {
@@ -110,8 +105,8 @@ function BookingModal({ selected, onClose }) {
       form.notes ? `Additional requirements: ${form.notes}` : ""
     ].filter(Boolean).join("\n");
     setError("");
+    setWhatsappUrl(`https://wa.me/918420072725?text=${encodeURIComponent(message)}`);
     setSent(true);
-    window.open(`https://wa.me/918420072725?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   useEffect(() => {
@@ -132,8 +127,9 @@ function BookingModal({ selected, onClose }) {
           <div className={styles.sentNotice}>
             <span className={styles.successMark}>↗</span>
             <h3>Your request is ready to send</h3>
-            <p>WhatsApp has been opened with your appointment details. Send the message there so the BioQuest team can review and confirm your request. This is not a confirmed appointment yet.</p>
-            <button type="button" className={styles.primaryButton} onClick={onClose}>Close</button>
+            <p>Your appointment details are ready. Open WhatsApp and send the prepared message so the BioQuest team can review and confirm your request. This is not a confirmed appointment yet.</p>
+            <a className={styles.primaryButton} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp <span>↗</span></a>
+            <button type="button" className={styles.expandButton} onClick={onClose}>Close this window</button>
           </div>
         ) : (
           <form className={styles.bookingForm} onSubmit={submit}>
@@ -209,7 +205,7 @@ function PackageCard({ item, index, onBook }) {
         <div className={`${styles.testDetails} ${expanded ? styles.testDetailsOpen : ""}`} aria-hidden={!expanded}>
           <h3>Included tests</h3>
           <ul>{item.tests.map((test) => <li key={test}><span>✓</span>{test}</li>)}</ul>
-          <p className={styles.includedServices}><strong>Package services:</strong> {item.services.join(" · ")}. Please confirm the exact service arrangements with the laboratory.</p>
+          <p className={styles.includedServices}><strong>Service arrangements:</strong> Please confirm collection options, processing and report delivery with BioQuest.</p>
         </div>
       </div>
     </article>
@@ -262,7 +258,7 @@ export default function HealthPackagesPage() {
               {[...new Set(packages.flatMap((item) => item.tests))].map((test) => (
                 <tr key={test}><th scope="row">{test}</th>{packages.map((item) => <td key={item.number}>{item.tests.includes(test) ? <span className={styles.checkMark} aria-label="Included">✓</span> : <span className={styles.notIncluded}>—</span>}</td>)}</tr>
               ))}
-              <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Sample collection<br />Lab analysis<br />Report</td>)}</tr>
+              <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Confirm with BioQuest</td>)}</tr>
               <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>Contact for pricing</td>)}</tr>
               <tr><th scope="row">Next step</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>Book</button></td>)}</tr>
             </tbody>
