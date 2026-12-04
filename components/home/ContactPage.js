@@ -99,7 +99,7 @@ export default function ContactPage() {
   const address = siteContact?.address || DEFAULT_ADDRESS;
   const mapQuery = address;
   const mapUrl = siteContact?.mapUrl || DEFAULT_MAP_URL;
-  const whatsappNumber = (siteContact?.whatsapp || phone).replace(/\\D/g, "");
+  const whatsappNumber = (siteContact?.whatsapp || phone).replace(/\D/g, "");
   const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}`;
   const openingHours = (siteContact?.openingHours || []).filter((item) => item.day).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
   const hoursNote = siteContact?.hoursNote || "Please call to confirm current opening hours.";
