@@ -362,3 +362,38 @@
 .patient-review-sample-tag{
   color:#8b6a17;font-size:9px;font-weight:800;letter-spacing:.04em;
 }
+
+
+/* Tailwind motion utilities — restrained, quick and accessible. */
+@theme {
+  --animate-bq-fade-up: bq-fade-up .7s cubic-bezier(.2,.75,.25,1) both;
+  --animate-bq-fade-in: bq-fade-in .8s ease both;
+  --animate-bq-float: bq-float 5s ease-in-out infinite;
+  --animate-bq-pulse: bq-pulse 2.8s ease-in-out infinite;
+  --animate-bq-menu: bq-menu .22s ease-out both;
+}
+@keyframes bq-fade-up {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes bq-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bq-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes bq-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,193,7,.12); }
+  50% { box-shadow: 0 0 0 10px rgba(255,193,7,0); }
+}
+@keyframes bq-menu {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
