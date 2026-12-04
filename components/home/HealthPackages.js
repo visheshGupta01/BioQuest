@@ -69,10 +69,14 @@ export default function HealthPackages({ showMoreLink = true }) {
   const [managedPackages, setManagedPackages] = useState(null);
 
   useEffect(() => {
-    let active = true;\n    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && Array.isArray(data.content?.healthPackages)) {\n        const published = data.content.healthPackages.filter((item) => item.visible !== false);\n        if (published.length) setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && Array.isArray(data.content?.healthPackages)) {
+        const published = data.content.healthPackages.filter((item) => item.visible !== false);
+        if (published.length) setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));
       }
-    }).catch(() => {});\n    return () => { active = false; };
+    }).catch(() => {});
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
