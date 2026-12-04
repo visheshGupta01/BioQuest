@@ -1,17 +1,17 @@
 import Navbar from "../../components/layout/Navbar";
-import HealthPackages from "../../components/home/HealthPackages";
+import HealthPackagesPage from "../../components/home/HealthPackagesPage";
 import Footer from "../../components/layout/Footer";
 
 export const metadata = {
   title: "Health Packages | BioQuest Diagnostics",
-  description: "Explore preventive health checkup packages from BioQuest Diagnostics."
+  description: "Explore six preventive health checkup packages from BioQuest Diagnostics, compare included tests and request an appointment.",
 };
 
-export default function HealthPackagesPage() {
+export default function HealthPackagesRoute() {
   return (
     <>
       <Navbar />
-      <main><HealthPackages showMoreLink={false} /></main>
+      <main><HealthPackagesPage /></main>
       <Footer />
     </>
   );
