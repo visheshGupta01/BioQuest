@@ -2695,3 +2695,80 @@ section {
     transition-duration: 1ms;
   }
 }
+
+
+/* Blur-in transitions for both homepage image slideshows */
+.hero-slideshow-viewport {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-slideshow-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: blur(14px);
+  transform: scale(1.025);
+  transition: opacity 850ms ease, filter 850ms ease, transform 850ms ease;
+  pointer-events: none;
+}
+
+.hero-slideshow-image.is-active {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.hero-slideshow-image:first-child {
+  position: relative;
+}
+
+.hero-slideshow-track,
+.hero-slideshow-track.is-animated {
+  transition: none !important;
+}
+
+.hero-slideshow-stage {
+  perspective: none;
+}
+
+.slideshow-slide,
+.slideshow-slide.is-active,
+.slideshow-slide.is-left,
+.slideshow-slide.is-right,
+.hero-slideshow-section:not(.is-visible) .slideshow-slide,
+.hero-slideshow-section:not(.is-visible) .slideshow-slide.is-left,
+.hero-slideshow-section:not(.is-visible) .slideshow-slide.is-right {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transform-origin: center;
+  border-radius: 18px;
+  opacity: 0;
+  filter: blur(14px);
+  box-shadow: none;
+  transition: opacity 850ms ease, filter 850ms ease;
+  pointer-events: none;
+}
+
+.slideshow-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.hero-slideshow-section:not(.is-visible) .slideshow-slide.is-active {
+  opacity: 0;
+  filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slideshow-image,
+  .slideshow-slide {
+    transition-duration: 1ms !important;
+  }
+}
