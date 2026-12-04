@@ -2494,3 +2494,106 @@ section {
 .health-package-content li {
   color:  #50677e;
 }
+
+
+/* Patient reviews — continuous CMS-fed marquee refinements */
+.patient-reviews-section {
+  background: #fff !important;
+  overflow: hidden;
+}
+.patient-reviews-viewport {
+  overflow: hidden !important;
+  cursor: default;
+  padding: 18px 0 28px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.patient-reviews-track {
+  width: max-content;
+  animation: patient-review-marquee var(--review-marquee-duration, 48s) linear infinite !important;
+  will-change: transform;
+}
+.patient-reviews-group {
+  flex: 0 0 auto;
+  gap: 18px;
+  padding: 0 9px;
+}
+.patient-review-card {
+  flex: 0 0 clamp(205px, 18vw, 224px);
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #dcecff;
+  border-radius: 20px;
+  box-shadow: 0 9px 26px rgba(0, 52, 107, 0.075);
+  transform: translateZ(0);
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(.2,.75,.25,1), border-color 280ms ease, box-shadow 280ms ease;
+}
+.patient-review-card:hover {
+  z-index: 2;
+  transform: translateY(-8px) scale(1.035) translateZ(18px);
+  border-color: rgba(0, 84, 184, 0.55);
+  box-shadow: 0 22px 42px rgba(0, 52, 107, 0.17), 0 0 0 3px rgba(0, 84, 184, 0.07);
+}
+.patient-review-person {
+  gap: 4px;
+}
+.patient-review-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #28734d;
+  font-size: 9px;
+  line-height: 1.2;
+}
+.patient-review-google {
+  display: block;
+  margin-left: auto;
+}
+.patient-review-google svg {
+  width: 20px;
+  height: 20px;
+}
+.patient-reviews-empty {
+  background: #fff;
+  border-color: #dcecff;
+  box-shadow: 0 10px 30px rgba(0, 52, 107, 0.055);
+}
+@media (max-width: 900px) {
+  .patient-review-card {
+    flex-basis: clamp(220px, 30vw, 250px);
+  }
+}
+@media (max-width: 600px) {
+  .patient-reviews-viewport {
+    padding: 15px 0 24px;
+  }
+  .patient-reviews-group {
+    gap: 13px;
+    padding: 0 7px;
+  }
+  .patient-review-card {
+    flex-basis: 78vw;
+    max-width: 300px;
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .patient-reviews-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .patient-reviews-viewport {
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  .patient-reviews-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .patient-reviews-group[aria-hidden="true"] {
+    display: none;
+  }
+  .patient-review-card {
+    transition: none !important;
+  }
+}
