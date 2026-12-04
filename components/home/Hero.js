@@ -31,7 +31,7 @@ export default function Hero() {
       </div>
 
       <div className="hero-content-wrap">
-        <div className="hero-content" key={active}>
+        <div className="hero-content">
           <div className="eyebrow hero-eyebrow">TRUSTED DIAGNOSTICS · THOUGHTFUL CARE</div>
           <h1>
             Test Today <span>•</span>

@@ -62,7 +62,7 @@ header {
   gap: 28px;
 }
 .brand img {
-  width: 225px;
+  width: 200px;
   height: auto;
 }
 .navlinks {
@@ -2129,7 +2129,7 @@ section {
   margin: 0 auto 38px;
 }
 .patient-reviews-heading .eyebrow {
-  color: #0054b8;
+  color: var(--gold);
 }
 .patient-reviews-heading h2 {
   margin: 8px 0 10px;
