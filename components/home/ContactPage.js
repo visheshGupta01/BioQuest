@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./ContactPage.module.css";
 
-const phone = "+917250261090";
-const email = "bioquestdiagnosticscenter@gmail.com";
-const address = "Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Bariatu, Ranchi, Jharkhand 834009";
-const mapQuery = "Apple Diagnostics Centre, Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Ranchi, Jharkhand 834009";
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
-const waUrl = `https://wa.me/917250261090?text=${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}`;
+const DEFAULT_PHONE = "+917250261090";
+const DEFAULT_EMAIL = "bioquestdiagnosticscenter@gmail.com";
+const DEFAULT_ADDRESS = "Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Bariatu, Ranchi, Jharkhand 834009";
+const DEFAULT_MAP_QUERY = "Apple Diagnostics Centre, Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Ranchi, Jharkhand 834009";
+const DEFAULT_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DEFAULT_MAP_QUERY)}`;
+const DEFAULT_WA_URL = `https://wa.me/917250261090?text=${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}`;
 const photos = [
   ["Laboratory exterior", "photo-1629909613654-28e377c37b09"],
   ["Reception and welcome", "photo-1576091160399-112ba8d25d1d"],
@@ -86,6 +86,23 @@ function ContactForm() {
 }
 
 export default function ContactPage() {
+  const [siteContact, setSiteContact] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && data.content?.contact) setSiteContact(data.content.contact);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  const phone = siteContact?.phone || DEFAULT_PHONE;
+  const email = siteContact?.email || DEFAULT_EMAIL;
+  const address = siteContact?.address || DEFAULT_ADDRESS;
+  const mapQuery = address;
+  const mapUrl = siteContact?.mapUrl || DEFAULT_MAP_URL;
+  const whatsappNumber = (siteContact?.whatsapp || phone).replace(/\\D/g, "");
+  const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}`;
+  const openingHours = (siteContact?.openingHours || []).filter((item) => item.day).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
+  const hoursNote = siteContact?.hoursNote || "Please call to confirm current opening hours.";
   const [openFaq, setOpenFaq] = useState(0);
   const [paused, setPaused] = useState(false);
   const galleryRef = useRef(null);
@@ -115,7 +132,7 @@ export default function ContactPage() {
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>FIND OUR LOCATION</span><h2>Visit <em>BioQuest Diagnostics.</em></h2><p>Our listed area is Bariyatu, Ranchi. Confirm the exact location pin with the laboratory before travelling.</p></Reveal>
         <div className={styles.locationGrid}>
           <div className={styles.mapFrame}><iframe title="Map search for BioQuest Diagnostics near CN Honda Showroom, Bariyatu, Ranchi" src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
-          <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Illustrative stock photograph of a healthcare reception" loading="lazy" /><span className={styles.placeholderTag}>ILLUSTRATIVE PHOTO — NOT VERIFIED BIOQUEST PREMISES</span><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p><p className={styles.locationCaveat}>The public listing for Apple Diagnostics Centre is used as a location reference; please confirm the exact pin with BioQuest before travelling.</p><p><strong>Phone</strong><br /><a href={`tel:${phone}`}>+91 72502 61090</a></p><p><strong>Opening hours</strong><br />Please call to confirm current opening hours.</p><a href={mapUrl} target="_blank" rel="noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a></div>
+          <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Illustrative stock photograph of a healthcare reception" loading="lazy" /><span className={styles.placeholderTag}>ILLUSTRATIVE PHOTO — NOT VERIFIED BIOQUEST PREMISES</span><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p><p className={styles.locationCaveat}>The public listing for Apple Diagnostics Centre is used as a location reference; please confirm the exact pin with BioQuest before travelling.</p><p><strong>Phone</strong><br /><a href={`tel:${phone}`}>+91 72502 61090</a></p><p><strong>Opening hours</strong><br />{openingHours || hoursNote}</p><a href={mapUrl} target="_blank" rel="noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a></div>
         </div>
       </div>
     </section>
