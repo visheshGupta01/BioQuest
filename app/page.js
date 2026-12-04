@@ -26,7 +26,7 @@ export default function Home() {
       </main>
       <footer className="footer">
         <div className="container">
-          <img src="/bioquest-logo.svg" alt="BioQuest Diagnostics" />
+          <img src="/logo.png" alt="BioQuest Diagnostics" />
           <small>© 2026 BioQuest Diagnostics. Placeholder content for launch planning. · Privacy · Terms</small>
         </div>
       </footer>

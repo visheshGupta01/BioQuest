@@ -3,7 +3,7 @@ const services = [
     id: "pathology",
     name: "Pathology",
     description: "Examination of blood, urine and other body samples to diagnose diseases and monitor overall health.",
-    image: "/images/services/pathology.webp",
+    image: "/images/services/path.jpeg",
     className: "service-bento-card pathology-card",
     alt: "Pathology diagnostic laboratory with sample analysis equipment"
   },
@@ -11,7 +11,7 @@ const services = [
     id: "histopathology",
     name: "Histopathology",
     description: "Microscopic examination of tissue samples to identify diseases, tumours and cancer.",
-    image: "/images/services/histopathology.webp",
+    image: "/images/services/histo.jpeg",
     className: "service-bento-card histopathology-card",
     alt: "Histopathology tissue slides prepared for microscopic examination"
   },
@@ -19,7 +19,7 @@ const services = [
     id: "molecular-biology",
     name: "Molecular Biology",
     description: "Advanced DNA and RNA-based testing to detect infections, genetic disorders and molecular abnormalities.",
-    image: "/images/services/molecular-biology.webp",
+    image: "/images/services/mole.jpeg",
     className: "service-bento-card molecular-card",
     alt: "Molecular biology PCR testing equipment"
   }

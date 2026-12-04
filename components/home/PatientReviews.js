@@ -74,7 +74,6 @@ export default function PatientReviews() {
           <span className="eyebrow">Patient experiences</span>
           <h2 id="patient-reviews-title">What Our <span>Patients</span> Say</h2>
           <p>Your trust inspires us to deliver accurate diagnostics and exceptional care.</p>
-          <span className="patient-reviews-demo-note">Demo content · These sample comments are illustrative, not actual patient reviews.</span>
         </header>
         <div className={`patient-reviews-viewport ${paused ? "is-paused" : ""} ${dragging ? "is-dragging" : ""}`}
           onMouseEnter={() => setPaused(true)}

@@ -6,7 +6,7 @@ const stats = [
   { value: 12000, suffix: "+", label: "Tests completed" },
   { value: 98, suffix: "%", label: "Accuracy rate" },
   { value: 25, suffix: "+", label: "Test categories" },
-  { value: 24, suffix: "/7", label: "Care support" }
+  { value: 24, suffix: "/7", label: "Care support" },
 ];
 
 function AnimatedStat({ value, suffix, label, active, reducedMotion }) {
@@ -36,7 +36,8 @@ function AnimatedStat({ value, suffix, label, active, reducedMotion }) {
   return (
     <div className="stats-bar-item" style={{ padding: "35px 44px" }}>
       <div className="stats-bar-value" aria-label={`${value}${suffix}`}>
-        {count.toLocaleString("en-IN")}<span>{suffix}</span>
+        {count.toLocaleString("en-IN")}
+        <span>{suffix}</span>
       </div>
       <div className="stats-bar-label">{label}</div>
     </div>
@@ -57,12 +58,15 @@ export default function TrustSection() {
       setVisible(true);
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.25 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -75,10 +79,18 @@ export default function TrustSection() {
     >
       <div className="stats-bar">
         {stats.map((stat) => (
-          <AnimatedStat key={stat.label} {...stat} active={visible} reducedMotion={reducedMotion} />
+          <AnimatedStat
+            key={stat.label}
+            {...stat}
+            active={visible}
+            reducedMotion={reducedMotion}
+          />
         ))}
       </div>
-      <p className="stats-demo-note">Illustrative demo figures — replace with verified BioQuest data before publishing.</p>
+      <p className="stats-demo-note">
+        Illustrative demo figures — replace with verified BioQuest data before
+        publishing.
+      </p>
     </section>
   );
 }

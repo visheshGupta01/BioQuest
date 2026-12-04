@@ -77,7 +77,6 @@ export default function WhyChooseUs() {
         </div>
 
         <aside className={styles.hoursCard} aria-label="Laboratory opening hours">
-          <div className={styles.cardGlow} aria-hidden="true" />
           <div className={styles.hoursTop}>
             <span className={styles.clockWrap}><ClockIcon /></span>
             <span className={styles.openLabel}><i /> OPEN FOR YOUR CARE</span>
