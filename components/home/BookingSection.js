@@ -51,10 +51,17 @@ export default function BookingSection() {
         }),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Unable to submit your request.");
+      if (!response.ok || !result.success) {
+        if (process.env.NODE_ENV === "development" && result.debugReason) {
+          console.error("[BioQuest booking] Server error reason:", result.debugReason);
+          throw new Error(`${result.message || "Unable to submit your request."} (Development: ${result.debugReason})`);
+        }
+        throw new Error(result.message || "Unable to submit your request.");
+      }
       setMessage(result.message || "Your appointment request has been received.");
       form.reset();
     } catch (submitError) {
+      console.error("[BioQuest booking] Submission failed:", submitError);
       setError(true);
       setMessage(submitError.message || "Something went wrong. Please try again.");
     } finally {
