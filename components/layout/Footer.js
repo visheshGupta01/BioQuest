@@ -26,7 +26,6 @@ const policy = (subject) => `mailto:${email}?subject=${encodeURIComponent(subjec
 export default function Footer() {
   const ref = useRef(null);
   const [visible,setVisible] = useState(false);
-  const [addressEmail,setAddressEmail] = useState("");
   useEffect(() => {
     const node=ref.current;
     if (!node) return;
@@ -35,21 +34,11 @@ export default function Footer() {
     observer.observe(node);
     return ()=>observer.disconnect();
   },[]);
-  const subscribe=(event)=>{
-    event.preventDefault();
-    const subject="Newsletter subscription request";
-    const body=`Please add ${addressEmail.trim()} to the Bio-Quest Path Labs newsletter.`;
-    window.location.href=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
   return <footer ref={ref} id="site-footer" className={`${styles.footer} ${visible?styles.visible:""}`}>
     <div className={styles.inner}>
       <div className={styles.top}>
         <div className={styles.brandLine}><strong>BIO-QUEST PATH LABS</strong><span>Test Today <i>•</i> Healthier Tomorrow</span></div>
-        <form className={styles.newsletter} onSubmit={subscribe}>
-          <label htmlFor="footer-newsletter">Get health updates in your inbox</label>
-          <div className={styles.newsletterControls}><span className={styles.mailIcon}><Icon name="mail"/></span><input id="footer-newsletter" type="email" placeholder="Enter your email address" value={addressEmail} onChange={e=>setAddressEmail(e.target.value)} required/><button type="submit">Subscribe <span>→</span></button></div>
-          <small>Opens your email app to send a subscription request.</small>
-        </form>
+
       </div>
       <div className={styles.divider}/>
       <div className={styles.columns}>
