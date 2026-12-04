@@ -34,7 +34,7 @@ function AnimatedStat({ value, suffix, label, active, reducedMotion }) {
   }, [active, reducedMotion, value]);
 
   return (
-    <div className="stats-bar-item" style={{ padding: "35px 44px" }}>
+    <div className="stats-bar-item">
       <div className="stats-bar-value" aria-label={`${value}${suffix}`}>
         {count.toLocaleString("en-IN")}
         <span>{suffix}</span>
