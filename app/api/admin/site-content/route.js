@@ -24,7 +24,7 @@ const DEFAULTS = {
       { day: "Thursday", open: "", close: "", closed: false },
       { day: "Friday", open: "", close: "", closed: false },
       { day: "Saturday", open: "", close: "", closed: false },
-      { day: "Sunday", open: "", close: "", closed: true }
+      { day: "Sunday", open: "", close: "", closed: false }
     ],
     hoursNote: "Please contact us to confirm current opening hours and home collection availability."
   },
