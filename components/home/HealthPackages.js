@@ -71,9 +71,9 @@ export default function HealthPackages({ showMoreLink = true }) {
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && Array.isArray(data.content?.healthPackages)) {
+      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
         const published = data.content.healthPackages.filter((item) => item.visible !== false);
-        if (published.length) setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));
+        setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));
       }
     }).catch(() => {});
     return () => { active = false; };
