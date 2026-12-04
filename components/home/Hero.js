@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 
 const slides = [
-  { src: "/images/hero-slides/slide-1.webp", alt: "Clinical diagnostic laboratory with medical professionals and testing equipment" },
-  { src: "/images/hero-slides/slide-2.webp", alt: "Modern laboratory workspace with scientific instruments and glassware" },
-  { src: "/images/hero-slides/slide-3.webp", alt: "Laboratory scientist holding a flask for diagnostic analysis" },
+  { src: "/images/hero_slideshow/slide_2.jpg", alt: "Clinical diagnostic laboratory with medical professionals and testing equipment" },
+  { src: "/images/hero_slideshow/slide_4.jpg", alt: "Laboratory scientist holding a flask for diagnostic analysis" },
 ];
 
 export default function Hero() {
