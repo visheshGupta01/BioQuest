@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
  * The public endpoint must return only patient-approved, published reviews.
  */
 function getInitials(name = "") {
-  return name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 }
 
 function GoogleReviewsMark() {
