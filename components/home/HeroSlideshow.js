@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const slides = [
-  { src: "/images/slideshow/slide-1.jpeg", alt: "BioQuest Diagnostics laboratory testing and precision pathology services" },
-  { src: "/images/slideshow/slide-2.jpeg", alt: "BioQuest Diagnostics family health checkup campaign" },
-  { src: "/images/slideshow/slide-3.jpeg", alt: "BioQuest Diagnostics preventive health checkup campaign" }
+  { src: "/images/slideshow/slide1.jpeg", alt: "BioQuest Diagnostics laboratory testing and precision pathology services" },
+  { src: "/images/slideshow/slide2.jpeg", alt: "BioQuest Diagnostics family health checkup campaign" },
+  { src: "/images/slideshow/slide3.jpeg", alt: "BioQuest Diagnostics preventive health checkup campaign" }
 ];
 
 export default function HeroSlideshow() {

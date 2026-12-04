@@ -1,5 +1,4 @@
 import Navbar from "../components/layout/Navbar";
-import LogoIntro from "../components/logo/LogoIntro";
 import Hero from "../components/home/Hero";
 import HeroSlideshow from "../components/home/HeroSlideshow";
 import TrustSection from "../components/home/TrustSection";
@@ -14,7 +13,6 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <LogoIntro />
         <Hero />
         <TrustSection />
         <HeroSlideshow />
