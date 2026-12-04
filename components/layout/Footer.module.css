@@ -1,22 +1,11 @@
 .footer{--n:#20243f;--g:#f9a825;background:var(--n);color:#fff;font-family:"Plus Jakarta Sans","Manrope",sans-serif;overflow:hidden}
 .inner{width:min(1200px,calc(100% - 48px));margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:42px;padding:43px 0 35px;opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.top{display:flex;align-items:center;justify-content:flex-start;gap:42px;padding:43px 0 35px;opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .visible .top{opacity:1;transform:translateY(0)}
 .brandLine{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
 .brandLine strong{font-size:clamp(19px,2.1vw,26px);font-weight:800;letter-spacing:.035em}
 .brandLine span{color:#c9ccda;font-size:13px;letter-spacing:.02em}
 .brandLine i{color:var(--g);font-style:normal;padding:0 4px}
-.newsletter{width:min(100%,490px)}
-.newsletter label{display:block;margin-bottom:9px;font-size:13px;font-weight:700}
-.newsletterControls{display:flex;align-items:center;min-height:49px;padding:4px;border:1px solid #ffffff47;border-radius:8px;background:#ffffff0e;transition:border-color .25s,box-shadow .25s}
-.newsletterControls:focus-within{border-color:var(--g);box-shadow:0 0 0 3px #f9a82526}
-.mailIcon{display:grid;place-items:center;padding:0 10px;color:var(--g)}
-.newsletterControls input{min-width:0;flex:1;padding:10px 5px;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:12px}
-.newsletterControls input::placeholder{color:#b8bdce}
-.newsletterControls button{align-self:stretch;border:0;border-radius:6px;padding:0 17px;background:var(--g);color:var(--n);font:800 12px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s}
-.newsletterControls button:hover{transform:translateY(-1px);background:#ffc04d;box-shadow:0 0 18px #f9a82547}
-.newsletterControls button span{padding-left:7px}
-.newsletter small{display:block;margin:6px 0 0 2px;color:#aeb4c7;font-size:10px}
 .divider{height:1px;background:#e5e7eb33}
 .columns{display:grid;grid-template-columns:minmax(245px,1.5fr) repeat(3,minmax(145px,1fr));gap:clamp(24px,4vw,55px);padding:43px 0 39px}
 .brandColumn,.linkColumn{opacity:0;transform:translateY(17px);transition:opacity .6s ease,transform .6s ease}
@@ -49,6 +38,6 @@
 .contactButton{padding:0 14px}
 .topButton{width:38px;cursor:pointer}
 .contactButton:hover,.topButton:hover{transform:scale(1.05);background:var(--g);color:var(--n)}
-@media(max-width:900px){.top{align-items:flex-start;flex-direction:column;gap:24px}.newsletter{width:min(100%,560px)}.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 42px}.brandColumn{grid-column:1/-1}.description{max-width:560px}}
-@media(max-width:560px){.inner{width:min(calc(100% - 34px),460px)}.top{padding:32px 0 26px;gap:22px}.brandLine strong{font-size:19px}.newsletterControls{flex-wrap:wrap;gap:2px}.newsletterControls input{flex-basis:calc(100% - 45px)}.newsletterControls button{width:100%;min-height:42px;margin-top:3px}.columns{grid-template-columns:1fr;gap:27px;padding:32px 0}.brandColumn{grid-column:auto}.linkColumn h3{margin-bottom:12px}.linkColumn ul{gap:10px}.bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0;gap:13px}}
-@media(prefers-reduced-motion:reduce){.top,.brandColumn,.linkColumn,.newsletterControls,.newsletterControls button,.whatsapp,.linkColumn a,.linkColumn a:after,.contactButton,.topButton{transition:none!important}.top,.brandColumn,.linkColumn{opacity:1;transform:none}}
+@media(max-width:900px){.top{align-items:flex-start;flex-direction:column;gap:24px}.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 42px}.brandColumn{grid-column:1/-1}.description{max-width:560px}}
+@media(max-width:560px){.inner{width:min(calc(100% - 34px),460px)}.top{padding:32px 0 26px;gap:22px}.brandLine strong{font-size:19px}.columns{grid-template-columns:1fr;gap:27px;padding:32px 0}.brandColumn{grid-column:auto}.linkColumn h3{margin-bottom:12px}.linkColumn ul{gap:10px}.bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0;gap:13px}}
+@media(prefers-reduced-motion:reduce){.top,.brandColumn,.linkColumn,.whatsapp,.linkColumn a,.linkColumn a:after,.contactButton,.topButton{transition:none!important}.top,.brandColumn,.linkColumn{opacity:1;transform:none}}
