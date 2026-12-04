@@ -8,8 +8,25 @@ import CrmActivity from "../../../../models/CrmActivity";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const fail = (message, status = 400) =>
-  NextResponse.json({ success: false, message }, { status });
+const fail = (message, status = 400, debugReason) =>
+  NextResponse.json({
+    success: false,
+    message,
+    ...(process.env.NODE_ENV === "development" && debugReason
+      ? { debugReason }
+      : {}),
+  }, { status });
+
+function getDevelopmentErrorReason(error) {
+  if (process.env.NODE_ENV !== "development") return undefined;
+  if (!error) return "Unknown error (no error object was provided).";
+  const parts = [
+    error.name || "Error",
+    error.message || "No error message",
+    error.code !== undefined ? `code: ${error.code}` : null,
+  ].filter(Boolean);
+  return parts.join(" — ").slice(0, 1200);
+}
 
 const clean = (value, max = 500) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -135,6 +152,10 @@ export async function POST(request) {
     }, { status: 201 });
   } catch (error) {
     console.error("Public CRM submission failed:", error);
-    return fail("We couldn't submit your request right now. Please try again or contact us by phone.", 503);
+    return fail(
+      "We couldn't submit your request right now. Please try again or contact us by phone.",
+      503,
+      getDevelopmentErrorReason(error)
+    );
   }
 }
