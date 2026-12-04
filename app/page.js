@@ -25,7 +25,6 @@ export async function generateMetadata() {
 
 export default async function Home() {
   const content = await getPublishedHomepageContent();
-
   return (
     <>
       <Navbar />
@@ -41,13 +40,13 @@ export default async function Home() {
         <PatientReviews />
         <ContactSection />
       </main>
-      <footer className="footer">
-        <div className="container">
-          <img src="/bioquest-logo.svg" alt="BioQuest Diagnostics" />
-          <small>© 2026 BioQuest Diagnostics. Placeholder content for launch planning. · Privacy · Terms</small>
+      <footer className="bg-[#041829] py-8 text-slate-400">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-5 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <img className="w-44 brightness-0 invert opacity-90" src="/bioquest-logo.svg" alt="BioQuest Diagnostics" />
+          <small className="text-xs leading-6">© 2026 BioQuest Diagnostics. Placeholder content for launch planning. · Privacy · Terms</small>
         </div>
       </footer>
-      <a className="whatsapp" href="https://wa.me/910000000000" aria-label="WhatsApp">◔</a>
+      <a className="fixed bottom-5 right-5 z-50 grid size-13 place-items-center rounded-full bg-[#24c46a] text-2xl text-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:scale-105" href="https://wa.me/910000000000" aria-label="WhatsApp">◔</a>
     </>
   );
 }
