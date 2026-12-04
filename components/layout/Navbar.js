@@ -1,36 +1,46 @@
 "use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import styles from "./Navbar.module.css";
+
 export default function Navbar() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const links = [
+    { label: "Discover", href: "/#discover" },
+    { label: "About", href: "/about", route: true },
+    { label: "Services", href: "/services", route: true },
+    { label: "Packages", href: "/#packages" },
+    { label: "Home Collection", href: "/#collection" },
+    { label: "For Doctors", href: "/#doctors" },
+    { label: "Contact", href: "/contact", route: true },
+  ];
+  const active = (item) => item.route && pathname === item.href;
   return (
     <>
-      <div className="topbar">
-        <div className="container">
-          <span>
-            <strong>New:</strong> Home sample collection now available in select
-            locations
-          </span>
-          <span>Mon–Sat · 7:00 AM–8:00 PM</span>
-        </div>
-      </div>
+      <div className="topbar"><div className="container">
+        <span><strong>New:</strong> Home sample collection now available in select locations</span>
+        <span>Mon–Sat · 7:00 AM–8:00 PM</span>
+      </div></div>
       <header>
         <div className="container nav">
-          <a className="brand" href="/#home">
+          <Link className="brand" href="/#home" aria-label="BioQuest Diagnostics home" onClick={() => setMenuOpen(false)}>
             <img src="/logo.png" alt="BioQuest Diagnostics" />
-          </a>
-          <nav className="navlinks">
-            <a href="/#discover">Discover</a>
-            <a href="/services">Services</a>
-            <a href="/#packages">Packages</a>
-            <a href="/#collection">Home Collection</a>
-            <a href="/#doctors">For Doctors</a>
-            <a href="/#contact">Contact</a>
-            <a href="/#book" className="navcta">
-              Book a Test →
-            </a>
+          </Link>
+          <nav className={`navlinks ${styles.links}`} aria-label="Main navigation">
+            {links.map((item) => <Link key={item.label} href={item.href} className={active(item) ? styles.active : ""} aria-current={active(item) ? "page" : undefined}>{item.label}</Link>)}
+            <Link href="/#book" className="navcta">Book a Test →</Link>
           </nav>
-          <button className="menu" aria-label="Open menu">
-            ☰
+          <button className={`menu ${styles.menuButton}`} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((value) => !value)}>
+            {menuOpen ? "×" : "☰"}
           </button>
         </div>
+        {menuOpen && <nav id="mobile-navigation" className={styles.mobilePanel} aria-label="Mobile navigation">
+          {links.map((item) => <Link key={item.label} href={item.href} className={active(item) ? styles.active : ""} aria-current={active(item) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
+          <Link href="/#book" className={styles.mobileCta} onClick={() => setMenuOpen(false)}>Book a Test →</Link>
+        </nav>}
       </header>
     </>
   );
