@@ -1,7 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { auth } from "../../../../lib/auth";
-import { authDatabase } from "../../../../lib/auth";
+import { auth, authDatabase, ensureAuthMongoConnection } from "../../../../lib/auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +26,7 @@ export async function POST(request) {
   }
 
   try {
+    await ensureAuthMongoConnection();
     const existingUsers = await authDatabase.collection("user").countDocuments();
     if (existingUsers > 0) {
       return NextResponse.json(
