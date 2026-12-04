@@ -108,7 +108,7 @@ export default function PatientReviews() {
   const hasReviews = reviews.length > 0;
 
   return (
-    <section ref={sectionRef} className="patient-reviews-section" aria-labelledby="patient-reviews-title">
+    <section id="patient-reviews" ref={sectionRef} className="patient-reviews-section" aria-labelledby="patient-reviews-title">
       <div className="container">
         <header className="patient-reviews-heading">
           <span className="eyebrow">Patient experiences</span>
