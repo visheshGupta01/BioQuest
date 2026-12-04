@@ -3,17 +3,43 @@
 import { useEffect, useMemo, useState } from "react";
 
 const sections = [
-  { key: "healthPackages", label: "Health Packages", description: "Package name, price, description, tests and display settings.", sample: [{ name: "Essential Health Checkup", price: "", description: "Routine health monitoring package.", tests: ["Complete Blood Count", "Blood Sugar"], image: "", featured: true, visible: true }] },
-  { key: "services", label: "Services", description: "Diagnostic service details, category, image and features.", sample: [{ name: "Pathology", description: "Blood, urine and other sample testing.", category: "Diagnostics", image: "/images/services/path.jpeg", features: [], visible: true }] },
-  { key: "reviews", label: "Reviews", description: "Only publish reviews you have permission to display. Keep patient information minimal.", sample: [{ name: "Patient", text: "Add an approved patient review here.", rating: 5, date: "", approved: false, featured: false }] },
-  { key: "trustStats", label: "Trust Statistics", description: "Use verified figures only. Leave this list empty until figures are confirmed.", sample: [{ value: "12000", suffix: "+", label: "Tests completed", description: "", visible: false, order: 1 }] },
-  { key: "contact", label: "Contact Details & Hours", description: "Contact channels, address, map link and day-wise opening hours.", sample: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", openingHours: [{ day: "Monday", open: "09:00", close: "18:00", closed: false }] } },
+  { key: "healthPackages", label: "Health Packages", description: "Create and maintain the packages visitors can explore.", addLabel: "Add package" },
+  { key: "services", label: "Services", description: "Manage diagnostic service descriptions and supporting details.", addLabel: "Add service" },
+  { key: "reviews", label: "Reviews", description: "Add patient feedback. A review appears publicly only after approval.", addLabel: "Add review" },
+  { key: "trustStats", label: "Trust Statistics", description: "Publish verified figures only. Hidden items stay in the admin dashboard.", addLabel: "Add statistic" },
+  { key: "contact", label: "Contact Details & Hours", description: "Keep contact channels, address, map destination and weekly hours together." },
 ];
 
 const emptyContent = {
   healthPackages: [], services: [], reviews: [], trustStats: [],
   contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", openingHours: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map((day) => ({ day, open: "", close: "", closed: false })) }
 };
+
+const itemFields = {
+  healthPackages: [
+    ["name", "Package name", "text", true], ["price", "Price (optional)", "text"], ["description", "Description", "textarea"],
+    ["tests", "Included tests (one per line)", "list"], ["image", "Image path or URL", "text"], ["featured", "Featured package", "checkbox"], ["visible", "Show on website", "checkbox"]
+  ],
+  services: [
+    ["name", "Service name", "text", true], ["category", "Category", "text"], ["description", "Description", "textarea"],
+    ["image", "Image path or URL", "text"], ["features", "Features (one per line)", "list"], ["visible", "Show on website", "checkbox"]
+  ],
+  reviews: [
+    ["name", "Display name", "text", true], ["rating", "Rating (1–5)", "number"], ["date", "Review date", "date"],
+    ["text", "Review text", "textarea", true], ["approved", "Approved for public display", "checkbox"], ["featured", "Featured review", "checkbox"]
+  ],
+  trustStats: [
+    ["value", "Value", "text", true], ["suffix", "Suffix (e.g. + or %)", "text"], ["label", "Label", "text", true],
+    ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
+  ]
+};
+
+function newItem(key) {
+  if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
+  if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
+  if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
+  return { value: "", suffix: "", label: "", description: "", order: 1, visible: false };
+}
 
 export default function WebsiteContentManager() {
   const [content, setContent] = useState(emptyContent);
@@ -22,8 +48,6 @@ export default function WebsiteContentManager() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [draft, setDraft] = useState("");
-
   const section = useMemo(() => sections.find((item) => item.key === active), [active]);
 
   useEffect(() => {
@@ -32,49 +56,38 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) {
-          const next = { ...emptyContent, ...result.content };
-          setContent(next);
-          setDraft(JSON.stringify(next[active], null, 2));
-        }
+        if (alive) setContent({ ...emptyContent, ...result.content });
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, []);
 
-  useEffect(() => {
-    setDraft(JSON.stringify(content[active], null, 2));
-  }, [active, content]);
-
-  function saveDraft() {
-    setError("");
-    try {
-      const parsed = JSON.parse(draft);
-      if (active === "contact" ? (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) : !Array.isArray(parsed)) {
-        throw new Error(active === "contact" ? "Contact details must be a JSON object." : "This section must be a JSON array.");
-      }
-      setContent((current) => ({ ...current, [active]: parsed }));
-      setNotice("Section validated locally. Save all changes to publish them.");
-    } catch (e) { setError(`Invalid JSON: ${e.message}`); }
+  function updateItem(index, field, value) {
+    setContent((current) => ({ ...current, [active]: current[active].map((item, i) => i === index ? { ...item, [field]: value } : item) }));
+  }
+  function addItem() {
+    setContent((current) => ({ ...current, [active]: [...current[active], newItem(active)] }));
+  }
+  function removeItem(index) {
+    setContent((current) => ({ ...current, [active]: current[active].filter((_, i) => i !== index) }));
+  }
+  function updateContact(field, value) {
+    setContent((current) => ({ ...current, contact: { ...current.contact, [field]: value } }));
+  }
+  function updateHour(index, field, value) {
+    const openingHours = (content.contact.openingHours || []).map((item, i) => i === index ? { ...item, [field]: value } : item);
+    updateContact("openingHours", openingHours);
   }
 
   async function saveAll() {
-    let parsed;
-    try {
-      parsed = JSON.parse(draft);
-      if (active === "contact" ? (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) : !Array.isArray(parsed)) {
-        throw new Error(active === "contact" ? "Contact details must be a JSON object." : "This section must be a JSON array.");
-      }
-    } catch (e) { setError(`Fix the current section first: ${e.message}`); return; }
-    const payload = { ...content, [active]: parsed };
     setSaving(true); setError(""); setNotice("");
     try {
-      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: payload }) });
+      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
       setContent({ ...emptyContent, ...result.content });
-      setNotice("Website content saved. Public content API is now updated.");
+      setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
   }
@@ -86,7 +99,7 @@ export default function WebsiteContentManager() {
       <div><span className="cms-kicker">PUBLIC WEBSITE MANAGEMENT</span><h1>Website content</h1><p>Manage the information displayed across BioQuest’s public website.</p></div>
       <div className="crm-heading-actions"><a className="cms-button secondary" href="/" target="_blank" rel="noreferrer">↗ View website</a><button className="cms-button primary" onClick={saveAll} disabled={loading || saving}>{saving ? "Saving…" : "Save & publish"}</button></div>
     </div>
-    <div className="crm-privacy-note"><strong>Publishing note</strong><span>Only publish accurate, approved information. Reviews must have permission; trust figures and opening hours must be verified before going live.</span></div>
+    <div className="crm-privacy-note"><strong>Publishing note</strong><span>Only publish accurate, approved information. Reviews need permission; trust figures and opening hours must be verified before going live.</span></div>
     {error && <div className="crm-alert error" role="alert">{error}</div>}
     {notice && <div className="crm-alert success" role="status">{notice}</div>}
     <div className="site-content-layout">
@@ -94,12 +107,44 @@ export default function WebsiteContentManager() {
         {sections.map((item) => <button key={item.key} className={active === item.key ? "active" : ""} onClick={() => setActive(item.key)}><strong>{item.label}</strong><small>{itemCount(item.key)}</small></button>)}
       </nav>
       <section className="cms-panel site-content-editor">
-        <div className="cms-panel-heading"><div><h2>{section.label}</h2><p>{section.description}</p></div><span className="cms-soft-tag">{active === "contact" ? "OBJECT" : "ARRAY"}</span></div>
-        {loading ? <p className="crm-muted">Loading saved content…</p> : <>
-          <label className="crm-detail-field"><span>Content data (JSON)</span><textarea className="site-content-json" spellCheck="false" value={draft} onChange={(e) => setDraft(e.target.value)} /></label>
-          <div className="site-content-actions"><button className="cms-button secondary" onClick={() => setDraft(JSON.stringify(section.sample, null, 2))}>Load example structure</button><button className="cms-button secondary" onClick={saveDraft}>Validate section</button><button className="cms-button primary" onClick={saveAll} disabled={saving}>{saving ? "Saving…" : "Save & publish"}</button></div>
-          <p className="site-content-help">Edit the JSON fields, then validate and save. Set <code>visible: true</code> or <code>approved: true</code> where supported to mark content for public display. The public read endpoint is <code>/api/public/site-content</code>.</p>
+        <div className="cms-panel-heading"><div><h2>{section.label}</h2><p>{section.description}</p></div></div>
+        {loading ? <p className="crm-muted">Loading saved content…</p> : active === "contact" ? <>
+          <div className="site-content-fields">
+            <label className="crm-detail-field"><span>Phone</span><input value={content.contact.phone || ""} onChange={(e) => updateContact("phone", e.target.value)} placeholder="+91…" /></label>
+            <label className="crm-detail-field"><span>WhatsApp number</span><input value={content.contact.whatsapp || ""} onChange={(e) => updateContact("whatsapp", e.target.value)} placeholder="+91…" /></label>
+            <label className="crm-detail-field"><span>Email</span><input type="email" value={content.contact.email || ""} onChange={(e) => updateContact("email", e.target.value)} /></label>
+            <label className="crm-detail-field site-content-full"><span>Full address</span><textarea rows={2} value={content.contact.address || ""} onChange={(e) => updateContact("address", e.target.value)} /></label>
+            <label className="crm-detail-field site-content-full"><span>Google Maps URL</span><input value={content.contact.mapUrl || ""} onChange={(e) => updateContact("mapUrl", e.target.value)} placeholder="https://maps.google.com/…" /></label>
+            <label className="crm-detail-field site-content-full"><span>Opening-hours note</span><input value={content.contact.hoursNote || ""} onChange={(e) => updateContact("hoursNote", e.target.value)} placeholder="Optional note shown with opening hours" /></label>
+          </div>
+          <div className="site-hours-editor"><div className="cms-panel-heading"><div><h3>Weekly opening hours</h3><p>Leave times blank until the schedule is confirmed.</p></div></div>
+            {(content.contact.openingHours || []).map((item, index) => <div className="site-hours-row" key={item.day || index}>
+              <strong>{item.day || `Day ${index + 1}`}</strong>
+              <input aria-label={`${item.day} opening time`} type="time" value={item.open || ""} disabled={item.closed} onChange={(e) => updateHour(index, "open", e.target.value)} />
+              <input aria-label={`${item.day} closing time`} type="time" value={item.close || ""} disabled={item.closed} onChange={(e) => updateHour(index, "close", e.target.value)} />
+              <label><input type="checkbox" checked={Boolean(item.closed)} onChange={(e) => updateHour(index, "closed", e.target.checked)} /> Closed</label>
+            </div>)}
+          </div>
+        </> : <>
+          <div className="site-content-items">
+            {(content[active] || []).map((item, index) => <article className="site-content-item" key={item._id || `${active}-${index}`}>
+              <div className="site-content-item-head"><strong>{item.name || item.label || `${section.label.slice(0, -1)} ${index + 1}`}</strong><button type="button" className="crm-action danger" onClick={() => removeItem(index)}>Remove</button></div>
+              <div className="site-content-fields">
+                {itemFields[active].map(([field, label, type, required]) => <label className={type === "textarea" || type === "list" ? "crm-detail-field site-content-full" : "crm-detail-field"} key={field}>
+                  {type === "checkbox" ? <span className="site-content-check"><input type="checkbox" checked={Boolean(item[field])} onChange={(e) => updateItem(index, field, e.target.checked)} /> {label}</span> : <>
+                    <span>{label}{required ? " *" : ""}</span>
+                    {type === "textarea" ? <textarea rows={3} required={Boolean(required)} value={item[field] || ""} onChange={(e) => updateItem(index, field, e.target.value)} /> :
+                    type === "list" ? <textarea rows={3} value={(item[field] || []).join("\n")} onChange={(e) => updateItem(index, field, e.target.value.split("\n").map((v) => v.trim()).filter(Boolean))} placeholder="One item per line" /> :
+                    <input type={type} required={Boolean(required)} min={type === "number" && field === "rating" ? 1 : undefined} max={field === "rating" ? 5 : undefined} value={item[field] ?? ""} onChange={(e) => updateItem(index, field, type === "number" ? Number(e.target.value) : e.target.value)} />}
+                  </>}
+                </label>)}
+              </div>
+            </article>)}
+          </div>
+          <button type="button" className="cms-button secondary site-content-add" onClick={addItem}>＋ {section.addLabel}</button>
+          {!content[active]?.length && <p className="site-content-empty">No items yet. Add your first {section.label.toLowerCase().replace(/s$/, "")}.</p>}
         </>}
+        <div className="site-content-actions"><button className="cms-button primary" onClick={saveAll} disabled={saving || loading}>{saving ? "Saving…" : "Save & publish changes"}</button></div>
       </section>
     </div>
   </div>;
