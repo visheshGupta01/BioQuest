@@ -1,5 +1,6 @@
 import './globals.css';
 import LogoIntro from '../components/layout/LogoIntro';
+import WhatsAppFloat from '../components/layout/WhatsAppFloat';
 
 export const metadata = {
   title: 'BioQuest Diagnostics | Test Today • Healthier Tomorrow',
@@ -16,6 +17,7 @@ export default function RootLayout({ children }) {
       <body>
         <LogoIntro />
         {children}
+        <WhatsAppFloat />
       </body>
     </html>
   );
