@@ -20,7 +20,13 @@ export default function Navbar() {
   return (
     <>
       <div className="topbar"><div className="container">
-        <span><strong>New:</strong> Home sample collection now available in select locations</span>
+        <Link
+          href="/contact"
+          className={`topbar-announcement${pathname === "/contact" ? " is-selected" : ""}`}
+          aria-current={pathname === "/contact" ? "page" : undefined}
+        >
+          <strong>New:</strong> Home sample collection now available in select locations
+        </Link>
         <span>Call ahead to confirm opening hours</span>
       </div></div>
       <header>
