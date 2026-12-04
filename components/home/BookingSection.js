@@ -78,9 +78,10 @@ export default function BookingSection() {
               <option>Blood Test</option>
               <option>Other diagnostic service</option>
             </select>
-            <select className="input" name="collectionType" defaultValue="At a BioQuest centre">
-              <option>At a BioQuest centre</option>
-              <option>Home sample collection</option>
+            <select className="input" name="collectionType" defaultValue="" required>
+              <option value="" disabled>Choose collection type</option>
+              <option value="At a BioQuest centre">At a BioQuest centre</option>
+              <option value="Home sample collection">Home sample collection</option>
             </select>
             <input className="input" type="date" name="appointmentDate" min={new Date().toLocaleDateString("en-CA")} required />
             <select className="input" name="appointmentTime" defaultValue="" required>
