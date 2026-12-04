@@ -18,7 +18,7 @@ export async function GET() {
     await connectToDatabase();
     const doc = await SiteContent.findOne({ key: "global" }).lean();
     const content = doc ? Object.fromEntries(Object.keys(DEFAULTS).map((key) => [key, doc[key] ?? DEFAULTS[key]])) : DEFAULTS;
-    return NextResponse.json({ success: true, content }, {
+    return NextResponse.json({ success: true, configured: Boolean(doc), content }, {
       headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" }
     });
   } catch (error) {
