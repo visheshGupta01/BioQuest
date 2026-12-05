@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
+import connectToDatabase from "../../../lib/mongodb";
+import CrmCustomer from "../../../models/CrmCustomer";
+import CrmEnquiry from "../../../models/CrmEnquiry";
+import CrmActivity from "../../../models/CrmActivity";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const rateLimit = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -9,82 +14,201 @@ const MAX_REQUESTS = 4;
 function clean(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
+
 function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[char]);
+}
+
+function failure(message, status, error) {
+  return NextResponse.json({
+    ok: false,
+    error: message,
+    ...(process.env.NODE_ENV === "development" && error
+      ? { debugReason: `${error.name || "Error"} — ${error.message || "Unknown error"}` }
+      : {}),
+  }, { status });
 }
 
 export async function POST(request) {
   try {
     const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > 10000) return NextResponse.json({ error: "Your message is too large. Please shorten it and try again." }, { status: 413 });
+    if (contentLength > 10000) {
+      return failure("Your message is too large. Please shorten it and try again.", 413);
+    }
 
     const origin = request.headers.get("origin");
     const host = request.headers.get("host");
     if (origin && host) {
-      const originHost = new URL(origin).host;
-      if (originHost !== host) return NextResponse.json({ error: "Request could not be verified." }, { status: 403 });
+      let originHost;
+      try {
+        originHost = new URL(origin).host;
+      } catch {
+        return failure("Request could not be verified.", 403);
+      }
+      if (originHost !== host) return failure("Request could not be verified.", 403);
     }
 
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const now = Date.now();
     const previous = rateLimit.get(ip);
     if (previous && now - previous.start < WINDOW_MS && previous.count >= MAX_REQUESTS) {
-      return NextResponse.json({ error: "Too many enquiries have been sent from this connection. Please try again later or call us." }, { status: 429 });
+      return failure("Too many enquiries have been sent from this connection. Please try again later or call us.", 429);
     }
     if (!previous || now - previous.start >= WINDOW_MS) rateLimit.set(ip, { start: now, count: 1 });
     else rateLimit.set(ip, { ...previous, count: previous.count + 1 });
 
-    const body = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return failure("Invalid enquiry details. Please check the form and try again.", 400);
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return failure("Invalid enquiry details. Please check the form and try again.", 400);
+    }
+
     // A hidden honeypot field catches simple automated form submissions.
-    if (clean(body.website, 200)) return NextResponse.json({ error: "Unable to submit this enquiry." }, { status: 400 });
+    if (clean(body.website, 200)) return failure("Unable to submit this enquiry.", 400);
+
     const name = clean(body.name, 90);
     const phone = clean(body.phone, 20);
-    const email = clean(body.email, 160);
+    const email = clean(body.email, 160).toLowerCase();
     const type = clean(body.type, 80);
     const message = clean(body.message, 2000);
 
-    const allowedTypes = ["General Enquiry", "Book a Laboratory Test", "Health Package Enquiry", "Appointment Booking", "Home Sample Collection Enquiry", "Test Report Enquiry", "Other"];
+    const allowedTypes = [
+      "General Enquiry",
+      "Book a Laboratory Test",
+      "Health Package Enquiry",
+      "Appointment Booking",
+      "Home Sample Collection Enquiry",
+      "Test Report Enquiry",
+      "Other",
+    ];
+
     if (name.length < 2 || !/^[+()\d\s.-]{8,20}$/.test(phone) || message.length < 10 || !allowedTypes.includes(type)) {
-      return NextResponse.json({ error: "Please check your name, mobile number and message." }, { status: 400 });
+      return failure("Please check your name, mobile number and message.", 400);
     }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+      return failure("Please enter a valid email address.", 400);
     }
 
+    // Save the enquiry first so it is retained in the CRM even if the email provider is unavailable.
+    let enquiry;
+    try {
+      await connectToDatabase();
+
+      const customer = await CrmCustomer.findOneAndUpdate(
+        { phone },
+        {
+          $set: {
+            name,
+            phone,
+            email,
+            source: "Website",
+            lastContactAt: new Date(),
+          },
+        },
+        { new: true, upsert: true, setDefaultsOnInsert: true, runValidators: true }
+      );
+
+      enquiry = await CrmEnquiry.create({
+        customer: customer._id,
+        subject: type,
+        message,
+        source: "Website",
+        priority: "normal",
+      });
+
+      await CrmActivity.create({
+        entityType: "enquiry",
+        entityId: enquiry._id,
+        action: "created",
+        description: `Website enquiry received from ${name}: ${type}.`,
+        performedBy: "Website visitor",
+      });
+    } catch (error) {
+      console.error("BioQuest contact CRM save failed:", error);
+      return failure(
+        "We couldn't save your enquiry right now. Please try again or contact the laboratory by phone.",
+        503,
+        error
+      );
+    }
+
+    // Email is a notification; a mail failure must not discard the CRM enquiry.
     const apiKey = process.env.RESEND_API_KEY;
     const recipient = process.env.BIOQUEST_CONTACT_TO || "bioquestdiagnosticscenter@gmail.com";
     const sender = process.env.RESEND_FROM_EMAIL;
+
     if (!apiKey || !sender) {
-      return NextResponse.json({ error: "The enquiry service is not configured yet. Please call or WhatsApp BioQuest directly." }, { status: 503 });
+      console.error("BioQuest contact email is not configured. CRM enquiry saved:", String(enquiry._id));
+      return NextResponse.json({
+        ok: true,
+        saved: true,
+        emailSent: false,
+        message: "Your enquiry has been received and saved. Our team has been notified in the admin system; please call us if your request is urgent.",
+      }, { status: 201 });
     }
 
     const html = `
       <h2>New BioQuest website enquiry</h2>
+      <p><strong>CRM enquiry ID:</strong> ${escapeHtml(String(enquiry._id))}</p>
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Mobile:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email || "Not provided")}</p>
       <p><strong>Enquiry type:</strong> ${escapeHtml(type)}</p>
       <p><strong>Message:</strong></p><p>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
     `;
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: sender,
-        to: [recipient],
-        reply_to: email || undefined,
-        subject: `BioQuest website enquiry — ${type}`,
-        html,
-      }),
-      cache: "no-store",
-    });
-    if (!response.ok) {
-      console.error("BioQuest contact email provider returned", response.status);
-      return NextResponse.json({ error: "We couldn't send your enquiry right now. Please call or WhatsApp the laboratory." }, { status: 502 });
+
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: sender,
+          to: [recipient],
+          reply_to: email || undefined,
+          subject: `BioQuest website enquiry — ${type}`,
+          html,
+        }),
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        const providerError = await response.text().catch(() => "");
+        console.error("BioQuest contact email provider returned", response.status, providerError.slice(0, 500));
+        return NextResponse.json({
+          ok: true,
+          saved: true,
+          emailSent: false,
+          message: "Your enquiry has been saved successfully. Email notification could not be sent, but the team can see it in the admin CRM.",
+        }, { status: 201 });
+      }
+    } catch (error) {
+      console.error("BioQuest contact email request failed:", error);
+      return NextResponse.json({
+        ok: true,
+        saved: true,
+        emailSent: false,
+        message: "Your enquiry has been saved successfully. Email notification could not be sent, but the team can see it in the admin CRM.",
+      }, { status: 201 });
     }
-    return NextResponse.json({ ok: true });
+
+    return NextResponse.json({
+      ok: true,
+      saved: true,
+      emailSent: true,
+      message: "Thank you. Your enquiry has been received, saved and sent to the BioQuest team.",
+    }, { status: 201 });
   } catch (error) {
-    console.error("BioQuest contact route error", error);
-    return NextResponse.json({ error: "Something went wrong while sending your enquiry. Please try again." }, { status: 500 });
+    console.error("BioQuest contact route error:", error);
+    return failure("Something went wrong while submitting your enquiry. Please try again.", 500, error);
   }
 }
