@@ -40,7 +40,8 @@ const DEFAULTS = {
     ],
     hoursNote: "Please contact us to confirm current opening hours and home collection availability."
   },
-  trustStats: []
+  trustStats: [],
+  aboutGallery: []
 };
 
 const fail = (message, status = 400) => NextResponse.json({ success: false, message }, { status });
