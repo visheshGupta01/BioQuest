@@ -144,7 +144,7 @@ export default function WebsiteContentManager() {
         </> : <>
           <div className="site-content-items">
             {(content[active] || []).map((item, index) => <article className="site-content-item" key={item._id || `${active}-${index}`}>
-              <div className="site-content-item-head"><strong>{item.name || item.label || `${section.label.slice(0, -1)} ${index + 1}`}</strong><button type="button" className="crm-action danger" onClick={() => removeItem(index)}>Remove</button></div>
+              <div className="site-content-item-head"><strong>{item.name || item.label || item.title || `${section.label.slice(0, -1)} ${index + 1}`}</strong><button type="button" className="crm-action danger" onClick={() => removeItem(index)}>Remove</button></div>
               <div className="site-content-fields">
                 {itemFields[active].map(([field, label, type, required]) => <label className={type === "textarea" || type === "list" ? "crm-detail-field site-content-full" : "crm-detail-field"} key={field}>
                   {type === "checkbox" ? <span className="site-content-check"><input type="checkbox" checked={Boolean(item[field])} onChange={(e) => updateItem(index, field, e.target.checked)} /> {label}</span> : <>
@@ -155,6 +155,10 @@ export default function WebsiteContentManager() {
                   </>}
                 </label>)}
               </div>
+              {active === "aboutGallery" && <div className="site-content-fields">
+                <label className="crm-detail-field site-content-full"><span>Upload lab photograph (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(e) => uploadAboutImage(index, e.target.files?.[0])} /></label>
+                {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.title || "Laboratory image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
+              </div>}
             </article>)}
           </div>
           <button type="button" className="cms-button secondary site-content-add" onClick={addItem}>＋ {section.addLabel}</button>
