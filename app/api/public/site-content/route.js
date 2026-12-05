@@ -10,7 +10,8 @@ const DEFAULTS = {
   services: [],
   reviews: [],
   contact: {},
-  trustStats: [],\n  aboutGallery: []
+  trustStats: [],
+  aboutGallery: []
 };
 
 export async function GET() {
