@@ -72,7 +72,7 @@ export default function AboutPage() {
       if (activeImage < 0) return;
       if (event.key === "Escape") setActiveImage(-1);
       if (event.key === "ArrowRight") setActiveImage((value) => (value + 1) % labGallery.length);
-      if (event.key === "ArrowLeft") setActiveImage((value) => (value - 1 + gallery.length) % gallery.length);
+      if (event.key === "ArrowLeft") setActiveImage((value) => (value - 1 + labGallery.length) % labGallery.length);
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = activeImage >= 0 ? "hidden" : "";
@@ -136,7 +136,7 @@ export default function AboutPage() {
             <p>{hasManagedGallery ? "A look inside BioQuest Diagnostics, our laboratory environment and diagnostic infrastructure." : "A visual introduction to diagnostic environments and equipment. These stock photographs are illustrative placeholders, not verified BioQuest facility photographs."}</p>
           </Reveal>
           <div className={styles.galleryGrid}>
-            {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${styles[`galleryItem${index + 1}`]}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
+            {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${styles[`galleryItem${(index % 6) + 1}`]}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
               <img src={item.image} alt={hasManagedGallery ? item.title : `${item.title} — illustrative stock photograph`} loading="lazy" /><span>{item.title}{!hasManagedGallery && <small>Illustrative image</small>}</span>
             </button>)}
           </div>
@@ -178,9 +178,9 @@ export default function AboutPage() {
 
       {activeImage >= 0 && <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label="Laboratory photo gallery" onClick={() => setActiveImage(-1)}>
         <button className={styles.closeLightbox} onClick={() => setActiveImage(-1)} aria-label="Close gallery">×</button>
-        <button className={styles.prevLightbox} onClick={(event) => { event.stopPropagation(); setActiveImage((activeImage - 1 + gallery.length) % gallery.length); }} aria-label="Previous image">‹</button>
+        <button className={styles.prevLightbox} onClick={(event) => { event.stopPropagation(); setActiveImage((activeImage - 1 + labGallery.length) % labGallery.length); }} aria-label="Previous image">‹</button>
         <figure onClick={(event) => event.stopPropagation()}><img src={labGallery[activeImage].image} alt={labGallery[activeImage].title} /><figcaption>{labGallery[activeImage].title}{!hasManagedGallery && " · Illustrative stock photograph"}</figcaption></figure>
-        <button className={styles.nextLightbox} onClick={(event) => { event.stopPropagation(); setActiveImage((activeImage + 1) % gallery.length); }} aria-label="Next image">›</button>
+        <button className={styles.nextLightbox} onClick={(event) => { event.stopPropagation(); setActiveImage((activeImage + 1) % labGallery.length); }} aria-label="Next image">›</button>
       </div>}
     </main>
   );
