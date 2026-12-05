@@ -7,11 +7,12 @@ const sections = [
   { key: "services", label: "Services", description: "Manage diagnostic service descriptions and supporting details.", addLabel: "Add service" },
   { key: "reviews", label: "Reviews", description: "Add patient feedback. A review appears publicly only after approval.", addLabel: "Add review" },
   { key: "trustStats", label: "Trust Statistics", description: "Publish verified figures only. Hidden items stay in the admin dashboard.", addLabel: "Add statistic" },
+  { key: "aboutGallery", label: "About Lab Images", description: "Upload and manage real BioQuest laboratory and infrastructure photographs.", addLabel: "Add lab image" },
   { key: "contact", label: "Contact Details & Hours", description: "Keep contact channels, address, map destination and weekly hours together." },
 ];
 
 const emptyContent = {
-  healthPackages: [], services: [], reviews: [], trustStats: [],
+  healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [],
   contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", openingHours: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map((day) => ({ day, open: "", close: "", closed: false })) }
 };
 
@@ -38,6 +39,7 @@ function newItem(key) {
   if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
   if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
+  if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: false };
 }
 
@@ -62,6 +64,20 @@ export default function WebsiteContentManager() {
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, []);
+
+  async function uploadAboutImage(index, file) {
+    if (!file) return;
+    setError(""); setNotice("");
+    const form = new FormData();
+    form.append("file", file);
+    try {
+      const response = await fetch("/api/admin/cloudinary/upload", { method: "POST", body: form });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
+      setContent((current) => ({ ...current, aboutGallery: current.aboutGallery.map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
+      setNotice("Image uploaded to Cloudinary. Save & publish to show it on the About page.");
+    } catch (e) { setError(e.message); }
+  }
 
   function updateItem(index, field, value) {
     setContent((current) => ({ ...current, [active]: current[active].map((item, i) => i === index ? { ...item, [field]: value } : item) }));
