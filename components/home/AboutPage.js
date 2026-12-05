@@ -136,7 +136,7 @@ export default function AboutPage() {
             <p>{hasManagedGallery ? "A look inside BioQuest Diagnostics, our laboratory environment and diagnostic infrastructure." : "A visual introduction to diagnostic environments and equipment. These stock photographs are illustrative placeholders, not verified BioQuest facility photographs."}</p>
           </Reveal>
           <div className={styles.galleryGrid}>
-            {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${styles[`galleryItem${(index % 6) + 1}`]}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
+            {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
               <img src={item.image} alt={hasManagedGallery ? item.title : `${item.title} — illustrative stock photograph`} loading="lazy" /><span>{item.title}{!hasManagedGallery && <small>Illustrative image</small>}</span>
             </button>)}
           </div>
