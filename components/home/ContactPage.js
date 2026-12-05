@@ -50,22 +50,21 @@ function ContactForm() {
     event.preventDefault();
     setBusy(true); setStatus({ kind: "idle", text: "" });
     try {
-      const response = await fetch("/api/public/crm", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: "enquiry",
           name: form.name,
           phone: form.phone,
           email: form.email,
-          subject: form.type,
+          type: form.type,
           message: form.message,
           website: form.website,
         }),
       });
       const data = await response.json();
-      if (!response.ok || !data.success) throw new Error(data.message || "We could not submit your enquiry. Please try calling us.");
-      setStatus({ kind: "success", text: data.message || "Thank you. Your enquiry has been received by the BioQuest team." });
+      if (!response.ok || !data.ok) throw new Error(data.error || "We could not submit your enquiry. Please try calling us.");
+      setStatus({ kind: "success", text: "Thank you. Your enquiry has been sent to the BioQuest team." });
       setForm({ name: "", phone: "", email: "", type: "General Enquiry", message: "", website: "" });
     } catch (error) {
       setStatus({ kind: "error", text: error.message || "Something went wrong. Please try again or contact us by phone." });
