@@ -32,7 +32,8 @@ const itemFields = {
   trustStats: [
     ["value", "Value", "text", true], ["suffix", "Suffix (e.g. + or %)", "text"], ["label", "Label", "text", true],
     ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
-  ]
+  ],
+  aboutGallery: [["title", "Image title", "text", true]]
 };
 
 function newItem(key) {
