@@ -64,7 +64,7 @@ function ContactForm() {
       });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || "We could not submit your enquiry. Please try calling us.");
-      setStatus({ kind: "success", text: "Thank you. Your enquiry has been sent to the BioQuest team." });
+      setStatus({ kind: "success", text: data.message || "Thank you. Your enquiry has been received." });
       setForm({ name: "", phone: "", email: "", type: "General Enquiry", message: "", website: "" });
     } catch (error) {
       setStatus({ kind: "error", text: error.message || "Something went wrong. Please try again or contact us by phone." });
