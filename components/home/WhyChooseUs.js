@@ -69,7 +69,7 @@ export default function WhyChooseUs() {
   const legacyHours = contact?.openingHours || [];
   const weekdays = contact?.weeklyHours || legacyHours.find((item) => item.day === "Monday") || legacyHours.find((item) => item.day !== "Sunday");
   const sunday = contact?.sundayHours || legacyHours.find((item) => item.day === "Sunday");
-  const phone = contact?.phone || "+917250261090";
+  const phone = contact?.phone || "";
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -125,10 +125,10 @@ export default function WhyChooseUs() {
               <strong>{displayHours(sunday)}</strong>
             </div>
            </div>
-          <a className={styles.callButton} href={`tel:${phone}`}>
+          {phone && <a className={styles.callButton} href={`tel:${phone}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.1 10.4a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 2.2 2.5Z"/></svg>
             Call for Enquiry <span aria-hidden="true">→</span>
-          </a>
+          </a>}
           <p className={styles.cardFoot}>Your health deserves timely attention.</p>
         </aside>
       </div>
