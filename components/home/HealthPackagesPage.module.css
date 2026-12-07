@@ -90,3 +90,5 @@
 @media(prefers-reduced-motion:reduce){.heroImage,.heroInner,.breadcrumb,.hero .eyebrow,.hero h1 span,.hero h1 em,.heroInner>p,.tagline,.heroButton,.packageCard,.promiseCopy,.promiseImage{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.packageCard:hover{transform:none!important}.promiseImage img{transition:none!important}}
 
 .packageActions{margin-top:auto;padding-top:18px}
+
+.emptyPackages{width:min(900px,calc(100% - 40px));margin:24px auto;padding:38px 28px;border:1px solid #dce8f3;border-radius:18px;background:#f6faff;text-align:center}.emptyPackages h2{margin:0 0 9px;color:#00346b;font:800 clamp(22px,3vw,30px) Manrope,sans-serif}.emptyPackages p{margin:0 0 18px;color:#687c90;font-size:14px}.emptyPackages a{display:inline-flex;align-items:center;gap:8px;color:#0054b8;font-weight:800}
