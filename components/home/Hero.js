@@ -44,8 +44,8 @@ const slides = [
   },
   {
     id: "home-sample-collection",
-    image: "https://images.unsplash.com/photo-1778864874378-c3aa56a744c5?auto=format&fit=crop&fm=webp&w=2600&q=86",
-    alt: "Healthcare professional drawing a patient's blood for diagnostic testing",
+    image: "https://images.pexels.com/videos/7659143/adult-beautiful-beauty-cancer-7659143.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920",
+    alt: "Nurse collecting a blood sample from a patient during a home visit",
     position: "68% center",
     label: "HOME SAMPLE COLLECTION",
     lineOne: "Quality Healthcare.",
@@ -53,7 +53,7 @@ const slides = [
     description: "Experience convenient home sample collection services designed around your comfort.",
     action: "Book Home Collection",
     href: "/#collection",
-    credit: "Photo: Saad Ali / Unsplash"
+    credit: "Photo: Thirdman / Pexels"
   }
 ];
 
