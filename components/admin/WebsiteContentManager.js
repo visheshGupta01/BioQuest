@@ -6,13 +6,14 @@ const sections = [
   { key: "healthPackages", label: "Health Packages", description: "Create and maintain the packages visitors can explore.", addLabel: "Add package" },
   { key: "services", label: "Services", description: "Manage diagnostic service descriptions and supporting details.", addLabel: "Add service" },
   { key: "reviews", label: "Reviews", description: "Add patient feedback. A review appears publicly only after approval.", addLabel: "Add review" },
-  { key: "trustStats", label: "Trust Statistics", description: "Publish verified figures only. Hidden items stay in the admin dashboard.", addLabel: "Add statistic" },
+  { key: "trustStats", label: "Trust Section Analytics", description: "Manage the homepage trust metrics. Publish only verified figures; hidden metrics stay in the dashboard.", addLabel: "Add metric" },
   { key: "aboutGallery", label: "About Lab Images", description: "Upload and manage real BioQuest laboratory and infrastructure photographs.", addLabel: "Add lab image" },
-  { key: "contact", label: "Contact Details & Hours", description: "Keep contact channels, address, map destination and weekly hours together." },
+  { key: "slideshowImages", label: "Homepage Slideshow", description: "Upload, order and publish the images in the homepage highlights slideshow.", addLabel: "Add slide" },
+  { key: "contact", label: "Opening Hours & Contact", description: "Manage weekly opening hours displayed on the homepage footer and contact page, alongside contact details." },
 ];
 
 const emptyContent = {
-  healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [],
+  healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [],
   contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", openingHours: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map((day) => ({ day, open: "", close: "", closed: false })) }
 };
 
@@ -33,7 +34,8 @@ const itemFields = {
     ["value", "Value", "text", true], ["suffix", "Suffix (e.g. + or %)", "text"], ["label", "Label", "text", true],
     ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
-  aboutGallery: [["title", "Image title", "text", true]]
+  aboutGallery: [["title", "Image title", "text", true]],
+  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["visible", "Show on homepage", "checkbox"]]
 };
 
 function newItem(key) {
@@ -41,6 +43,7 @@ function newItem(key) {
   if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
+  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", visible: true };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: false };
 }
 
@@ -66,17 +69,18 @@ export default function WebsiteContentManager() {
     return () => { alive = false; };
   }, []);
 
-  async function uploadAboutImage(index, file) {
+  async function uploadContentImage(index, file, collection, folder) {
     if (!file) return;
     setError(""); setNotice("");
     const form = new FormData();
     form.append("file", file);
+    form.append("folder", folder);
     try {
       const response = await fetch("/api/admin/cloudinary/upload", { method: "POST", body: form });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
-      setContent((current) => ({ ...current, aboutGallery: current.aboutGallery.map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
-      setNotice("Image uploaded to Cloudinary. Save & publish to show it on the About page.");
+      setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
+      setNotice(`Image uploaded to Cloudinary. Save & publish to show it on the ${collection === "slideshowImages" ? "homepage slideshow" : "About page"}.`);
     } catch (e) { setError(e.message); }
   }
 
@@ -156,9 +160,9 @@ export default function WebsiteContentManager() {
                   </>}
                 </label>)}
               </div>
-              {active === "aboutGallery" && <div className="site-content-fields">
-                <label className="crm-detail-field site-content-full"><span>Upload lab photograph (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(e) => uploadAboutImage(index, e.target.files?.[0])} /></label>
-                {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.title || "Laboratory image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
+              {(active === "aboutGallery" || active === "slideshowImages") && <div className="site-content-fields">
+                <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : "about-lab")} /></label>
+                {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
               </div>}
             </article>)}
           </div>
