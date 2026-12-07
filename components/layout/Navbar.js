@@ -29,7 +29,7 @@ export default function Navbar() {
         </Link>
         <span>Call ahead to confirm opening hours</span>
       </div></div>
-      <header>
+      <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/#home" aria-label="BioQuest Diagnostics home" onClick={() => setMenuOpen(false)}>
             <img src="/logo.png" alt="BioQuest Diagnostics" />
