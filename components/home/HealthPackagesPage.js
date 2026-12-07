@@ -247,8 +247,8 @@ export default function HealthPackagesPage() {
             benefits: item.benefits || "Please contact BioQuest for package details.",
             suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
             price: item.price || "",
-            image: packageAsset?.image || item.image || DEFAULT_PACKAGES[index % DEFAULT_PACKAGES.length]?.image || "",
-            imageAlt: packageAsset?.imageAlt || item.imageAlt || item.name || "Health package"
+            image: item.image || packageAsset?.image || "",
+            imageAlt: item.imageAlt || packageAsset?.imageAlt || item.name || "Health package"
           };
         }));
       }
