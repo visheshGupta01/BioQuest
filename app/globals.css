@@ -3720,3 +3720,115 @@ section {
 
 
 .site-status-page{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 22px;text-align:center;background:linear-gradient(145deg,#f6faff,#fff)}.site-status-code{display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:#eaf4ff;color:#0054b8;font:800 27px Manrope,sans-serif}.site-status-page h1{margin:24px 0 10px;color:#00346b;font:800 clamp(30px,5vw,48px)/1.1 Manrope,sans-serif}.site-status-page p{max-width:560px;margin:0;color:#66788b;line-height:1.8}.site-status-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}.site-status-actions .btn{min-width:140px}.site-status-actions button{font:inherit;cursor:pointer}
+
+
+/* Premium hero refinement: fixed copy, real laboratory imagery, and a clean crossfade. */
+.hero.hero-fullscreen.hero-premium {
+  min-height: clamp(680px, calc(90svh - 82px), 940px);
+  background: #00346b;
+}
+.hero-premium .hero-background-slide {
+  transform: none;
+  transition: opacity 1050ms cubic-bezier(.2,.65,.25,1);
+}
+.hero-premium .hero-background-slide.is-inactive {
+  opacity: 0;
+}
+.hero-premium .hero-background-slide.is-active {
+  opacity: 1;
+}
+.hero-premium .hero-background-image {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+  filter: none !important;
+}
+.hero-premium .hero-background-slide.is-active .hero-background-image {
+  animation: bioquest-hero-kenburns 5600ms linear both;
+}
+.hero-premium .hero-background-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 34, 68, .82) 0%,
+    rgba(0, 43, 83, .70) 29%,
+    rgba(0, 48, 91, .43) 51%,
+    rgba(0, 52, 107, .12) 76%,
+    rgba(0, 52, 107, .02) 100%
+  );
+}
+.hero-premium .hero-content-wrap {
+  width: min(1280px, calc(100% - 80px));
+  padding: 88px 0 128px;
+}
+.hero-premium .hero-content {
+  width: min(820px, 68%);
+  animation: bioquest-hero-content-in 800ms cubic-bezier(.16,1,.3,1) both;
+}
+.hero-premium h1.hero-premium-heading {
+  font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+  font-size: clamp(64px, 5.2vw, 80px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+.hero-premium .hero-premium-description {
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.hero-premium .hero-premium-cta {
+  font-weight: 700;
+  color: #00346B;
+  background: #FFC107;
+  border-radius: 10px;
+}
+.hero-premium .hero-premium-cta:hover {
+  transform: translateY(-3px) scale(1.025);
+}
+.hero-premium-footer {
+  bottom: 28px;
+}
+@media (max-width: 1024px) {
+  .hero.hero-fullscreen.hero-premium {
+    min-height: clamp(650px, calc(88svh - 70px), 820px);
+  }
+  .hero-premium .hero-content {
+    width: min(760px, 82%);
+  }
+  .hero-premium h1.hero-premium-heading {
+    font-size: clamp(48px, 6.3vw, 64px);
+  }
+}
+@media (max-width: 600px) {
+  .hero.hero-fullscreen.hero-premium {
+    min-height: clamp(620px, calc(90svh - 64px), 780px);
+  }
+  .hero-premium .hero-background-image {
+    object-position: 68% center !important;
+  }
+  .hero-premium .hero-background-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(0,34,68,.84) 0%,
+      rgba(0,43,83,.72) 58%,
+      rgba(0,48,91,.42) 100%
+    );
+  }
+  .hero-premium .hero-content-wrap {
+    width: calc(100% - 40px);
+    padding: 64px 0 104px;
+  }
+  .hero-premium .hero-content { width: 100%; }
+  .hero-premium h1.hero-premium-heading {
+    font-size: clamp(32px, 8.7vw, 40px);
+    line-height: 1.12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-premium .hero-background-slide,
+  .hero-premium .hero-background-image {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-premium .hero-background-image { transform: none; }
+}
