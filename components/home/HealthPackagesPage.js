@@ -22,7 +22,7 @@ const DEFAULT_PACKAGES = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test (LFT)", "Kidney Function Test (KFT)", "Thyroid Profile", "Lipid Profile", "Fasting Blood Sugar", "HbA1c", "Urine Routine Examination"],
     benefits: "Helps assess liver, kidney, thyroid and metabolic health.",
     suitable: "Adults seeking a broader preventive health assessment.",
-    image: "https://images.unsplash.com/photo-1581093458791-9d42e3c3e9d3?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1758691461957-474a7686e388?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Modern diagnostic laboratory equipment",
   },
   {
@@ -32,7 +32,7 @@ const DEFAULT_PACKAGES = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Vitamin D", "Vitamin B12", "HbA1c", "Lipid Profile", "Serum Calcium", "Iron Profile"],
     benefits: "Helps identify nutritional deficiencies and assess metabolic and organ health.",
     suitable: "Individuals experiencing fatigue, nutritional concerns or seeking advanced wellness screening.",
-    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1579154341184-22069e4614d2?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Advanced laboratory testing equipment and sample tubes",
   },
   {
@@ -42,7 +42,7 @@ const DEFAULT_PACKAGES = [
     tests: ["Fasting Blood Sugar", "Postprandial Blood Sugar", "HbA1c", "Lipid Profile", "Kidney Function Test", "Urine Albumin-to-Creatinine Ratio"],
     benefits: "Supports blood glucose monitoring and assessment of diabetes-related kidney and cardiovascular risk factors.",
     suitable: "Individuals with diabetes, prediabetes or relevant risk factors.",
-    image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1684156486280-ff59f07fc5bb?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Blood glucose testing equipment in a clinical setting",
   },
   {
@@ -52,7 +52,7 @@ const DEFAULT_PACKAGES = [
     tests: ["Total Cholesterol", "HDL Cholesterol", "LDL Cholesterol", "Triglycerides", "Fasting Blood Sugar", "HbA1c", "Kidney Function Test"],
     benefits: "Helps evaluate cholesterol levels and metabolic risk factors associated with cardiovascular disease.",
     suitable: "Individuals with high cholesterol, diabetes or a family history of heart disease.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1707136241555-6e2fe9d13fd0?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Cardiology consultation in a professional healthcare environment",
   },
   {
@@ -62,7 +62,7 @@ const DEFAULT_PACKAGES = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Lipid Profile", "HbA1c", "Vitamin D", "Vitamin B12", "Serum Calcium", "Urine Routine Examination"],
     benefits: "Helps assess nutritional status, metabolic health and major organ functions.",
     suitable: "Senior citizens seeking preventive healthcare and regular health monitoring.",
-    image: "https://images.unsplash.com/photo-1576765608866-5b51046452b3?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1576765608866-5b51046452b3?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Older couple speaking with a healthcare professional",
   }
 ];
@@ -183,7 +183,7 @@ function PackageCard({ item, index, onBook }) {
   return (
     <article ref={cardRef} className={`${styles.packageCard} ${index % 2 ? styles.reverse : ""} ${visible ? styles.revealed : ""}`} onPointerMove={pointerMove} onPointerLeave={() => setTilt({ x: 0, y: 0 })} style={{ "--tilt-x": `${tilt.x}deg`, "--tilt-y": `${tilt.y}deg` }}>
       <div className={styles.packageImage}>
-        <img src={item.image} alt={item.imageAlt} loading={index === 0 ? "eager" : "lazy"} />
+        <img src={item.image} alt={item.imageAlt} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
         <span className={styles.imageNumber}>BIOQUEST · {item.number}</span>
       </div>
       <div className={styles.packageInfo}>
@@ -252,19 +252,19 @@ export default function HealthPackagesPage() {
         <div className={styles.heroShade} />
         <div className={styles.heroInner}>
           <div className={styles.breadcrumb}><Link href="/">Home</Link><span>/</span><span>Health Packages</span></div>
-          <span className={styles.eyebrow}>PREVENTIVE HEALTHCARE · BIOQUEST DIAGNOSTICS</span>
-          <h1>Your Health,<br /><em>Our Priority</em></h1>
-          <p>Discover comprehensive health checkup packages designed to support early detection, preventive healthcare and overall wellness.</p>
+          <span className={styles.eyebrow}>PREVENTIVE HEALTHCARE • BIOQUEST</span>
+          <h1><span>Better Health Begins</span><br /><em>With Better Insights.</em></h1>
+          <p>Discover thoughtfully designed health checkup packages that support early detection, preventive healthcare and long-term wellness for you and your family.</p>
           <div className={styles.tagline}>TEST TODAY <i>•</i> HEALTHIER TOMORROW</div>
-          <a className={styles.heroButton} href="#all-packages">Explore Packages <span>↓</span></a>
+          <a className={styles.heroButton} href="#all-packages">Explore Health Packages <span>↓</span></a>
         </div>
         <div className={styles.heroFoot}>CARE THAT STARTS WITH KNOWING</div>
       </section>
 
       <section className={styles.intro} id="all-packages">
         <span className={styles.eyebrow}>A CLEARER PICTURE OF YOUR HEALTH</span>
-        <h2>Find the checkup that fits your needs.</h2>
-        <p>Six thoughtfully arranged screening options. Review the tests, understand what each package covers and contact our team before booking.</p>
+        <h2>Choose a clearer path to better health.</h2>
+        <p>Explore the available BioQuest screening packages, review the listed tests and speak with our team about the option that best fits your needs.</p>
       </section>
 
       <section className={styles.packageList} aria-label="Available health checkup packages">
@@ -303,12 +303,30 @@ export default function HealthPackagesPage() {
         </div>
       </section>
 
+      <section className={styles.healthPromise}>
+        <div className={styles.promiseCopy}>
+          <span className={styles.eyebrow}>PREVENTION STARTS WITH A CONVERSATION</span>
+          <h2>Invest in Your Health Today.</h2>
+          <p>Taking a proactive approach to your health starts with understanding your body. Explore preventive health checkups designed to support informed healthcare decisions at every stage of life.</p>
+          <ul>
+            <li><span>✓</span>Comprehensive Health Screening</li>
+            <li><span>✓</span>Quality-Focused Laboratory Testing</li>
+            <li><span>✓</span>Patient-Centred Healthcare</li>
+            <li><span>✓</span>Convenient Booking Assistance</li>
+          </ul>
+        </div>
+        <div className={styles.promiseImage}>
+          <img src="https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?auto=format&fit=crop&w=1400&q=85" alt="Doctor consulting a patient in a modern medical office" loading="lazy" decoding="async" />
+          <span>CARE THAT STARTS WITH KNOWING</span>
+        </div>
+      </section>
+
       <section className={styles.cta}>
         <div className={styles.ctaPattern} />
-        <span className={styles.eyebrow}>YOUR WELLNESS JOURNEY STARTS HERE</span>
-        <h2>Take the First Step Towards a Healthier Tomorrow</h2>
-        <p>Discover the right health checkup package for your healthcare needs.</p>
-        <div className={styles.ctaActions}>{packages.length > 0 ? <button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Checkup <span>→</span></button> : <Link href="/contact" className={styles.ctaPrimary}>Contact Our Team <span>→</span></Link>}<Link href="/#footer-contact" className={styles.ctaSecondary}>Contact Our Team</Link></div>
+        <span className={styles.eyebrow}>BIOQUEST DIAGNOSTICS</span>
+        <h2>Your Health. Your Future. Our Priority.</h2>
+        <p>Choose a health checkup package suited to your healthcare needs and take the next step towards better wellness.</p>
+        <div className={styles.ctaActions}>{packages.length > 0 ? <button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Package <span>→</span></button> : <Link href="/contact" className={styles.ctaPrimary}>Book Your Health Package <span>→</span></Link>}<Link href="/contact" className={styles.ctaSecondary}>Contact Us</Link></div>
       </section>
       {selected && <BookingModal selected={selected} onClose={() => setSelected(null)} whatsappNumber={whatsappNumber} />}
     </div>
