@@ -307,7 +307,7 @@ export default function Footer() {
                   className={styles.mapPreview}
                   href={contactMap}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Open BioQuest location in Google Maps"
                 >
                   <span className={styles.mapPin}>
