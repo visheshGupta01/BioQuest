@@ -31,11 +31,11 @@ const itemFields = {
     ["text", "Review text", "textarea", true], ["approved", "Approved for public display", "checkbox"], ["featured", "Featured review", "checkbox"]
   ],
   trustStats: [
-    ["value", "Value", "text", true], ["suffix", "Suffix (e.g. + or %)", "text"], ["label", "Label", "text", true],
+    ["value", "Value (number)", "number", true], ["suffix", "Suffix (e.g. + or %)", "text"], ["label", "Label", "text", true],
     ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   aboutGallery: [["title", "Image title", "text", true]],
-  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["visible", "Show on homepage", "checkbox"]]
+  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]]
 };
 
 function newItem(key) {
@@ -43,7 +43,7 @@ function newItem(key) {
   if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
-  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", visible: true };
+  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: false };
 }
 
