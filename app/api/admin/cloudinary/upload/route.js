@@ -41,6 +41,7 @@ export async function POST(request) {
       "homepage-slideshow": { folder: "bioquest/homepage-slideshow", prefix: "slide" },
       "about-lab": { folder: "bioquest/about-lab", prefix: "lab" },
       "services": { folder: "bioquest/services", prefix: "service" },
+      "health-packages": { folder: "bioquest/health-packages", prefix: "package" },
     };
     const destination = folderConfig[requestedFolder] || folderConfig["about-lab"];
     const { folder, prefix } = destination;
