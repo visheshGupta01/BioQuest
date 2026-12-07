@@ -4,9 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./AboutPage.module.css";
 
-const photo = (id, width = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
-
-
 const values = [
   { icon: "◎", title: "Our Mission", text: "To provide reliable, accessible and patient-focused diagnostic services that support early detection and informed healthcare decisions." },
   { icon: "◈", title: "Our Vision", text: "To become a trusted diagnostic healthcare provider through continuous improvement, technology and commitment to patient care." },
