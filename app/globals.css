@@ -1867,7 +1867,9 @@ section {
 .health-package-card {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1/1;
+  /* Let card height grow with the package contents instead of clipping long lists. */
+  aspect-ratio: auto;
+  min-height: 420px;
   min-width: 0;
   overflow: hidden;
   border-radius: 23px;
@@ -1922,14 +1924,16 @@ section {
   );
 }
 .health-package-content {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  inset: auto;
+  box-sizing: border-box;
+  min-height: 420px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: clamp(18px, 2vw, 27px);
   color: #fff;
-  transform: translateZ(22px);
+  transform: none;
 }
 .health-package-index {
   font-size: 9px;
@@ -2076,9 +2080,11 @@ section {
   .health-package-card:last-child {
     grid-column: auto;
     width: 100%;
-    aspect-ratio: 1/1;
+    min-height: 0;
+    aspect-ratio: auto;
   }
   .health-package-content {
+    min-height: 0;
     padding: 23px;
   }
   .health-package-content h3 {
