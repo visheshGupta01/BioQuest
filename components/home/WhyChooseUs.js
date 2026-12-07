@@ -3,15 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./WhyChooseUs.module.css";
 
-const features = [
-  { icon: "flask", title: "Integrated Diagnostic Services" },
-  { icon: "map", title: "Convenient Location & Affordable Pricing" },
-  { icon: "users", title: "Highly Experienced Medical Professionals" },
-  { icon: "microscope", title: "Advanced Laboratory Facilities" },
-  { icon: "calendar", title: "Same-Day Appointments" },
-  { icon: "heart", title: "Exceptional Patient Care" }
-];
-
 function MedicalIcon({ type, className = "" }) {
   const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, className };
   const paths = {
@@ -39,13 +30,14 @@ export default function WhyChooseUs() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [contact, setContact] = useState(null);
+  const [features, setFeatures] = useState([]);
 
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" })
       .then((response) => response.json())
       .then((result) => {
-        if (active && result.success && result.content?.contact) setContact(result.content.contact);
+        if (active && result.success) { setContact(result.content?.contact || {}); setFeatures(Array.isArray(result.content?.whyChooseFeatures) ? result.content.whyChooseFeatures : []); }
       })
       .catch(() => {});
     return () => { active = false; };
@@ -101,7 +93,7 @@ export default function WhyChooseUs() {
             {features.map((feature, index) => (
               <div className={styles.feature} key={feature.title} style={{ "--item-index": index }}>
                 <span className={styles.featureIcon}><MedicalIcon type={feature.icon} /></span>
-                <span className={styles.featureTitle}>{feature.title}</span>
+                <span className={styles.featureTitle}>{feature.title}</span><span className={styles.featureDescription}>{feature.description}</span>
                 <span className={styles.featureArrow} aria-hidden="true">↗</span>
               </div>
             ))}
