@@ -9,11 +9,13 @@ const sections = [
   { key: "trustStats", label: "Trust Section Analytics", description: "Manage the homepage trust metrics. Publish only verified figures; hidden metrics stay in the dashboard.", addLabel: "Add metric" },
   { key: "aboutGallery", label: "About Lab Images", description: "Upload and manage real BioQuest laboratory and infrastructure photographs.", addLabel: "Add lab image" },
   { key: "slideshowImages", label: "Homepage Slideshow", description: "Upload, order and publish the images in the homepage highlights slideshow.", addLabel: "Add slide" },
+  { key: "whyChooseFeatures", label: "Why Choose Us Features", description: "Manage the six homepage feature cards, including their descriptions.", addLabel: "Add feature" },
+  { key: "detailedServices", label: "Detailed Service Categories", description: "Manage all 15 detailed diagnostic categories and their full page content.", addLabel: "Add category" },
   { key: "contact", label: "Opening Hours & Contact", description: "Manage weekly opening hours displayed on the homepage footer and contact page, alongside contact details." },
 ];
 
 const emptyContent = {
-  healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [],
+  healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [], whyChooseFeatures: [], detailedServices: [],
   contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", weeklyHours: { open: "", close: "", closed: false }, sundayHours: { open: "", close: "", closed: false } }
 };
 
@@ -35,7 +37,9 @@ const itemFields = {
     ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   aboutGallery: [["title", "Image title", "text", true]],
-  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]]
+  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]],
+  whyChooseFeatures: [["icon", "Icon key (flask, map, users, microscope, calendar, heart)", "text"], ["title", "Feature title", "text", true], ["description", "Feature description", "textarea", true]],
+  detailedServices: [["id", "URL id (unique)", "text", true], ["name", "Category name", "text", true], ["headline", "Headline", "text"], ["alt", "Image alt text", "text"], ["image", "Image path or URL", "text"], ["intro", "Introduction", "textarea", true], ["detail", "Detailed description", "textarea"], ["areas", "What it helps detect or assess (one per line)", "list"], ["tests", "Key tests (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"]]
 };
 
 function normalizeContact(contact = {}) {
@@ -56,6 +60,8 @@ function newItem(key) {
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
+  if (key === "whyChooseFeatures") return { icon: "flask", title: "", description: "" };
+  if (key === "detailedServices") return { id: "", name: "", headline: "", alt: "", image: "", intro: "", detail: "", areas: [], tests: [], benefits: [] };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: true };
 }
 
@@ -74,7 +80,7 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) });
+        if (alive) setContent({ ...emptyContent, ...result.content, whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: (result.content.services || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) });
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
@@ -118,7 +124,7 @@ export default function WebsiteContentManager() {
       const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: (content.services || []).map(({ featured, ...service }) => service), reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
-      setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
+      setContent({ ...emptyContent, ...result.content, whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
       setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
