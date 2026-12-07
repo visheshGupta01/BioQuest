@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./ServicesDetailed.module.css";
 
 
-
-function RevealCard({ service, index, onVisible }) {
-  return null;
-}
 
 export default function ServicesDetailed() {
   const [activeService, setActiveService] = useState("");
