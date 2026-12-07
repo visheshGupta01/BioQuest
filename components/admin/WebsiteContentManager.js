@@ -177,7 +177,7 @@ export default function WebsiteContentManager() {
             <label className="crm-detail-field"><span>WhatsApp number</span><input value={content.contact.whatsapp || ""} onChange={(e) => updateContact("whatsapp", e.target.value)} placeholder="+91…" /></label>
             <label className="crm-detail-field"><span>Email</span><input type="email" value={content.contact.email || ""} onChange={(e) => updateContact("email", e.target.value)} /></label>
             <label className="crm-detail-field site-content-full"><span>Full address</span><textarea rows={2} value={content.contact.address || ""} onChange={(e) => updateContact("address", e.target.value)} /></label>
-            <label className="crm-detail-field site-content-full"><span>Google Maps URL</span><input value={content.contact.mapUrl || ""} onChange={(e) => updateContact("mapUrl", e.target.value)} placeholder="https://maps.google.com/…" /></label>
+            <label className="crm-detail-field site-content-full"><span>Google Maps URL (exact location)</span><input value={content.contact.mapUrl || ""} onChange={(e) => updateContact("mapUrl", e.target.value)} placeholder="Paste the Google Maps Share or Embed link" /><small>For the most accurate map, open the exact pin in Google Maps, choose Share, and paste that link here. Use an Embed a map link if available.</small></label>
             <label className="crm-detail-field site-content-full"><span>Opening-hours note</span><input value={content.contact.hoursNote || ""} onChange={(e) => updateContact("hoursNote", e.target.value)} placeholder="Optional note shown with opening hours" /></label>
           </div>
           <div className="site-hours-editor">
