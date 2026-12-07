@@ -12,5 +12,5 @@ export const dynamic = "force-dynamic";
 export default async function AdminPage() {
   const session = await getAdminSession(await headers());
   if (!session) redirect("/admin/login");
-  return <main style={{ minHeight: "100vh", background: "#f6f8fb", padding: "32px clamp(14px, 4vw, 48px)" }}><AdminWorkspace /></main>;
+  return <AdminWorkspace />;
 }
