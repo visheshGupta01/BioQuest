@@ -7,8 +7,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const slides = [
   {
     id: "modern-pathology-laboratory",
-    image: "https://images.pexels.com/photos/8442033/pexels-photo-8442033.jpeg?auto=compress&cs=tinysrgb&w=2600",
-    alt: "Modern diagnostic laboratory workstation with microscope, sample vials and laboratory equipment",
+    image: "https://images.pexels.com/photos/9574320/pexels-photo-9574320.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    alt: "Laboratory technician loading clinical samples into a modern diagnostic analyzer",
     position: "70% center"
   },
   {
