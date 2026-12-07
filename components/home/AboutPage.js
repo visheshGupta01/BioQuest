@@ -53,6 +53,7 @@ function Reveal({ children, className = "" }) {
 export default function AboutPage() {
   const [activeImage, setActiveImage] = useState(-1);
   const [labGallery, setLabGallery] = useState(gallery);
+  const [galleryLoading, setGalleryLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -63,7 +64,7 @@ export default function AboutPage() {
         const images = (result.content?.aboutGallery || []).filter((item) => item?.image && item?.title);
         if (images.length) setLabGallery(images);
       })
-      .catch(() => {});
+      .catch(() => {}).finally(() => { if (alive) setGalleryLoading(false); });
     return () => { alive = false; };
   }, []);
   useEffect(() => {
@@ -134,7 +135,8 @@ export default function AboutPage() {
             <h2>Our laboratory & <em>infrastructure.</em></h2>
             <p>"A closer look at laboratory environments and diagnostic equipment."</p>
           </Reveal>
-          <div className={styles.galleryGrid}>
+          {galleryLoading && <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading laboratory gallery…</div>}
+        <div className={styles.galleryGrid} aria-busy={galleryLoading}>
             {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
               <img src={item.image} alt={item.title} loading="lazy" /><span>{item.title}</span>
             </button>)}
