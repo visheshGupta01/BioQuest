@@ -1,3 +1,8 @@
+export const metadata = {
+  title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
+  description: "Explore BioQuest Diagnostics laboratory services, preventive health packages, home sample collection information and appointment enquiries.",
+};
+
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/home/Hero";
 import HeroSlideshow from "../components/home/HeroSlideshow";
