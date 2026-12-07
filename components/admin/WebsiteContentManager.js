@@ -37,7 +37,7 @@ const itemFields = {
     ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   aboutGallery: [["title", "Image title", "text", true]],
-  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]],
+  slideshowImages: [["title", "Slide title (optional)", "text"], ["alt", "Accessible image description (optional)", "text"], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]],
   whyChooseFeatures: [["icon", "Icon key (flask, map, users, microscope, calendar, heart)", "text"], ["title", "Feature title", "text", true], ["description", "Feature description", "textarea", true]],
   detailedServices: [["id", "URL id (unique)", "text", true], ["name", "Category name", "text", true], ["headline", "Headline", "text"], ["alt", "Image alt text", "text"], ["image", "Image path or URL", "text"], ["intro", "Introduction", "textarea", true], ["detail", "Detailed description", "textarea"], ["areas", "What it helps detect or assess (one per line)", "list"], ["tests", "Key tests (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"]]
 };
