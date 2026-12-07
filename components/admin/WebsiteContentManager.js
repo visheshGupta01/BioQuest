@@ -24,7 +24,7 @@ const itemFields = {
   ],
   services: [
     ["name", "Service name", "text", true], ["category", "Category", "text"], ["description", "Description", "textarea"],
-    ["image", "Image path or URL", "text"], ["features", "Features (one per line)", "list"], ["featured", "Featured service (show on homepage)", "checkbox"], ["visible", "Show on website", "checkbox"]
+    ["image", "Image path or URL", "text"], ["features", "Features (one per line)", "list"], ["visible", "Show on website", "checkbox"]
   ],
   reviews: [
     ["name", "Display name", "text", true], ["rating", "Rating (1–5)", "number"], ["date", "Review date", "date"],
@@ -52,7 +52,7 @@ function normalizeContact(contact = {}) {
 
 function newItem(key) {
   if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
-  if (key === "services") return { name: "", category: "", description: "", image: "", features: [], featured: false, visible: true };
+  if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
@@ -74,7 +74,7 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) setContent({ ...emptyContent, ...result.content, contact: normalizeContact(result.content.contact) });
+        if (alive) setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
@@ -115,10 +115,10 @@ export default function WebsiteContentManager() {
   async function saveAll() {
     setSaving(true); setError(""); setNotice("");
     try {
-      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) });
+      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: (content.services || []).map(({ featured, ...service }) => service) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
-      setContent({ ...emptyContent, ...result.content, contact: normalizeContact(result.content.contact) });
+      setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
       setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
