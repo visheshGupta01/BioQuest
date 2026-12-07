@@ -77,6 +77,8 @@ export default function TrustSection() {
     return () => observer.disconnect();
   }, []);
 
+  if (!managedStats.length) return null;
+
   return (
     <section
       ref={sectionRef}
@@ -93,7 +95,6 @@ export default function TrustSection() {
           />
         ))}
       </div>
-      {!managedStats && <p className="stats-demo-note">Illustrative demo figures — replace with verified BioQuest data before publishing.</p>}
     </section>
   );
 }
