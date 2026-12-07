@@ -1741,8 +1741,8 @@ section {
 .stats-bar-item {
   position: relative;
   padding: 3px 14px;
-  opacity: 0;
-  transform: translateY(12px);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.55s ease,
     transform 0.55s ease;
