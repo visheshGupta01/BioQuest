@@ -9,8 +9,11 @@ export default function BookingSection() {
   const [serviceOptions, setServiceOptions] = useState([]);
   const [servicesLoading, setServicesLoading] = useState(true);
   const [requestedPackage, setRequestedPackage] = useState("");
+  const [minimumDate, setMinimumDate] = useState("");
 
   useEffect(() => {
+    const today = new Date();
+    setMinimumDate([today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-"));
     setRequestedPackage(new URLSearchParams(window.location.search).get("package") || "");
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" })
@@ -104,7 +107,7 @@ export default function BookingSection() {
               <option value="At a BioQuest centre">At a BioQuest centre</option>
               <option value="Home sample collection">Home sample collection</option>
             </select>
-            <input className="input" type="date" name="appointmentDate" min={new Date().toLocaleDateString("en-CA")} required />
+            <input className="input" type="date" name="appointmentDate" min={minimumDate || undefined} required />
             <select className="input" name="appointmentTime" defaultValue="" required>
               <option value="" disabled>Preferred time</option>
               <option value="07:00">Morning · 7–10 AM</option>
