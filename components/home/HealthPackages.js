@@ -107,11 +107,11 @@ export default function HealthPackages({ showMoreLink = true }) {
           <h2>Our Health Packages</h2>
           <p>Comprehensive health checkups designed for a healthier tomorrow.</p>
         </div>
-        {packagesLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading featured health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : <div className="health-packages-grid">
-          {managedPackages.map((item, index) => (
-            <PackageCard key={item.name} item={item} index={index} revealed={revealed} />
-          ))}
-        </div>}
+        {packagesLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading featured health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : managedPackages.length > 0 ? (
+          <div className="health-packages-grid">
+            {managedPackages.map((item, index) => <PackageCard key={item.name} item={item} index={index} revealed={revealed} />)}
+          </div>
+        ) : <p className="health-packages-empty">Contact our team for current health package information.</p>}
         {showMoreLink && (
           <div className="health-packages-more">
             <a href="/health-packages">View More Packages <span aria-hidden="true">→</span></a>
