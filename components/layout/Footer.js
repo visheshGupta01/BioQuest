@@ -189,7 +189,7 @@ export default function Footer() {
                 className={styles.whatsapp}
                 href={`https://wa.me/${contactWhatsapp}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <Icon name="whatsapp" /> Chat on WhatsApp
               </a>
