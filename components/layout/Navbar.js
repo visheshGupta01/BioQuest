@@ -19,16 +19,6 @@ export default function Navbar() {
   const active = (item) => item.route && pathname === item.href;
   return (
     <>
-      <div className="topbar"><div className="container">
-        <Link
-          href="/contact"
-          className={`topbar-announcement${pathname === "/contact" ? " is-selected" : ""}`}
-          aria-current={pathname === "/contact" ? "page" : undefined}
-        >
-          <strong>New:</strong> Home sample collection now available in select locations
-        </Link>
-        <span>Call ahead to confirm opening hours</span>
-      </div></div>
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/#home" aria-label="BioQuest Diagnostics home" onClick={() => setMenuOpen(false)}>
