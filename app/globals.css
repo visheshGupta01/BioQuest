@@ -3130,7 +3130,18 @@ section {
   will-change: transform, opacity;
 }
 .services-bento-section .service-bento-card--left {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 490px;
   transform: translate3d(-54px, 0, 0) scale(.95);
+}
+.services-bento-section .service-bento-card--top {
+  grid-column: 2;
+  grid-row: 1;
+}
+.services-bento-section .service-bento-card--bottom {
+  grid-column: 2;
+  grid-row: 2;
 }
 .services-bento-section .service-bento-card--top {
   transform: translate3d(42px, -38px, 0) scale(.97);
