@@ -3959,3 +3959,52 @@ section {
     transition: none !important;
   }
 }
+
+
+/* Bento responsive wrapper sizing and explicit keyframe start transforms. */
+.services-bento-section .service-bento-entrance--left {
+  --bento-from-transform: translate3d(-250px, 0, 0) scale(.9);
+}
+.services-bento-section .service-bento-entrance--top {
+  --bento-from-transform: translate3d(200px, -150px, 0) scale(.9);
+}
+.services-bento-section .service-bento-entrance--bottom {
+  --bento-from-transform: translate3d(200px, 150px, 0) scale(.9);
+}
+@keyframes bento-card-enter {
+  from { opacity: 0; transform: var(--bento-from-transform); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@media (max-width: 1024px) {
+  .services-bento-section .service-bento-entrance--left {
+    --bento-from-transform: translate3d(-130px, 0, 0) scale(.92);
+  }
+  .services-bento-section .service-bento-entrance--top {
+    --bento-from-transform: translate3d(130px, -100px, 0) scale(.92);
+  }
+  .services-bento-section .service-bento-entrance--bottom {
+    --bento-from-transform: translate3d(130px, 100px, 0) scale(.92);
+  }
+}
+@media (max-width: 800px) and (min-width: 561px) {
+  .services-bento-section .service-bento-entrance--left {
+    min-height: 420px;
+  }
+}
+@media (max-width: 560px) {
+  .services-bento-section .service-bento-entrance {
+    min-height: 230px;
+  }
+  .services-bento-section .service-bento-card {
+    min-height: 230px;
+  }
+  .services-bento-section .service-bento-entrance--left {
+    --bento-from-transform: translate3d(-55px, 0, 0) scale(.94);
+  }
+  .services-bento-section .service-bento-entrance--top {
+    --bento-from-transform: translate3d(55px, -45px, 0) scale(.94);
+  }
+  .services-bento-section .service-bento-entrance--bottom {
+    --bento-from-transform: translate3d(55px, 45px, 0) scale(.94);
+  }
+}
