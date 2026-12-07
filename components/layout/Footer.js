@@ -2,9 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./Footer.module.css";
 
-const phone = "+917250261090";
-const email = "bioquestdiagnosticscenter@gmail.com";
-const address = "Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Bariatu, Ranchi, Jharkhand 834009";
 
 function Icon({ name, size = 18 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -30,7 +27,7 @@ function formatOpeningHours(contact) {
   return (contact.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
 }
 
-const policy = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const policy = (email, subject) => email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "/contact";
 
 export default function Footer() {
   const [siteContact, setSiteContact] = useState(null);
@@ -41,11 +38,11 @@ export default function Footer() {
     }).catch(() => {});
     return () => { active = false; };
   }, []);
-  const contactPhone = siteContact?.phone || phone;
-  const contactEmail = siteContact?.email || email;
-  const contactAddress = siteContact?.address || address;
-  const contactWhatsapp = (siteContact?.whatsapp || contactPhone).replace(/\D/g, "");
-  const contactMap = siteContact?.mapUrl || "https://www.google.com/maps/search/?api=1&query=Dev+Damodar+Building%2C+First+Floor%2C+Bariatu+Road%2C+Behind+C+N+Honda+Showroom%2C+Bariatu%2C+Ranchi%2C+Jharkhand+834009";
+  const contactPhone = siteContact?.phone || "";
+  const contactEmail = siteContact?.email || "";
+  const contactAddress = siteContact?.address || "";
+  const contactWhatsapp = String(siteContact?.whatsapp || contactPhone).replace(/\D/g, "");
+  const contactMap = siteContact?.mapUrl || (contactAddress ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactAddress)}` : "");
   const openingHours = formatOpeningHours(siteContact);
   const hoursText = openingHours || siteContact?.hoursNote || "Call us to confirm current opening hours and home collection availability.";
   const ref = useRef(null);
@@ -69,14 +66,14 @@ export default function Footer() {
         <section className={styles.brandColumn} id="footer-contact">
           <a href="/#home" className={styles.logoLink}><img src="/logo.png" alt="Bio-Quest Path Labs"/></a>
           <p className={styles.description}>Bio-Quest Path Labs is committed to delivering accurate, reliable and advanced diagnostic services to support better healthcare and healthier lives.</p>
-          <a className={styles.whatsapp} href={`https://wa.me/${contactWhatsapp}`} target="_blank" rel="noreferrer"><Icon name="whatsapp"/> Chat on WhatsApp</a>
+          {contactWhatsapp && <a className={styles.whatsapp} href={`https://wa.me/${contactWhatsapp}`} target="_blank" rel="noreferrer"><Icon name="whatsapp"/> Chat on WhatsApp</a>}
         </section>
         {groups.map(group=><nav className={styles.linkColumn} aria-label={group.title} key={group.title}><h3>{group.title}</h3><ul>{group.links.map(([label,href])=><li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
         <nav className={styles.linkColumn} aria-label="Help and support"><h3>Help &amp; Support</h3><ul>
-          <li><a href={policy("Privacy Policy request")}>Privacy Policy</a></li>
-          <li><a href={policy("Terms and Conditions request")}>Terms &amp; Conditions</a></li>
-          <li><a href={policy("Refund and Cancellation Policy request")}>Refund &amp; Cancellation Policy</a></li>
-          <li><a href={policy("Frequently Asked Questions")}>Frequently Asked Questions</a></li>
+          <li><a href={policy(contactEmail, "Privacy Policy request")}>Privacy Policy</a></li>
+          <li><a href={policy(contactEmail, "Terms and Conditions request")}>Terms &amp; Conditions</a></li>
+          <li><a href={policy(contactEmail, "Refund and Cancellation Policy request")}>Refund &amp; Cancellation Policy</a></li>
+          <li><a href={policy(contactEmail, "Frequently Asked Questions")}>Frequently Asked Questions</a></li>
           <li><a href="/contact">Contact Us</a></li>
         </ul></nav>
       </div>
@@ -92,22 +89,22 @@ export default function Footer() {
           <div className={styles.footerContactCard}>
             <h3>Contact BioQuest</h3>
             <ul className={styles.footerDetails}>
-              <li><Icon name="pin" size={17}/><span>{contactAddress}</span></li>
-              <li><Icon name="phone" size={17}/><a href={`tel:${contactPhone}`}>{contactPhone}</a></li>
-              <li><Icon name="mail" size={17}/><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
+              {contactAddress && <li><Icon name="pin" size={17}/><span>{contactAddress}</span></li>}
+              {contactPhone && <li><Icon name="phone" size={17}/><a href={`tel:${contactPhone}`}>{contactPhone}</a></li>}
+              {contactEmail && <li><Icon name="mail" size={17}/><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>}
               <li><span className={styles.hoursMark}>◷</span><span>{hoursText}</span></li>
             </ul>
-            <a className={styles.emailTeamButton} href={`mailto:${contactEmail}?subject=${encodeURIComponent("Enquiry for BioQuest Diagnostics")}`}>Email our team <span aria-hidden="true">→</span></a>
+            {contactEmail && <a className={styles.emailTeamButton} href={`mailto:${contactEmail}?subject=${encodeURIComponent("Enquiry for BioQuest Diagnostics")}`}>Email our team <span aria-hidden="true">→</span></a>}
           </div>
           <div className={styles.footerContactCard}>
             <h3>Find a centre</h3>
-            <p className={styles.mapDescription}>Bariatu, Ranchi, Jharkhand</p>
-            <a className={styles.mapPreview} href={contactMap} target="_blank" rel="noreferrer" aria-label="Open BioQuest location search in Google Maps">
+            {contactAddress && <p className={styles.mapDescription}>{contactAddress}</p>}
+            {contactMap && <a className={styles.mapPreview} href={contactMap} target="_blank" rel="noreferrer" aria-label="Open BioQuest location in Google Maps">
               <span className={styles.mapPin}><Icon name="pin" size={25}/></span>
               <strong>View location on Google Maps</strong>
               <span className={styles.mapAction}>Get directions ↗</span>
-            </a>
-            <p className={styles.locationNote}>Please call ahead to confirm the exact visitor location before travelling.</p>
+            </a>}
+            {contactAddress && <p className={styles.locationNote}>Please confirm the exact visitor location before travelling.</p>}
           </div>
         </div>
       </section>
