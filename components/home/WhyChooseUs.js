@@ -31,6 +31,7 @@ export default function WhyChooseUs() {
   const [visible, setVisible] = useState(false);
   const [contact, setContact] = useState(null);
   const [features, setFeatures] = useState([]);
+  const [contentLoading, setContentLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -39,7 +40,7 @@ export default function WhyChooseUs() {
       .then((result) => {
         if (active && result.success) { setContact(result.content?.contact || {}); setFeatures(Array.isArray(result.content?.whyChooseFeatures) ? result.content.whyChooseFeatures : []); }
       })
-      .catch(() => {});
+      .catch(() => {}).finally(() => { if (active) setContentLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -100,6 +101,7 @@ export default function WhyChooseUs() {
           </div>
         </div>
 
+        {contentLoading && <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading laboratory details…</div>}
         <aside className={styles.hoursCard} aria-label="Laboratory opening hours">
           <div className={styles.hoursTop}>
             <span className={styles.clockWrap}><ClockIcon /></span>
