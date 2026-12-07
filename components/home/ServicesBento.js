@@ -2,36 +2,43 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const services = [
-  {
-    id: "pathology",
-    name: "Pathology",
-    description: "Examination of blood, urine and other body samples to diagnose diseases and monitor overall health.",
-    image: "/images/services/path.jpeg",
-    className: "service-bento-card pathology-card",
-    alt: "Pathology diagnostic laboratory with sample analysis equipment"
-  },
-  {
-    id: "histopathology",
-    name: "Histopathology",
-    description: "Microscopic examination of tissue samples to identify diseases, tumours and cancer.",
-    image: "/images/services/histo.jpeg",
-    className: "service-bento-card histopathology-card",
-    alt: "Histopathology tissue slides prepared for microscopic examination"
-  },
-  {
-    id: "molecular-biology",
-    name: "Molecular Biology",
-    description: "Advanced DNA and RNA-based testing to detect infections, genetic disorders and molecular abnormalities.",
-    image: "/images/services/mole.jpeg",
-    className: "service-bento-card molecular-card",
-    alt: "Molecular biology PCR testing equipment"
-  }
-];
-
 export default function ServicesBento() {
   const sectionRef = useRef(null);
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (!active || !data.success) return;
+        const publishedServices = Array.isArray(data.content?.services)
+          ? data.content.services
+              .filter((service) => service && service.visible !== false && service.name)
+              .map((service, index) => ({ ...service, _position: index }))
+              .sort((a, b) => {
+                const aOrder = Number(a.order);
+                const bOrder = Number(b.order);
+                const aHasOrder = Number.isFinite(aOrder) && a.order !== undefined && a.order !== null && a.order !== "";
+                const bHasOrder = Number.isFinite(bOrder) && b.order !== undefined && b.order !== null && b.order !== "";
+                if (aHasOrder && bHasOrder && aOrder !== bOrder) return aOrder - bOrder;
+                if (aHasOrder !== bHasOrder) return aHasOrder ? -1 : 1;
+                return a._position - b._position;
+              })
+              .slice(0, 3)
+          : [];
+        setServices(publishedServices);
+      })
+      .catch(() => {
+        if (active) setServices([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -49,40 +56,39 @@ export default function ServicesBento() {
     observer.observe(section);
     return () => observer.disconnect();
   }, [hasEntered]);
-  const visibleServices = services;
+
+  if (loading || services.length === 0) return null;
 
   return (
-    <>
-      <section ref={sectionRef} className={`services-bento-section${hasEntered ? " is-visible" : ""}`} id="services">
-        <div className="container">
-          <div className="services-bento-heading">
-            <div>
-              <div className="eyebrow">What we do</div>
-              <h2>Our Services</h2>
-            </div>
-            <a className="services-more-link" href="/services">
-              More Services Info <span aria-hidden="true">→</span>
-            </a>
+    <section ref={sectionRef} className={`services-bento-section${hasEntered ? " is-visible" : ""}`} id="services">
+      <div className="container">
+        <div className="services-bento-heading">
+          <div>
+            <div className="eyebrow">What we do</div>
+            <h2>Our Services</h2>
           </div>
-          <div className="services-bento-grid">
-            {visibleServices.map((service, index) => (
-              <a
-                key={service.id}
-                href={`#${service.id}-details`}
-                className={`${service.className} service-bento-card--${index === 0 ? "left" : index === 1 ? "top" : "bottom"}`}
-                style={{ "--service-image": `url("${service.image}")` }}
-                aria-label={`Read about ${service.name}`}
-              >
-                <span className="service-card-shade" aria-hidden="true" />
-                <span className="service-card-content">
-                  <strong>{service.name}</strong>
-                  <span>{service.description}</span>
-                </span>
-              </a>
-            ))}
-          </div>
+          <a className="services-more-link" href="/services">
+            More Services Info <span aria-hidden="true">→</span>
+          </a>
         </div>
-      </section>
-    </>
+        <div className="services-bento-grid">
+          {services.map((service, index) => (
+            <a
+              key={service.id || `${service.name}-${index}`}
+              href={service.id ? `/services#${service.id}` : "/services"}
+              className={`service-bento-card service-bento-card--${index === 0 ? "left" : index === 1 ? "top" : "bottom"}`}
+              style={{ "--service-image": service.image ? `url("${service.image}")` : "none" }}
+              aria-label={`Read about ${service.name}`}
+            >
+              <span className="service-card-shade" aria-hidden="true" />
+              <span className="service-card-content">
+                <strong>{service.name}</strong>
+                {service.description ? <span>{service.description}</span> : null}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
