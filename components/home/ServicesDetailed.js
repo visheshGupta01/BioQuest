@@ -67,16 +67,19 @@ export default function ServicesDetailed() {
         </div>
       </section>
 
-      <nav className={styles.serviceNav} aria-label="Service categories">
-        <div className={styles.navInner}>
-          <span className={styles.navLabel}>EXPLORE SERVICES</span>
-          {services.map((service) => <button key={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
-        </div>
-      </nav>
+      {services.length > 0 && (
+        <nav className={styles.serviceNav} aria-label="Service categories">
+          <div className={styles.navInner}>
+            <span className={styles.navLabel}>EXPLORE SERVICES</span>
+            {services.map((service) => <button key={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
+          </div>
+        </nav>
+      )}
 
       <section className={styles.services} aria-label="Diagnostic services">
         <div className={styles.sectionIntro}><span>OUR SERVICES</span><h2>Laboratory expertise, explained.</h2><p>Explore our diagnostic disciplines, common investigations and the role each may play in clinical assessment.</p></div>
         <div className={styles.container}>
+          {!loading && services.length === 0 ? <div className={styles.emptyState} role="status"><h3>Service information is being updated.</h3><p>Contact BioQuest Diagnostics for current test availability and service details.</p><Link href="/contact">Contact our team <span aria-hidden="true">→</span></Link></div> : <>
           {services.map((service, index) => (
             <article className={`${styles.serviceCard} ${index % 2 === 0 ? styles.fromLeft : styles.fromRight} ${revealed[service.id] ? styles.revealed : ""}`} id={service.id} key={service.id}>
               <div className={styles.photoWrap}>
@@ -95,6 +98,7 @@ export default function ServicesDetailed() {
             </article>
           ))}
           <p className={styles.disclaimer}>Test availability and suitability vary. Please confirm specific investigations and preparation requirements directly with BioQuest Diagnostics and your healthcare professional.</p>
+          </>}
         </div>
       </section>
 
