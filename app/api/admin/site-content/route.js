@@ -7,7 +7,7 @@ import { DEFAULT_WHY_CHOOSE_FEATURES, DEFAULT_DETAILED_SERVICES } from "../../..
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECTIONS = ["healthPackages", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages", "whyChooseFeatures", "detailedServices"];
+const SECTIONS = ["healthPackages", "healthPackageTable", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages", "whyChooseFeatures", "detailedServices"];
 const DEFAULTS = {
   healthPackages: [
     { name: "Essential Health Checkup", description: "A basic preventive health screening designed to assess general health.", tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"], image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85", visible: true },
