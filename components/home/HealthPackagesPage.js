@@ -205,14 +205,14 @@ function PackageCard({ item, index, onBook }) {
           <span>{item.tests.length} listed tests</span>
           <span className={styles.priceNote}>{item.price ? `Price: ${item.price}` : "Pricing: Contact BioQuest"}</span>
         </div>
-        <div className={styles.packageActions}>
-          <button className={styles.primaryButton} type="button" onClick={() => onBook(item)}>Book Package <span>→</span></button>
-          <button className={styles.expandButton} type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Hide test details" : "View test details"} <span>{expanded ? "−" : "+"}</span></button>
-        </div>
         <div className={`${styles.testDetails} ${expanded ? styles.testDetailsOpen : ""}`} aria-hidden={!expanded}>
           <h3>Included tests</h3>
           <ul>{item.tests.map((test) => <li key={test}><span>✓</span>{test}</li>)}</ul>
           <p className={styles.includedServices}><strong>Service arrangements:</strong> Please confirm collection options, processing and report delivery with BioQuest.</p>
+        </div>
+        <div className={styles.packageActions}>
+          <button className={styles.primaryButton} type="button" onClick={() => onBook(item)}>Book Package <span>→</span></button>
+          <button className={styles.expandButton} type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Hide test details" : "View test details"} <span>{expanded ? "−" : "+"}</span></button>
         </div>
       </div>
     </article>
