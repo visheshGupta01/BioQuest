@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const slides = [
+const defaultSlides = [
   { src: "/images/slideshow/slide1.jpeg", alt: "BioQuest Diagnostics laboratory testing and precision pathology services" },
   { src: "/images/slideshow/slide2.jpeg", alt: "BioQuest Diagnostics family health checkup campaign" },
   { src: "/images/slideshow/slide3.jpeg", alt: "BioQuest Diagnostics preventive health checkup campaign" }
 ];
 
 export default function HeroSlideshow() {
+  const [slides, setSlides] = useState(defaultSlides);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -16,7 +17,18 @@ export default function HeroSlideshow() {
   const rootRef = useRef(null);
   const touchStart = useRef(null);
 
-  const go = useCallback((direction) => setActive((current) => (current + direction + slides.length) % slides.length), []);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((response) => response.json()).then((data) => {
+      if (!alive || !data.success || !data.configured || !Array.isArray(data.content?.slideshowImages)) return;
+      const published = data.content.slideshowImages.filter((item) => item?.image && item.visible !== false).map((item) => ({ src: item.image, alt: item.alt || item.title || "BioQuest Diagnostics highlight" }));
+      setSlides(published);
+      setActive(0);
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const go = useCallback((direction) => { if (slides.length) setActive((current) => (current + direction + slides.length) % slides.length); }, [slides.length]);
   const select = (index) => setActive(index);
 
   useEffect(() => {
