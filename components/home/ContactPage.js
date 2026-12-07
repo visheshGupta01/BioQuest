@@ -13,14 +13,6 @@ function formatOpeningHours(contact) {
   return (contact.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
 }
 
-const photos = [
-  ["Laboratory exterior", "photo-1629909613654-28e377c37b09"],
-  ["Reception and welcome", "photo-1576091160399-112ba8d25d1d"],
-  ["Patient waiting space", "photo-1519494026892-80bbd2d6fd0d"],
-  ["Sample collection", "photo-1584982751601-97dcc096659c"],
-  ["Diagnostic equipment", "photo-1581093458791-9d42e3c6f4b7"],
-  ["Laboratory interiors", "photo-1579684385127-1ef15d508118"],
-].map(([title, id]) => ({ title, image: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80` }));
 const faqs = [
   ["How can I book a laboratory test?", "Call BioQuest Diagnostics or send an enquiry through WhatsApp. Our team can guide you on test availability, preparation and the next steps."],
   ["How can I contact the laboratory?", "Use the contact details listed on this page to reach the laboratory team."],
@@ -108,12 +100,6 @@ export default function ContactPage() {
   const hoursNote = siteContact?.hoursNote || "Please call to confirm current opening hours.";
   const contactFaqs = faqs.map(([question, answer]) => question.toLowerCase().includes("opening hours") ? [question, openingHours || hoursNote] : [question, answer]);
   const [openFaq, setOpenFaq] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const galleryRef = useRef(null);
-  function moveGallery(direction) {
-    setPaused(true);
-    if (galleryRef.current) galleryRef.current.scrollBy({ left: direction * Math.max(260, galleryRef.current.clientWidth * 0.65), behavior: "smooth" });
-  }
   return <main className={styles.page}>
     <section className={styles.hero}>
       <div className={styles.heroPhoto} /><div className={styles.heroOverlay} />
