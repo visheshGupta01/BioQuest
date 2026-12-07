@@ -91,17 +91,19 @@ export default function PatientReviews() {
 
         {hasReviews ? (
           <div className="patient-reviews-viewport" aria-label="Patient testimonials">
-            <div className="patient-reviews-track" style={{ "--review-marquee-duration": `${duration}s` }}>
+            <div className={`patient-reviews-track${reviews.length === 1 ? " patient-reviews-track--single" : ""}`} style={{ "--review-marquee-duration": `${duration}s` }}>
               <div className="patient-reviews-group" ref={groupRef}>
                 {reviews.map((review, index) => (
                   <ReviewCard key={review.id || `review-${index}`} review={review} />
                 ))}
               </div>
-              <div className="patient-reviews-group" aria-hidden="true">
-                {reviews.map((review, index) => (
-                  <ReviewCard key={`duplicate-${review.id || index}`} review={review} />
-                ))}
-              </div>
+              {reviews.length > 1 && (
+                <div className="patient-reviews-group" aria-hidden="true">
+                  {reviews.map((review, index) => (
+                    <ReviewCard key={`duplicate-${review.id || index}`} review={review} />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ) : (
