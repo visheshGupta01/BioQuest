@@ -113,8 +113,8 @@ export default function ContactPage() {
         <div className={styles.contactGrid}>
           <article className={styles.contactCard}><span className={styles.contactIcon}>☎</span><span className={styles.cardKicker}>SPEAK WITH US</span><h3>Call Us</h3>{phone && <><p>{phone}</p><a href={`tel:${phone}`} className={styles.cardLink}>Call Now <span>→</span></a></>}</article>
           <article className={styles.contactCard}><span className={styles.contactIcon}>✉</span><span className={styles.cardKicker}>WRITE TO US</span><h3>Email Us</h3>{email && <><p>{email}</p><a href={`mailto:${email}`} className={styles.cardLink}>Send Email <span>→</span></a></>}</article>
-          <article className={styles.contactCard}><span className={styles.contactIcon}>⌖</span><span className={styles.cardKicker}>COME VISIT</span><h3>Visit Our Laboratory</h3>{address && <p>{address}</p>}{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" className={styles.cardLink}>Get Directions <span>→</span></a>}</article>
-          <article className={styles.contactCard}><span className={styles.contactIcon}>◉</span><span className={styles.cardKicker}>QUICK CONVERSATION</span><h3>Connect on WhatsApp</h3><p>Enquire about appointments, health packages and diagnostic services.</p>{waUrl && <a href={waUrl} target="_blank" rel="noreferrer" className={styles.cardLink}>Chat on WhatsApp <span>→</span></a>}</article>
+          <article className={styles.contactCard}><span className={styles.contactIcon}>⌖</span><span className={styles.cardKicker}>COME VISIT</span><h3>Visit Our Laboratory</h3>{address && <p>{address}</p>}{mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>Get Directions <span>→</span></a>}</article>
+          <article className={styles.contactCard}><span className={styles.contactIcon}>◉</span><span className={styles.cardKicker}>QUICK CONVERSATION</span><h3>Connect on WhatsApp</h3><p>Enquire about appointments, health packages and diagnostic services.</p>{waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>Chat on WhatsApp <span>→</span></a>}</article>
         </div>
       </div>
     </section>
@@ -123,7 +123,7 @@ export default function ContactPage() {
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>FIND OUR LOCATION</span><h2>Visit <em>BioQuest Diagnostics.</em></h2><p>{address ? "Use the address and map below to find the laboratory." : "The laboratory location will appear here when configured."}</p></Reveal>
         <div className={styles.locationGrid}>
           {mapQuery && <div className={styles.mapFrame}><iframe title="Map search for BioQuest Diagnostics" src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>}
-          <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Healthcare reception" loading="lazy" /><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p>{phone && <p><strong>Phone</strong><br /><a href={`tel:${phone}`}>{phone}</a></p>}<p><strong>Opening hours</strong><br />{openingHours || hoursNote}</p>{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a>}</div>
+          <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Healthcare reception" loading="lazy" /><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p>{phone && <p><strong>Phone</strong><br /><a href={`tel:${phone}`}>{phone}</a></p>}<p><strong>Opening hours</strong><br />{openingHours || hoursNote}</p>{mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a>}</div>
         </div>
       </div>
     </section>
@@ -142,6 +142,6 @@ export default function ContactPage() {
       </div>
     </section>
 
-    <section className={styles.finalCta}><div className={styles.wrap}><span className={styles.eyebrow}>HERE WHEN YOU NEED US</span><h2>Better Healthcare Begins <em>with a Conversation.</em></h2><p>Have questions about diagnostic tests or health packages? Connect with our team for assistance.</p><div className={styles.finalActions}>{phone && <a href={`tel:${phone}`} className={styles.goldButton}>Call Now</a>}{waUrl && <a href={waUrl} target="_blank" rel="noreferrer" className={styles.glassButton}>WhatsApp Us</a>}<Link href="/#book" className={styles.glassButton}>Book Appointment</Link></div></div></section>
+    <section className={styles.finalCta}><div className={styles.wrap}><span className={styles.eyebrow}>HERE WHEN YOU NEED US</span><h2>Better Healthcare Begins <em>with a Conversation.</em></h2><p>Have questions about diagnostic tests or health packages? Connect with our team for assistance.</p><div className={styles.finalActions}>{phone && <a href={`tel:${phone}`} className={styles.goldButton}>Call Now</a>}{waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className={styles.glassButton}>WhatsApp Us</a>}<Link href="/#book" className={styles.glassButton}>Book Appointment</Link></div></div></section>
   </main>;
 }
