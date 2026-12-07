@@ -119,8 +119,8 @@ export default function ContactPage() {
   const phone = siteContact?.phone || "";
   const email = siteContact?.email || "";
   const address = siteContact?.address || "";
-  const mapQuery = address;
   const mapUrl = siteContact?.mapUrl || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : "");
+  const mapEmbedUrl = getMapEmbedUrl(address, mapUrl);
   const whatsappNumber = String(siteContact?.whatsapp || phone).replace(/\D/g, "");
   const waUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello, I would like to enquire about your diagnostic services.")}` : "";
   const openingHours = formatOpeningHours(siteContact);
