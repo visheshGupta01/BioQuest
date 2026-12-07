@@ -2,23 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export const healthPackages = [
-  {
-    name: "Essential Health Checkup",
-    tests: ["Complete Blood Count (CBC)", "Blood Sugar Test", "Lipid Profile", "Urine Routine Examination"],
-    note: "A thoughtful starting point for routine health monitoring."
-  },
-  {
-    name: "Comprehensive Full Body Checkup",
-    tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Lipid Profile", "Blood Sugar Test"],
-    note: "A broader look at key health markers in one package."
-  },
-  {
-    name: "Advanced Wellness Checkup",
-    tests: ["Liver and Kidney Function Tests", "Thyroid Profile", "Vitamin D", "Vitamin B12", "HbA1c", "Lipid Profile"],
-    note: "Expanded screening for a more detailed wellness overview."
-  }
-];
+
 
 function PackageCard({ item, index, revealed }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
