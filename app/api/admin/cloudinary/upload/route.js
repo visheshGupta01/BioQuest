@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createHash, randomUUID } from "node:crypto";
 import { getAdminSession } from "../../../../../lib/admin-auth";
+import connectToDatabase from "../../../../../lib/mongodb";
+import SiteContent from "../../../../../models/SiteContent";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -70,8 +72,28 @@ export async function POST(request) {
       return fail(result?.error?.message || "Cloudinary could not upload this image.", 502);
     }
 
+    const collection = form.get("collection");
+    const itemIndex = Number(form.get("index"));
+    const imageCollections = new Set(["healthPackages", "slideshowImages", "aboutGallery", "services", "detailedServices"]);
+    if (!imageCollections.has(collection) || !Number.isInteger(itemIndex) || itemIndex < 0) {
+      return fail("Upload target is invalid. Refresh the admin editor and try again.");
+    }
+
+    // Persist the Cloudinary URL and Public ID immediately after upload.
+    await connectToDatabase();
+    const existing = await SiteContent.findOne({ key: "global" }).lean();
+    const items = Array.isArray(existing?.[collection]) ? [...existing[collection]] : [];
+    if (itemIndex >= items.length) return fail("The selected item no longer exists. Refresh the admin editor and try again.", 409);
+    items[itemIndex] = { ...items[itemIndex], image: result.secure_url, publicId: result.public_id };
+    await SiteContent.findOneAndUpdate(
+      { key: "global" },
+      { $set: { [collection]: items }, $setOnInsert: { key: "global" } },
+      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+    );
+
     return NextResponse.json({
       success: true,
+      saved: true,
       image: {
         secureUrl: result.secure_url,
         publicId: result.public_id,
