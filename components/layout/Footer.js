@@ -21,6 +21,15 @@ const groups = [
   { title: "Quick Links", links: [["Home","/#home"],["About Us","/about"],["Our Services","/services"],["Health Packages","/health-packages"],["Patient Reviews","/#patient-reviews"],["Contact Us","/contact"]] },
   { title: "Our Services", links: [["Pathology","/services"],["Microbiology","/services"],["Histopathology","/services"],["Molecular Biology","/services"],["Health Checkup Packages","/health-packages"],["Home Sample Collection","/#collection"]] }
 ];
+function formatOpeningHours(contact) {
+  if (!contact) return "";
+  const format = (hours) => !hours ? "" : hours.closed ? "Closed" : hours.open && hours.close ? `${hours.open}–${hours.close}` : "";
+  const weekdays = format(contact.weeklyHours);
+  const sunday = format(contact.sundayHours);
+  if (weekdays || sunday) return [weekdays ? `Monday–Saturday: ${weekdays}` : "", sunday ? `Sunday: ${sunday}` : ""].filter(Boolean).join(" · ");
+  return (contact.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
+}
+
 const policy = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
 export default function Footer() {
@@ -37,7 +46,7 @@ export default function Footer() {
   const contactAddress = siteContact?.address || address;
   const contactWhatsapp = (siteContact?.whatsapp || contactPhone).replace(/\D/g, "");
   const contactMap = siteContact?.mapUrl || "https://www.google.com/maps/search/?api=1&query=Dev+Damodar+Building%2C+First+Floor%2C+Bariatu+Road%2C+Behind+C+N+Honda+Showroom%2C+Bariatu%2C+Ranchi%2C+Jharkhand+834009";
-  const openingHours = (siteContact?.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
+  const openingHours = formatOpeningHours(siteContact);
   const hoursText = openingHours || siteContact?.hoursNote || "Call us to confirm current opening hours and home collection availability.";
   const ref = useRef(null);
   const [visible,setVisible] = useState(false);
