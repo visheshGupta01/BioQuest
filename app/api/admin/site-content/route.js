@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "../../../../lib/admin-auth";
 import connectToDatabase from "../../../../lib/mongodb";
 import SiteContent from "../../../../models/SiteContent";
+import { DEFAULT_WHY_CHOOSE_FEATURES, DEFAULT_DETAILED_SERVICES } from "../../../../lib/site-content-detail-defaults";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECTIONS = ["healthPackages", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages"];
+const SECTIONS = ["healthPackages", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages", "whyChooseFeatures", "detailedServices"];
 const DEFAULTS = {
   healthPackages: [
     { name: "Essential Health Checkup", description: "A basic preventive health screening designed to assess general health.", tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"], image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85", visible: true },
@@ -42,7 +43,9 @@ const DEFAULTS = {
   },
   trustStats: [],
   aboutGallery: [],
-  slideshowImages: []
+  slideshowImages: [],
+  whyChooseFeatures: DEFAULT_WHY_CHOOSE_FEATURES,
+  detailedServices: DEFAULT_DETAILED_SERVICES
 };
 
 const fail = (message, status = 400) => NextResponse.json({ success: false, message }, { status });
@@ -60,7 +63,13 @@ export async function GET(request) {
   if (!(await authorised(request))) return fail("Unauthorised.", 401);
   try {
     await connectToDatabase();
-    const doc = await SiteContent.findOne({ key: "global" }).lean();
+    let doc = await SiteContent.findOne({ key: "global" }).lean();
+    if (doc && (!Array.isArray(doc.whyChooseFeatures) || !Array.isArray(doc.detailedServices))) {
+      const seed = {};
+      if (!Array.isArray(doc.whyChooseFeatures)) seed.whyChooseFeatures = DEFAULT_WHY_CHOOSE_FEATURES;
+      if (!Array.isArray(doc.detailedServices)) seed.detailedServices = DEFAULT_DETAILED_SERVICES;
+      doc = await SiteContent.findOneAndUpdate({ key: "global" }, { $set: seed }, { new: true }).lean();
+    }
     return NextResponse.json({ success: true, content: serialize(doc) });
   } catch (error) {
     console.error("Admin site content read failed:", error);
