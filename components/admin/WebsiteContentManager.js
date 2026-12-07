@@ -161,7 +161,7 @@ export default function WebsiteContentManager() {
       </nav>
       <section className="cms-panel site-content-editor">
         <div className="cms-panel-heading"><div><h2>{section.label}</h2><p>{section.description}</p></div></div>
-        {loading ? <p className="crm-muted">Loading saved content…</p> : active === "contact" ? <>
+        {loading ? <div className="bq-loading-grid" role="status" aria-label="Loading website content">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : active === "contact" ? <>
           <div className="site-content-fields">
             <label className="crm-detail-field"><span>Phone</span><input value={content.contact.phone || ""} onChange={(e) => updateContact("phone", e.target.value)} placeholder="+91…" /></label>
             <label className="crm-detail-field"><span>WhatsApp number</span><input value={content.contact.whatsapp || ""} onChange={(e) => updateContact("whatsapp", e.target.value)} placeholder="+91…" /></label>
