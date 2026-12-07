@@ -5,22 +5,8 @@ import Link from "next/link";
 import styles from "./AboutPage.module.css";
 
 const photo = (id, width = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
-const departments = [
-  { name: "Pathology", text: "Examination of blood, urine and other biological samples to support disease diagnosis and health monitoring.", image: "/images/services/path.jpeg" },
-  { name: "Microbiology", text: "Detection of microorganisms associated with infections, including bacteria, fungi, viruses and parasites.", image: "/images/services/micro.jpeg" },
-  { name: "Histopathology", text: "Microscopic examination of tissue samples to identify diseases and abnormal cellular changes.", image: "/images/services/histo.jpeg" },
-  { name: "Molecular Biology", text: "DNA and RNA-based laboratory testing to investigate infections and molecular abnormalities.", image: "/images/services/mole.jpeg" },
-  { name: "Biochemistry", text: "Analysis of chemical substances in biological samples to assess metabolic and organ health.", image: photo("photo-1579684385127-1ef15d508118", 800) },
-  { name: "Hematology", text: "Examination of blood cells and related parameters to support the diagnosis and monitoring of blood disorders.", image: photo("photo-1579154204601-01588f351e67", 800) },
-];
-const gallery = [
-  { title: "Laboratory environment", image: photo("photo-1581093458791-9d42e3c6f4b7") },
-  { title: "Diagnostic equipment", image: photo("photo-1582719471384-894fbb16e074") },
-  { title: "Microscopy and analysis", image: photo("photo-1579154204601-01588f351e67") },
-  { title: "Sample preparation", image: photo("photo-1583912267550-d4b8d9f4b6f4") },
-  { title: "Healthcare professionals", image: photo("photo-1576091160399-112ba8d25d1d") },
-  { title: "Patient reception", image: photo("photo-1629909613654-28e377c37b09") },
-];
+
+
 const values = [
   { icon: "◎", title: "Our Mission", text: "To provide reliable, accessible and patient-focused diagnostic services that support early detection and informed healthcare decisions." },
   { icon: "◈", title: "Our Vision", text: "To become a trusted diagnostic healthcare provider through continuous improvement, technology and commitment to patient care." },
@@ -52,7 +38,7 @@ function Reveal({ children, className = "" }) {
 
 export default function AboutPage() {
   const [activeImage, setActiveImage] = useState(-1);
-  const [labGallery, setLabGallery] = useState(gallery);
+  const [labGallery, setLabGallery] = useState([]);
   const [galleryLoading, setGalleryLoading] = useState(true);
 
   useEffect(() => {
@@ -128,37 +114,31 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.gallerySection}`}>
-        <div className={styles.wrap}>
-          <Reveal className={styles.sectionHead}>
-            <span className={styles.eyebrow}>A CLOSER LOOK</span>
-            <h2>Our laboratory & <em>infrastructure.</em></h2>
-            <p>"A closer look at laboratory environments and diagnostic equipment."</p>
-          </Reveal>
-          {galleryLoading && <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading laboratory gallery…</div>}
-        <div className={styles.galleryGrid} aria-busy={galleryLoading}>
-            {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
-              <img src={item.image} alt={item.title} loading="lazy" /><span>{item.title}</span>
-            </button>)}
+      {(galleryLoading || labGallery.length > 0) && (
+        <section className={`${styles.section} ${styles.gallerySection}`}>
+          <div className={styles.wrap}>
+            <Reveal className={styles.sectionHead}>
+              <span className={styles.eyebrow}>A CLOSER LOOK</span>
+              <h2>Our laboratory & <em>infrastructure.</em></h2>
+              <p>Explore photographs published by BioQuest Diagnostics.</p>
+            </Reveal>
+            {galleryLoading ? (
+              <div className="bq-loading-grid" role="status" aria-label="Loading laboratory gallery">
+                {[0, 1, 2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image" /><div className="bq-skeleton bq-loading-line medium" /></div>)}
+              </div>
+            ) : (
+              <div className={styles.galleryGrid}>
+                {labGallery.map((item, index) => <button type="button" className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item._id || item.title || item.image} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
+                  <img src={item.image} alt={item.alt || item.title} loading="lazy" decoding="async" />
+                  <span>{item.title}</span>
+                </button>)}
+              </div>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}>
 
-      <section className={styles.section}>
-        <div className={styles.wrap}>
-          <Reveal className={styles.sectionHead}>
-            <span className={styles.eyebrow}>THE PEOPLE BEHIND THE PROCESS</span>
-            <h2>Meet our <em>team.</em></h2>
-            <p>Team profiles will be published after BioQuest supplies and approves the names, credentials and photographs of its professionals.</p>
-          </Reveal>
-          <div className={styles.teamGrid}>
-            {["Pathologist / Medical Lead", "Laboratory Technologist", "Sample Collection Professional"].map((role, index) => <article className={styles.teamCard} key={role}>
-              <div className={styles.teamPhoto}><img src={[photo("photo-1559839734-2b71ea197ec2", 700), photo("photo-1612349317150-e413f6a5b16d", 700), photo("photo-1582750433449-648ed127bb54", 700)][index]} alt="Healthcare professional" /></div>
-              <div className={styles.teamInfo}><h3>{role}</h3></div>
-            </article>)}
-          </div>
-        </div>
-      </section>
+
 
       <section className={`${styles.section} ${styles.whySection}`}>
         <div className={styles.wrap}>
