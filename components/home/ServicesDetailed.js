@@ -9,6 +9,7 @@ import styles from "./ServicesDetailed.module.css";
 export default function ServicesDetailed() {
   const [activeService, setActiveService] = useState("");
   const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [revealed, setRevealed] = useState({});
 
 
@@ -19,7 +20,7 @@ export default function ServicesDetailed() {
       const saved = Array.isArray(data.content?.detailedServices) ? data.content.detailedServices : [];
       setServices(saved);
       if (saved.length) setActiveService(saved[0].id);
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -52,7 +53,8 @@ export default function ServicesDetailed() {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} aria-busy={loading}>
+      {loading ? <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading diagnostic services…</div> : null}
       <section className={styles.hero}>
         <div className={styles.heroImage} aria-hidden="true" />
         <div className={styles.heroShade} aria-hidden="true" />
