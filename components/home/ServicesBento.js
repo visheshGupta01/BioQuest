@@ -30,7 +30,7 @@ const services = [
 ];
 
 export default function ServicesBento() {
-  const [managedServices, setManagedServices] = useState(null);
+  const [managedServices, setManagedServices] = useState([]);
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
