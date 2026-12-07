@@ -21,7 +21,7 @@ export default function HeroSlideshow() {
     let alive = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((response) => response.json()).then((data) => {
       if (!alive || !data.success || !data.configured || !Array.isArray(data.content?.slideshowImages)) return;
-      const published = data.content.slideshowImages.filter((item) => item?.image && item.visible !== false).map((item) => ({ src: item.image, alt: item.alt || item.title || "BioQuest Diagnostics highlight" }));
+      const published = [...data.content.slideshowImages].filter((item) => item?.image && item.visible !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ src: item.image, alt: item.alt || item.title || "BioQuest Diagnostics highlight" }));
       setSlides(published);
       setActive(0);
     }).catch(() => {});
