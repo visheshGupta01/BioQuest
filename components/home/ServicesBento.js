@@ -61,7 +61,7 @@ export default function ServicesBento() {
         return;
       }
       if (Array.isArray(data.content?.services)) {
-        const published = data.content.services.filter((item) => item.visible !== false && item.featured === true);
+        const published = data.content.services.filter((item) => item.visible !== false && (item.featured === true || item.featured === undefined));
         setManagedServices(published.map((item, index) => ({
           id: item.id || `service-${index}`,
           name: item.name || "Service",
