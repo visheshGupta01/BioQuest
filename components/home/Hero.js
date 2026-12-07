@@ -2,43 +2,32 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// Genuine laboratory photographs from the Unsplash and Pexels free-photo
-// libraries. The original source pages identify these as free-to-use images.
 const slides = [
   {
     id: "modern-pathology-laboratory",
     image: "https://images.pexels.com/photos/9574320/pexels-photo-9574320.jpeg?auto=compress&cs=tinysrgb&w=2600",
-    alt: "Laboratory technician loading clinical samples into a modern diagnostic analyzer",
-    position: "70% center"
+    alt: "Modern pathology laboratory with clinical sample testing equipment",
+    position: "72% center"
   },
   {
     id: "microscopic-examination",
     image: "https://images.unsplash.com/photo-1639772823907-a716be4bdecc?auto=format&fit=crop&fm=webp&w=2600&q=88",
-    alt: "Laboratory professional examining a specimen with a microscope",
+    alt: "Laboratory technician examining a specimen through a microscope",
     position: "72% center"
   },
   {
     id: "blood-sample-testing",
     image: "https://images.pexels.com/photos/3908179/pexels-photo-3908179.jpeg?auto=compress&cs=tinysrgb&w=2600",
-    alt: "Gloved laboratory technician preparing a blood sample and microscope slide for diagnostic testing",
+    alt: "Blood sample preparation in a professional diagnostic laboratory",
     position: "72% center"
   },
   {
     id: "advanced-diagnostic-technology",
     image: "https://images.unsplash.com/photo-1578496479530-799fd6d0803a?auto=format&fit=crop&fm=webp&w=2600&q=88",
-    alt: "Automated molecular diagnostics and high-throughput laboratory testing equipment",
+    alt: "Advanced diagnostic laboratory equipment for clinical testing",
     position: "72% center"
   }
 ];
-
-const heroCopy = {
-  label: "ADVANCED DIAGNOSTICS",
-  lineOne: "Precision in Every Test.",
-  lineTwo: "Confidence in Every Result.",
-  description: "Advanced diagnostic solutions designed to support informed healthcare decisions and better health.",
-  action: "Explore Our Services",
-  href: "/services"
-};
 
 export default function Hero() {
   const [active, setActive] = useState(0);
@@ -65,7 +54,6 @@ export default function Hero() {
   }, [paused, reducedMotion, go]);
 
   useEffect(() => {
-    // Decode all four photographs before their first transition to avoid blanks.
     slides.forEach((slide, index) => {
       if (index === 0) return;
       const image = new window.Image();
@@ -79,8 +67,7 @@ export default function Hero() {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       go(-1);
-    }
-    if (event.key === "ArrowRight") {
+    } else if (event.key === "ArrowRight") {
       event.preventDefault();
       go(1);
     }
@@ -101,7 +88,7 @@ export default function Hero() {
     <section
       className="hero hero-fullscreen hero-premium"
       id="home"
-      aria-label="BioQuest Path Labs highlights"
+      aria-label="BioQuest Path Labs"
       aria-roledescription="carousel"
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
@@ -110,51 +97,60 @@ export default function Hero() {
     >
       <link rel="preload" as="image" href={slides[0].image} fetchPriority="high" />
       <div className="hero-background" aria-hidden="true">
-        {slides.map((item, index) => (
+        {slides.map((slide, index) => (
           <div
             className={`hero-background-slide ${index === active ? "is-active" : "is-inactive"}`}
-            key={item.id}
+            key={slide.id}
           >
             <img
-              src={item.image}
+              src={slide.image}
               alt=""
               className="hero-background-image"
-              style={{ objectPosition: item.position }}
+              style={{ objectPosition: slide.position }}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
               decoding="async"
             />
           </div>
         ))}
-        <div className="hero-background-overlay" />
       </div>
 
       <div className="hero-content-wrap">
         <div className="hero-content">
           <div className="eyebrow hero-eyebrow">
-            <span className="hero-eyebrow-mark" />
-            {heroCopy.label}
+            <span>TRUSTED DIAGNOSTICS · THOUGHTFUL CARE</span>
           </div>
+
           <h1 className="hero-premium-heading">
-            <span className="hero-heading-line hero-heading-line-one">{heroCopy.lineOne}</span>
-            <span className="hero-heading-line hero-heading-line-two">{heroCopy.lineTwo}</span>
+            <span className="hero-heading-line hero-heading-line-one">
+              Test Today <span className="hero-heading-dot">•</span>
+            </span>
+            <span className="hero-heading-line hero-heading-line-two">Healthier Tomorrow</span>
           </h1>
-          <p className="hero-premium-description">{heroCopy.description}</p>
-          <div className="hero-tagline">TEST TODAY <span>•</span> HEALTHIER TOMORROW</div>
+
+          <p className="hero-premium-description">
+            Reliable answers for better health decisions. From routine checkups to advanced diagnostics, BioQuest brings clarity closer to you.
+          </p>
+
           <div className="buttons hero-premium-actions">
-            <a className="btn primary hero-premium-cta" href={heroCopy.href}>
-              {heroCopy.action} <span aria-hidden="true">→</span>
+            <a className="hero-action hero-action-book" href="/#book">
+              Book a Test <span aria-hidden="true">→</span>
+            </a>
+            <a className="hero-action hero-action-packages" href="/health-packages">
+              View Test Packages
+            </a>
+            <a className="hero-action hero-action-report" href="/contact?request=report">
+              Download Report
             </a>
           </div>
         </div>
       </div>
 
       <div className="hero-premium-footer">
-        <div className="hero-premium-credit">BIOQUEST PATH LABS</div>
         <div className="hero-fullscreen-dots" role="group" aria-label="Choose a hero background">
-          {slides.map((item, index) => (
+          {slides.map((slide, index) => (
             <button
-              key={item.id}
+              key={slide.id}
               type="button"
               className={`hero-fullscreen-dot ${active === index ? "is-active" : ""}`}
               onClick={() => setActive(index)}
