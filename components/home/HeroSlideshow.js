@@ -66,6 +66,8 @@ export default function HeroSlideshow() {
     touchStart.current = null;
   };
 
+  if (!slides.length) return null;
+
   return (
     <section
       ref={rootRef}
