@@ -9,6 +9,8 @@ const SiteContentSchema = new mongoose.Schema({
   trustStats: { type: mongoose.Schema.Types.Mixed, default: [] },
   aboutGallery: { type: mongoose.Schema.Types.Mixed, default: [] },
   slideshowImages: { type: mongoose.Schema.Types.Mixed, default: [] },
+  whyChooseFeatures: { type: mongoose.Schema.Types.Mixed, default: [] },
+  detailedServices: { type: mongoose.Schema.Types.Mixed, default: [] },
 }, { timestamps: true, minimize: false });
 
 export default mongoose.models.SiteContent || mongoose.model("SiteContent", SiteContentSchema);

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import connectToDatabase from "../../../../lib/mongodb";
 import SiteContent from "../../../../models/SiteContent";
+import { DEFAULT_WHY_CHOOSE_FEATURES, DEFAULT_DETAILED_SERVICES } from "../../../../lib/site-content-detail-defaults";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,7 +13,9 @@ const DEFAULTS = {
   contact: {},
   trustStats: [],
   aboutGallery: [],
-  slideshowImages: []
+  slideshowImages: [],
+  whyChooseFeatures: DEFAULT_WHY_CHOOSE_FEATURES,
+  detailedServices: DEFAULT_DETAILED_SERVICES
 };
 
 export async function GET() {

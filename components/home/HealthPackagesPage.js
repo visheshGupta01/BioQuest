@@ -99,6 +99,7 @@ function BookingModal({ selected, onClose, whatsappNumber }) {
       setError("Please enter a valid mobile number.");
       return;
     }
+    if (!whatsappNumber) { setError("WhatsApp contact is not configured. Please use the Contact page."); return; }
     const message = [
       "Hello BioQuest Diagnostics, I would like to request an appointment.",
       `Package: ${selected.name}`,
@@ -134,7 +135,7 @@ function BookingModal({ selected, onClose, whatsappNumber }) {
             <span className={styles.successMark}>↗</span>
             <h3>Your request is ready to send</h3>
             <p>Your appointment details are ready. Open WhatsApp and send the prepared message so the BioQuest team can review and confirm your request. This is not a confirmed appointment yet.</p>
-            <a className={styles.primaryButton} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp <span>↗</span></a>
+            {whatsappUrl && <a className={styles.primaryButton} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp <span>↗</span></a>}
             <button type="button" className={styles.expandButton} onClick={onClose}>Close this window</button>
           </div>
         ) : (
@@ -220,7 +221,7 @@ function PackageCard({ item, index, onBook }) {
 
 export default function HealthPackagesPage() {
   const [packages, setPackages] = useState(DEFAULT_PACKAGES);
-  const [whatsappNumber, setWhatsappNumber] = useState("917250261090");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [selected, setSelected] = useState(null);
   const promiseRef = useRef(null);
   const [promiseVisible, setPromiseVisible] = useState(false);
