@@ -3,7 +3,30 @@ import LogoIntro from '../components/layout/LogoIntro';
 import WhatsAppFloat from '../components/layout/WhatsAppFloat';
 
 export const metadata = {
-  title: 'BioQuest Diagnostics | Test Today • Healthier Tomorrow',
+  applicationName: "BioQuest Diagnostics",
+  title: {
+    default: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
+    template: "%s | BioQuest Diagnostics",
+  },
+  description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Diagnostics.",
+  icons: {
+    icon: [
+      { url: "/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon_io/favicon.ico" },
+    ],
+    shortcut: "/favicon_io/favicon.ico",
+    apple: "/favicon_io/apple-touch-icon.png",
+  },
+  manifest: "/favicon_io/site.webmanifest",
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "BioQuest Diagnostics",
+    title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
+    description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Diagnostics.",
+  },
 };
 
 export default function RootLayout({ children }) {
