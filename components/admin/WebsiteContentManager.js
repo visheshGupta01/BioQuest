@@ -14,7 +14,7 @@ const sections = [
 
 const emptyContent = {
   healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [],
-  contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", openingHours: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map((day) => ({ day, open: "", close: "", closed: false })) }
+  contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", weeklyHours: { open: "", close: "", closed: false }, sundayHours: { open: "", close: "", closed: false } }
 };
 
 const itemFields = {
@@ -24,7 +24,7 @@ const itemFields = {
   ],
   services: [
     ["name", "Service name", "text", true], ["category", "Category", "text"], ["description", "Description", "textarea"],
-    ["image", "Image path or URL", "text"], ["features", "Features (one per line)", "list"], ["visible", "Show on website", "checkbox"]
+    ["image", "Image path or URL", "text"], ["features", "Features (one per line)", "list"], ["featured", "Featured service (show on homepage)", "checkbox"], ["visible", "Show on website", "checkbox"]
   ],
   reviews: [
     ["name", "Display name", "text", true], ["rating", "Rating (1–5)", "number"], ["date", "Review date", "date"],
@@ -38,9 +38,21 @@ const itemFields = {
   slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]]
 };
 
+function normalizeContact(contact = {}) {
+  const legacy = Array.isArray(contact.openingHours) ? contact.openingHours : [];
+  const weekdays = legacy.find((item) => item.day === "Monday") || legacy.find((item) => item.day !== "Sunday") || {};
+  const sunday = legacy.find((item) => item.day === "Sunday") || {};
+  return {
+    ...emptyContent.contact,
+    ...contact,
+    weeklyHours: contact.weeklyHours || { open: weekdays.open || "", close: weekdays.close || "", closed: Boolean(weekdays.closed) },
+    sundayHours: contact.sundayHours || { open: sunday.open || "", close: sunday.close || "", closed: Boolean(sunday.closed) },
+  };
+}
+
 function newItem(key) {
   if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
-  if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
+  if (key === "services") return { name: "", category: "", description: "", image: "", features: [], featured: false, visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
@@ -62,7 +74,7 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) setContent({ ...emptyContent, ...result.content });
+        if (alive) setContent({ ...emptyContent, ...result.content, contact: normalizeContact(result.content.contact) });
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
@@ -96,9 +108,8 @@ export default function WebsiteContentManager() {
   function updateContact(field, value) {
     setContent((current) => ({ ...current, contact: { ...current.contact, [field]: value } }));
   }
-  function updateHour(index, field, value) {
-    const openingHours = (content.contact.openingHours || []).map((item, i) => i === index ? { ...item, [field]: value } : item);
-    updateContact("openingHours", openingHours);
+  function updateHours(group, field, value) {
+    updateContact(group, { ...(content.contact[group] || {}), [field]: value });
   }
 
   async function saveAll() {
@@ -107,7 +118,7 @@ export default function WebsiteContentManager() {
       const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
-      setContent({ ...emptyContent, ...result.content });
+      setContent({ ...emptyContent, ...result.content, contact: normalizeContact(result.content.contact) });
       setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
@@ -138,13 +149,20 @@ export default function WebsiteContentManager() {
             <label className="crm-detail-field site-content-full"><span>Google Maps URL</span><input value={content.contact.mapUrl || ""} onChange={(e) => updateContact("mapUrl", e.target.value)} placeholder="https://maps.google.com/…" /></label>
             <label className="crm-detail-field site-content-full"><span>Opening-hours note</span><input value={content.contact.hoursNote || ""} onChange={(e) => updateContact("hoursNote", e.target.value)} placeholder="Optional note shown with opening hours" /></label>
           </div>
-          <div className="site-hours-editor"><div className="cms-panel-heading"><div><h3>Weekly opening hours</h3><p>Leave times blank until the schedule is confirmed.</p></div></div>
-            {(content.contact.openingHours || []).map((item, index) => <div className="site-hours-row" key={item.day || index}>
-              <strong>{item.day || `Day ${index + 1}`}</strong>
-              <input aria-label={`${item.day} opening time`} type="time" value={item.open || ""} disabled={item.closed} onChange={(e) => updateHour(index, "open", e.target.value)} />
-              <input aria-label={`${item.day} closing time`} type="time" value={item.close || ""} disabled={item.closed} onChange={(e) => updateHour(index, "close", e.target.value)} />
-              <label><input type="checkbox" checked={Boolean(item.closed)} onChange={(e) => updateHour(index, "closed", e.target.checked)} /> Closed</label>
-            </div>)}
+          <div className="site-hours-editor">
+            <div className="cms-panel-heading"><div><h3>Weekly opening hours</h3><p>Set one shared schedule for Monday to Saturday, then configure Sunday separately.</p></div></div>
+            {[
+              ["weeklyHours", "Monday – Saturday"],
+              ["sundayHours", "Sunday"],
+            ].map(([group, label]) => {
+              const hours = content.contact[group] || {};
+              return <div className="site-hours-row" key={group}>
+                <strong>{label}</strong>
+                <input aria-label={`${label} opening time`} type="time" value={hours.open || ""} disabled={Boolean(hours.closed)} onChange={(e) => updateHours(group, "open", e.target.value)} />
+                <input aria-label={`${label} closing time`} type="time" value={hours.close || ""} disabled={Boolean(hours.closed)} onChange={(e) => updateHours(group, "close", e.target.value)} />
+                <label><input type="checkbox" checked={Boolean(hours.closed)} onChange={(e) => updateHours(group, "closed", e.target.checked)} /> Closed</label>
+              </div>;
+            })}
           </div>
         </> : <>
           <div className="site-content-items">
