@@ -4380,3 +4380,20 @@ section {
 .hero-premium .hero-heading-dot {
   color: #ffffff !important;
 }
+
+
+/* Keep hero supporting copy compact while preserving white contrast. */
+.hero-premium .hero-eyebrow {
+  color: #ffffff !important;
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+.hero-premium .hero-premium-description {
+  color: #ffffff !important;
+  font-size: 15px !important;
+  line-height: 1.65;
+}
+@media (max-width: 520px) {
+  .hero-premium .hero-eyebrow { font-size: 9px !important; }
+  .hero-premium .hero-premium-description { font-size: 13px !important; }
+}
