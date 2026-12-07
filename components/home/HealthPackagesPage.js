@@ -76,11 +76,10 @@ const faqs = [
   { q: "How often should I get a health checkup?", a: "The appropriate frequency depends on your age, medical history, risk factors and clinician advice. Your healthcare professional can recommend a suitable screening schedule." }
 ];
 
-function resolvePackageImage(name, index) {
+function resolvePackageAsset(name) {
   const value = String(name || "").toLowerCase();
   const keyword = value.includes("diabet") ? "diabetes" : value.includes("heart") || value.includes("cardiac") ? "heart" : value.includes("senior") || value.includes("citizen") ? "senior" : value.includes("full body") || value.includes("comprehensive") ? "full body" : value.includes("advanced") || value.includes("wellness") ? "advanced" : value.includes("essential") ? "essential" : "";
-  const matched = keyword ? DEFAULT_PACKAGES.find((item) => item.name.toLowerCase().includes(keyword)) : null;
-  return matched?.image || DEFAULT_PACKAGES[index % DEFAULT_PACKAGES.length]?.image || "";
+  return keyword ? DEFAULT_PACKAGES.find((item) => item.name.toLowerCase().includes(keyword)) || null : null;
 }
 
 function BookingModal({ selected, onClose, whatsappNumber }) {
@@ -234,17 +233,20 @@ export default function HealthPackagesPage() {
       }
       if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
         const published = data.content.healthPackages.filter((item) => item.visible !== false);
-        setPackages(published.map((item, index) => ({
-          number: String(index + 1).padStart(2, "0"),
-          name: item.name || "Health Package",
-          description: item.description || item.note || "",
-          tests: Array.isArray(item.tests) ? item.tests : [],
-          benefits: item.benefits || "Please contact BioQuest for package details.",
-          suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
-          price: item.price || "",
-          image: item.image || resolvePackageImage(item.name, index),
-          imageAlt: item.imageAlt || item.name || "Health package"
-        })));
+        setPackages(published.map((item, index) => {
+          const packageAsset = resolvePackageAsset(item.name);
+          return {
+            number: String(index + 1).padStart(2, "0"),
+            name: item.name || "Health Package",
+            description: item.description || item.note || "",
+            tests: Array.isArray(item.tests) ? item.tests : [],
+            benefits: item.benefits || "Please contact BioQuest for package details.",
+            suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
+            price: item.price || "",
+            image: packageAsset?.image || item.image || DEFAULT_PACKAGES[index % DEFAULT_PACKAGES.length]?.image || "",
+            imageAlt: packageAsset?.imageAlt || item.imageAlt || item.name || "Health package"
+          };
+        }));
       }
     }).catch(() => {});
     return () => { active = false; };
