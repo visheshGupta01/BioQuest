@@ -4368,3 +4368,15 @@ section {
 .hero-premium .hero-heading-dot {
   color: #00346b !important;
 }
+
+
+/* Hero palette inversion: dark-blue headline, white supporting text and dot. */
+.hero-premium h1.hero-premium-heading,
+.hero-premium .hero-heading-line {
+  color: #00346b !important;
+}
+.hero-premium .hero-eyebrow,
+.hero-premium .hero-premium-description,
+.hero-premium .hero-heading-dot {
+  color: #ffffff !important;
+}
