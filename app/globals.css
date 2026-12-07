@@ -4397,3 +4397,9 @@ section {
   .hero-premium .hero-eyebrow { font-size: 9px !important; }
   .hero-premium .hero-premium-description { font-size: 13px !important; }
 }
+
+
+/* Keep the hero heading punctuation white alongside the supporting copy. */
+.hero-premium .hero-heading-dot {
+  color: #ffffff !important;
+}
