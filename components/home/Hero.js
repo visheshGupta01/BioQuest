@@ -196,7 +196,7 @@ export default function Hero() {
           <span>{paused ? "Play" : "Pause"}</span>
         </button>
       </div>
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
+      <span className="sr-only" aria-live="off" aria-atomic="true">
         Slide {active + 1} of {slides.length}: {slide.label}. {slide.lineOne} {slide.lineTwo}
       </span>
     </section>
