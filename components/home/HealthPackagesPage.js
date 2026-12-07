@@ -220,7 +220,7 @@ function PackageCard({ item, index, onBook }) {
 }
 
 export default function HealthPackagesPage() {
-  const [packages, setPackages] = useState(DEFAULT_PACKAGES);
+  const [packages, setPackages] = useState([]);
   const [contentLoading, setContentLoading] = useState(true);
   const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] });
   const [whatsappNumber, setWhatsappNumber] = useState("");
@@ -293,9 +293,10 @@ export default function HealthPackagesPage() {
       </section>
 
       <section className={styles.packageList} aria-label="Available health checkup packages" aria-busy={contentLoading}>
-        {contentLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : packages.map((item, index) => <PackageCard key={item.number} item={item} index={index} onBook={openBooking} />)}
+        {contentLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : packages.length ? packages.map((item, index) => <PackageCard key={item.number} item={item} index={index} onBook={openBooking} />) : <div className={styles.emptyPackages} role="status"><h2>Health packages are being updated.</h2><p>Please contact our team for current package details and availability.</p><Link href="/contact">Contact BioQuest <span>→</span></Link></div>}
       </section>
 
+      {!contentLoading && packages.length > 0 && (
       <section className={styles.compareSection} aria-busy={contentLoading}>
         <div className={styles.sectionHeading}>
           <span className={styles.eyebrow}>AT A GLANCE</span>
@@ -318,6 +319,7 @@ export default function HealthPackagesPage() {
         </div>
         <p className={styles.compareNote}>{comparisonTable.note || "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit."}</p>
       </section>
+      )}
 
       <section className={styles.faqSection}>
         <div className={styles.faqIntro}><span className={styles.eyebrow}>GOOD TO KNOW</span><h2>Frequently Asked Questions</h2><p>Helpful information before arranging your health checkup.</p></div>
