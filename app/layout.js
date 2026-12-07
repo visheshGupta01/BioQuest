@@ -4,6 +4,7 @@ import WhatsAppFloat from '../components/layout/WhatsAppFloat';
 
 export const metadata = {
   applicationName: "BioQuest Diagnostics",
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
   description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Diagnostics.",
   icons: {
