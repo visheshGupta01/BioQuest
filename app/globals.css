@@ -1738,6 +1738,21 @@ section {
     0 12px 34px rgba(0, 52, 107, 0.09),
     inset 0 1px 0 #fff;
 }
+.stats-section.stats-count-1 {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+}
+.stats-count-1 .stats-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: fit-content;
+  min-width: 150px;
+  max-width: 100%;
+  padding: 18px 34px;
+}
+.stats-count-1 .stats-bar-item {
+  padding: 3px 8px;
+}
 .stats-bar-item {
   position: relative;
   padding: 3px 14px;
