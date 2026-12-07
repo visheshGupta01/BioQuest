@@ -741,21 +741,7 @@ section {
   position: relative;
   z-index: 1;
 }
-.dna-mark {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 24%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-  background-image: url("/bioquest-logo.svg");
-  background-repeat: no-repeat;
-  background-size: 420% 100%;
-  background-position: left center;
-  transform-origin: 50% 50%;
-  animation: dna-turn 3.8s ease-in-out infinite;
-}
+
 .falling-drop {
   position: absolute;
   z-index: 3;
@@ -843,9 +829,6 @@ section {
   .logo-lockup {
     width: min(430px, 88vw);
   }
-  .dna-mark {
-    width: 24%;
-  }
   .falling-drop {
     animation-name: drop-land-mobile;
   }
@@ -871,7 +854,6 @@ section {
 }
 @media (prefers-reduced-motion: reduce) {
   .logo-lockup,
-  .dna-mark,
   .falling-drop {
     animation: none !important;
   }
