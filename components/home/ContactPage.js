@@ -4,6 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./ContactPage.module.css";
 
+function formatOpeningHours(contact) {
+  if (!contact) return "";
+  const format = (hours) => !hours ? "" : hours.closed ? "Closed" : hours.open && hours.close ? `${hours.open}–${hours.close}` : "";
+  const weekdays = format(contact.weeklyHours);
+  const sunday = format(contact.sundayHours);
+  if (weekdays || sunday) return [weekdays ? `Monday–Saturday: ${weekdays}` : "", sunday ? `Sunday: ${sunday}` : ""].filter(Boolean).join(" · ");
+  return (contact.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
+}
+
 const DEFAULT_PHONE = "+917250261090";
 const DEFAULT_EMAIL = "bioquestdiagnosticscenter@gmail.com";
 const DEFAULT_ADDRESS = "Dev Damodar Building, First Floor, Bariatu Road, Behind C N Honda Showroom, Bariatu, Ranchi, Jharkhand 834009";
@@ -100,7 +109,7 @@ export default function ContactPage() {
   const mapUrl = siteContact?.mapUrl || DEFAULT_MAP_URL;
   const whatsappNumber = (siteContact?.whatsapp || phone).replace(/\D/g, "");
   const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello BioQuest Diagnostics, I would like to enquire about your diagnostic services.")}`;
-  const openingHours = (siteContact?.openingHours || []).filter((item) => item.day && (item.closed || item.open || item.close)).map((item) => `${item.day}: ${item.closed ? "Closed" : item.open && item.close ? `${item.open}–${item.close}` : "Please call to confirm"}`).join(" · ");
+  const openingHours = formatOpeningHours(siteContact);
   const hoursNote = siteContact?.hoursNote || "Please call to confirm current opening hours.";
   const contactFaqs = faqs.map(([question, answer]) => question.toLowerCase().includes("opening hours") ? [question, openingHours || hoursNote] : [question, answer]);
   const [openFaq, setOpenFaq] = useState(0);
