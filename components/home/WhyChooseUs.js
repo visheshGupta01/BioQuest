@@ -38,6 +38,38 @@ function ClockIcon() {
 export default function WhyChooseUs() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [contact, setContact] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result) => {
+        if (active && result.success && result.content?.contact) setContact(result.content.contact);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const formatTime = (value) => {
+    if (!value) return "";
+    const [hourText, minute] = value.split(":");
+    const hour = Number(hourText);
+    if (!Number.isFinite(hour)) return value;
+    const suffix = hour >= 12 ? "PM" : "AM";
+    const displayHour = hour % 12 || 12;
+    return `${String(displayHour).padStart(2, "0")}:${minute || "00"} ${suffix}`;
+  };
+  const displayHours = (hours) => {
+    if (!hours) return "Please call to confirm";
+    if (hours.closed) return "Closed";
+    if (hours.open && hours.close) return `${formatTime(hours.open)} – ${formatTime(hours.close)}`;
+    return "Please call to confirm";
+  };
+  const legacyHours = contact?.openingHours || [];
+  const weekdays = contact?.weeklyHours || legacyHours.find((item) => item.day === "Monday") || legacyHours.find((item) => item.day !== "Sunday");
+  const sunday = contact?.sundayHours || legacyHours.find((item) => item.day === "Sunday");
+  const phone = contact?.phone || "+917250261090";
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -79,25 +111,21 @@ export default function WhyChooseUs() {
         <aside className={styles.hoursCard} aria-label="Laboratory opening hours">
           <div className={styles.hoursTop}>
             <span className={styles.clockWrap}><ClockIcon /></span>
-            <span className={styles.openLabel}><i /> OPEN FOR YOUR CARE</span>
+            <span className={styles.openLabel}>LABORATORY HOURS</span>
           </div>
           <h3>Opening <span>Hours</span></h3>
           <p className={styles.hoursIntro}>We’re here when you need us.</p>
           <div className={styles.hoursList}>
             <div className={styles.hoursRow}>
               <span>Monday – Saturday</span>
-              <strong>08:00 AM – 09:00 PM</strong>
+              <strong>{displayHours(weekdays)}</strong>
             </div>
             <div className={styles.hoursRow}>
               <span>Sunday</span>
-              <strong>08:00 AM – 05:00 PM</strong>
+              <strong>{displayHours(sunday)}</strong>
             </div>
-            <div className={styles.hoursRow}>
-              <span>Laboratory</span>
-              <strong className={styles.alwaysOpen}>Open 24/7</strong>
-            </div>
-          </div>
-          <a className={styles.callButton} href="#book">
+           </div>
+          <a className={styles.callButton} href={`tel:${phone}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.1 10.4a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 2.2 2.5Z"/></svg>
             Call for Enquiry <span aria-hidden="true">→</span>
           </a>
