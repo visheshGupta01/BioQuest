@@ -23,7 +23,7 @@ const DEFAULT_PACKAGES = [
     benefits: "Helps assess liver, kidney, thyroid and metabolic health.",
     suitable: "Adults seeking a broader preventive health assessment.",
     image: "https://images.unsplash.com/photo-1758691461957-474a7686e388?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Modern diagnostic laboratory equipment",
+    imageAlt: "Doctor discussing preventive health findings with a patient",
   },
   {
     number: "03",
@@ -53,7 +53,7 @@ const DEFAULT_PACKAGES = [
     benefits: "Helps evaluate cholesterol levels and metabolic risk factors associated with cardiovascular disease.",
     suitable: "Individuals with high cholesterol, diabetes or a family history of heart disease.",
     image: "https://images.unsplash.com/photo-1707136241555-6e2fe9d13fd0?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Cardiology consultation in a professional healthcare environment",
+    imageAlt: "Stethoscope and heart-shaped medical symbols representing cardiovascular health",
   },
   {
     number: "06",
