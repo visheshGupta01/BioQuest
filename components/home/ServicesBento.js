@@ -30,7 +30,9 @@ const services = [
 ];
 
 export default function ServicesBento() {
-  const [managedServices, setManagedServices] = useState([]);
+  // null means CMS is not configured/available; use the built-in homepage cards in that case.
+  // An empty array means CMS is configured and intentionally has no featured services.
+  const [managedServices, setManagedServices] = useState(null);
   const sectionRef = useRef(null);
   const [hasEntered, setHasEntered] = useState(false);
 
@@ -53,14 +55,28 @@ export default function ServicesBento() {
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.configured && Array.isArray(data.content?.services)) {
-        const published = data.content.services.filter((item) => item.visible !== false && item.featured === true);
-        setManagedServices(published.map((item, index) => ({ id: item.id || `service-${index}`, name: item.name || "Service", description: item.description || "", image: item.image || "", className: index === 0 ? "service-bento-card pathology-card" : index === 1 ? "service-bento-card histopathology-card" : "service-bento-card molecular-card" })));
+      if (!active || !data.success) return;
+      if (!data.configured) {
+        setManagedServices(null);
+        return;
       }
-    }).catch(() => {});
+      if (Array.isArray(data.content?.services)) {
+        const published = data.content.services.filter((item) => item.visible !== false && item.featured === true);
+        setManagedServices(published.map((item, index) => ({
+          id: item.id || `service-${index}`,
+          name: item.name || "Service",
+          description: item.description || "",
+          image: item.image || "",
+          className: index === 0 ? "service-bento-card pathology-card" : index === 1 ? "service-bento-card histopathology-card" : "service-bento-card molecular-card"
+        })));
+      }
+    }).catch(() => {
+      // Keep the built-in cards visible if the public CMS endpoint is temporarily unavailable.
+      if (active) setManagedServices(null);
+    });
     return () => { active = false; };
   }, []);
-  const visibleServices = managedServices || services;
+  const visibleServices = managedServices === null ? services : managedServices;
 
   // Do not render an empty homepage section when no services are featured/published.
   if (visibleServices.length === 0) return null;
