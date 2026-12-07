@@ -20,8 +20,8 @@ function getMapEmbedUrl(address, mapUrl) {
     const query = url.searchParams.get("q") || url.searchParams.get("query") || url.searchParams.get("destination");
     if (query) return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 
-    const coordinates = url.href.match(/@(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)/)
-      || url.href.match(/!3d(-?\\d+(?:\\.\\d+)?)!4d(-?\\d+(?:\\.\\d+)?)/);
+    const coordinates = url.href.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)
+      || url.href.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
     if (coordinates) {
       const point = `${coordinates[1]},${coordinates[2]}`;
       return `https://www.google.com/maps?q=${encodeURIComponent(point)}&output=embed`;
