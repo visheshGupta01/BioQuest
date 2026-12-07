@@ -68,6 +68,7 @@ export default function HealthPackages({ showMoreLink = true }) {
   const sectionRef = useRef(null);
   const [revealed, setRevealed] = useState(false);
   const [managedPackages, setManagedPackages] = useState([]);
+  const [packagesLoading, setPackagesLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -76,7 +77,7 @@ export default function HealthPackages({ showMoreLink = true }) {
         const published = data.content.healthPackages.filter((item) => item.visible !== false && item.featured === true);
         setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));
       }
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => { if (active) setPackagesLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -106,11 +107,11 @@ export default function HealthPackages({ showMoreLink = true }) {
           <h2>Our Health Packages</h2>
           <p>Comprehensive health checkups designed for a healthier tomorrow.</p>
         </div>
-        <div className="health-packages-grid">
-          {(managedPackages || healthPackages).map((item, index) => (
+        {packagesLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading featured health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : <div className="health-packages-grid">
+          {managedPackages.map((item, index) => (
             <PackageCard key={item.name} item={item} index={index} revealed={revealed} />
           ))}
-        </div>
+        </div>}
         {showMoreLink && (
           <div className="health-packages-more">
             <a href="/health-packages">View More Packages <span aria-hidden="true">→</span></a>
