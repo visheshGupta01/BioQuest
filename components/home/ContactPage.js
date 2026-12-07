@@ -103,7 +103,7 @@ export default function ContactPage() {
   return <main className={styles.page}>
     <section className={styles.hero}>
       <div className={styles.heroPhoto} /><div className={styles.heroOverlay} />
-      <div className={styles.wrap}><span className={styles.eyebrow}>CONTACT BIOQUEST DIAGNOSTICS</span><h1>We're Here <em>to Help You.</em></h1><p>Connect with BioQuest Diagnostics for laboratory tests, health packages, appointments and general enquiries.</p><div className={styles.heroActions}>{phone && <a href={`tel:${phone}`} className={styles.goldButton}>Call Our Team <span>↗</span></a>}{waUrl && <a href={waUrl} target="_blank" rel="noreferrer" className={styles.glassButton}>Chat on WhatsApp</a>}</div></div>
+      <div className={styles.wrap}><span className={styles.eyebrow}>CONTACT BIOQUEST DIAGNOSTICS</span><h1>We're Here <em>to Help You.</em></h1><p>Connect with BioQuest Diagnostics for laboratory tests, health packages, appointments and general enquiries.</p><div className={styles.heroActions}>{phone && <a href={`tel:${phone}`} className={styles.goldButton}>Call Our Team <span>↗</span></a>}{waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className={styles.glassButton}>Chat on WhatsApp</a>}</div></div>
     </section>
 
     <section className={styles.section} aria-busy={contactLoading}>
