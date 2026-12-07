@@ -4346,3 +4346,13 @@ section {
   }
   .hero-premium .hero-background-image { transform: none !important; }
 }
+
+
+/* BioQuest hero contrast refinement: white supporting copy and punctuation. */
+.hero-premium .hero-eyebrow,
+.hero-premium .hero-premium-description {
+  color: #ffffff !important;
+}
+.hero-premium .hero-heading-dot {
+  color: #ffffff !important;
+}
