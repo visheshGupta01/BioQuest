@@ -100,12 +100,14 @@ export default function WebsiteContentManager() {
     const form = new FormData();
     form.append("file", file);
     form.append("folder", folder);
+    form.append("collection", collection);
+    form.append("index", String(index));
     try {
       const response = await fetch("/api/admin/cloudinary/upload", { method: "POST", body: form });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
       setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
-      setNotice(`Image uploaded to Cloudinary. Save & publish to show it on the ${collection === "slideshowImages" ? "homepage slideshow" : collection === "services" ? "services section" : collection === "healthPackages" ? "health packages" : collection === "detailedServices" ? "detailed services page" : "About page"}.`);
+      setNotice(`Image uploaded and saved to MongoDB for ${collection === "slideshowImages" ? "the homepage slideshow" : collection === "services" ? "the services section" : collection === "healthPackages" ? "health packages" : collection === "detailedServices" ? "the detailed services page" : "the About page"}. You can still use Save & publish for any other edits.`);
     } catch (e) { setError(e.message); }
     finally { setUploadingImage(""); }
   }
