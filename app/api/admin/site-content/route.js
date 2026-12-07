@@ -6,7 +6,7 @@ import SiteContent from "../../../../models/SiteContent";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECTIONS = ["healthPackages", "services", "reviews", "contact", "trustStats", "aboutGallery"];
+const SECTIONS = ["healthPackages", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages"];
 const DEFAULTS = {
   healthPackages: [
     { name: "Essential Health Checkup", description: "A basic preventive health screening designed to assess general health.", tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"], image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85", visible: true },
@@ -41,7 +41,8 @@ const DEFAULTS = {
     hoursNote: "Please contact us to confirm current opening hours and home collection availability."
   },
   trustStats: [],
-  aboutGallery: []
+  aboutGallery: [],
+  slideshowImages: []
 };
 
 const fail = (message, status = 400) => NextResponse.json({ success: false, message }, { status });
