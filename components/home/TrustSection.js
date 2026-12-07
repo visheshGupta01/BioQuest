@@ -84,7 +84,7 @@ export default function TrustSection() {
   return (
     <section
       ref={sectionRef}
-      className={`stats-section ${visible ? "is-visible" : ""}`}
+      className={`stats-section stats-count-${managedStats.length} ${visible ? "is-visible" : ""}`}
       aria-label="BioQuest at a glance"
     >
       <div className="stats-bar">
