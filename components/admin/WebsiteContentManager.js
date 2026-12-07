@@ -15,7 +15,7 @@ const sections = [
 ];
 
 const emptyContent = {
-  healthPackages: [], services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [], whyChooseFeatures: [], detailedServices: [],
+  healthPackages: [], healthPackageTable: { title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] }, services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [], whyChooseFeatures: [], detailedServices: [],
   contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", weeklyHours: { open: "", close: "", closed: false }, sundayHours: { open: "", close: "", closed: false } }
 };
 
@@ -111,6 +111,21 @@ export default function WebsiteContentManager() {
   function removeItem(index) {
     setContent((current) => ({ ...current, [active]: current[active].filter((_, i) => i !== index) }));
   }
+  function updatePackageTable(field, value) {
+    setContent((current) => ({ ...current, healthPackageTable: { ...current.healthPackageTable, [field]: value } }));
+  }
+  function updatePackageTableRow(index, field, value) {
+    setContent((current) => ({ ...current, healthPackageTable: { ...current.healthPackageTable, rows: current.healthPackageTable.rows.map((row, i) => i === index ? { ...row, [field]: value } : row) } }));
+  }
+  function updatePackageTableCell(index, packageName, value) {
+    setContent((current) => ({ ...current, healthPackageTable: { ...current.healthPackageTable, rows: current.healthPackageTable.rows.map((row, i) => i === index ? { ...row, values: { ...(row.values || {}), [packageName]: value } } : row) } }));
+  }
+  function addPackageTableRow() {
+    setContent((current) => ({ ...current, healthPackageTable: { ...current.healthPackageTable, rows: [...(current.healthPackageTable.rows || []), { label: "", values: {} }] } }));
+  }
+  function removePackageTableRow(index) {
+    setContent((current) => ({ ...current, healthPackageTable: { ...current.healthPackageTable, rows: current.healthPackageTable.rows.filter((_, i) => i !== index) } }));
+  }
   function updateContact(field, value) {
     setContent((current) => ({ ...current, contact: { ...current.contact, [field]: value } }));
   }
@@ -190,6 +205,24 @@ export default function WebsiteContentManager() {
               </div>}
             </article>)}
           </div>
+          {active === "healthPackages" && <section className="site-package-table-editor">
+            <div className="cms-panel-heading"><div><h3>Comparison table management</h3><p>Control the comparison table shown below the health package cards. Package test lists and prices above also feed into the table.</p></div></div>
+            <div className="site-content-fields">
+              <label className="crm-detail-field"><span>Table title</span><input value={content.healthPackageTable?.title || ""} onChange={(e) => updatePackageTable("title", e.target.value)} /></label>
+              <label className="crm-detail-field site-content-full"><span>Table description</span><textarea rows={2} value={content.healthPackageTable?.description || ""} onChange={(e) => updatePackageTable("description", e.target.value)} /></label>
+              <label className="crm-detail-field site-content-full"><span>Note below table</span><textarea rows={2} value={content.healthPackageTable?.note || ""} onChange={(e) => updatePackageTable("note", e.target.value)} /></label>
+            </div>
+            <div className="site-package-table-rows">
+              {(content.healthPackageTable?.rows || []).map((row, rowIndex) => <article className="site-content-item" key={`comparison-${rowIndex}`}>
+                <div className="site-content-item-head"><strong>Custom comparison row {rowIndex + 1}</strong><button type="button" className="crm-action danger" onClick={() => removePackageTableRow(rowIndex)}>Remove</button></div>
+                <label className="crm-detail-field"><span>Row label</span><input value={row.label || ""} onChange={(e) => updatePackageTableRow(rowIndex, "label", e.target.value)} placeholder="e.g. Home sample collection" /></label>
+                <div className="site-content-fields">
+                  {(content.healthPackages || []).map((pkg) => <label className="crm-detail-field" key={`${rowIndex}-${pkg.name}`}><span>{pkg.name || "Unnamed package"}</span><input value={row.values?.[pkg.name] || ""} onChange={(e) => updatePackageTableCell(rowIndex, pkg.name, e.target.value)} placeholder="e.g. Available / Included / —" /></label>)}
+                </div>
+              </article>)}
+            </div>
+            <button type="button" className="cms-button secondary site-content-add" onClick={addPackageTableRow}>＋ Add comparison row</button>
+          </section>}
           <button type="button" className="cms-button secondary site-content-add" onClick={addItem}>＋ {section.addLabel}</button>
           {!content[active]?.length && <p className="site-content-empty">No items yet. Add your first {section.label.toLowerCase().replace(/s$/, "")}.</p>}
         </>}
