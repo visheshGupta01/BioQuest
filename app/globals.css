@@ -3620,3 +3620,54 @@ section {
   animation: none !important;
   transform: none !important;
 }
+
+
+/* Keep the analytics panel sized to its actual number of metrics. */
+.stats-section.stats-count-2,
+.stats-section.stats-count-3,
+.stats-section.stats-count-4 {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+}
+.stats-count-2 .stats-bar {
+  width: fit-content;
+  grid-template-columns: repeat(2, minmax(140px, max-content));
+  padding: 18px 16px;
+}
+.stats-count-3 .stats-bar {
+  width: fit-content;
+  grid-template-columns: repeat(3, minmax(130px, max-content));
+  padding: 18px 16px;
+}
+.stats-count-4 .stats-bar {
+  width: fit-content;
+  grid-template-columns: repeat(4, minmax(120px, max-content));
+  padding: 18px 16px;
+}
+.stats-count-2 .stats-bar-item,
+.stats-count-3 .stats-bar-item,
+.stats-count-4 .stats-bar-item {
+  min-width: 0;
+  padding: 3px 14px;
+}
+@media (max-width: 600px) {
+  .stats-section.stats-count-2,
+  .stats-section.stats-count-3,
+  .stats-section.stats-count-4 {
+    width: fit-content;
+    max-width: calc(100% - 28px);
+  }
+  .stats-count-2 .stats-bar {
+    grid-template-columns: repeat(2, minmax(112px, max-content));
+    padding: 14px 8px;
+  }
+  .stats-count-3 .stats-bar,
+  .stats-count-4 .stats-bar {
+    grid-template-columns: repeat(2, minmax(112px, max-content));
+    padding: 14px 8px;
+  }
+  .stats-count-3 .stats-bar-item:nth-child(3)::before,
+  .stats-count-4 .stats-bar-item:nth-child(3)::before {
+    display: none;
+  }
+}
