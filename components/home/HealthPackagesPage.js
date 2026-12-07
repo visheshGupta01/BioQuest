@@ -221,6 +221,7 @@ function PackageCard({ item, index, onBook }) {
 
 export default function HealthPackagesPage() {
   const [packages, setPackages] = useState(DEFAULT_PACKAGES);
+  const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] });
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [selected, setSelected] = useState(null);
   const promiseRef = useRef(null);
@@ -228,6 +229,7 @@ export default function HealthPackagesPage() {
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && data.content?.healthPackageTable) setComparisonTable(data.content.healthPackageTable);
       if (active && data.success && data.configured && data.content?.contact) {
         const contactNumber = data.content.contact.whatsapp || data.content.contact.phone;
         if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\D/g, ""));
@@ -296,8 +298,8 @@ export default function HealthPackagesPage() {
       <section className={styles.compareSection}>
         <div className={styles.sectionHeading}>
           <span className={styles.eyebrow}>AT A GLANCE</span>
-          <h2>Compare Our Health Packages</h2>
-          <p>Compare the included screening tests before choosing a package.</p>
+          <h2>{comparisonTable.title || "Compare Our Health Packages"}</h2>
+          <p>{comparisonTable.description || "Compare the included screening tests before choosing a package."}</p>
         </div>
         <div className={styles.compareWrap}>
           <table className={styles.compareTable}>
@@ -306,13 +308,14 @@ export default function HealthPackagesPage() {
               {[...new Set(packages.flatMap((item) => item.tests))].map((test) => (
                 <tr key={test}><th scope="row">{test}</th>{packages.map((item) => <td key={item.number}>{item.tests.includes(test) ? <span className={styles.checkMark} aria-label="Included">✓</span> : <span className={styles.notIncluded}>—</span>}</td>)}</tr>
               ))}
+              {(comparisonTable.rows || []).filter((row) => row.label?.trim()).map((row, rowIndex) => <tr key={`custom-comparison-${rowIndex}`}><th scope="row">{row.label}</th>{packages.map((item) => <td key={item.number}>{row.values?.[item.name] || "—"}</td>)}</tr>)}
               <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Confirm with BioQuest</td>)}</tr>
               <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price || "Contact for pricing"}</td>)}</tr>
               <tr><th scope="row">Next step</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>Book</button></td>)}</tr>
             </tbody>
           </table>
         </div>
-        <p className={styles.compareNote}>Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.</p>
+        <p className={styles.compareNote}>{comparisonTable.note || "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit."}</p>
       </section>
 
       <section className={styles.faqSection}>
