@@ -44,6 +44,7 @@ export default function TrustSection() {
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [managedStats, setManagedStats] = useState([]);
+  const [statsLoading, setStatsLoading] = useState(true);
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
@@ -51,7 +52,7 @@ export default function TrustSection() {
         const published = data.content.trustStats.filter((item) => item.visible !== false && item.value !== "" && item.label);
         setManagedStats(published.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ ...item, value: Number(item.value) || 0, suffix: item.suffix || "" })));
       }
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => { if (active) setStatsLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -79,6 +80,7 @@ export default function TrustSection() {
     return () => observer.disconnect();
   }, [managedStats.length]);
 
+  if (statsLoading) return <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading BioQuest statistics…</div>;
   if (!managedStats.length) return null;
 
   return (
