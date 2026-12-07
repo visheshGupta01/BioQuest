@@ -2,87 +2,116 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const services = [
-  {
-    id: "pathology",
-    name: "Pathology",
-    description: "Examination of blood, urine and other body samples to diagnose diseases and monitor overall health.",
-    image: "/images/services/path.jpeg",
-    className: "service-bento-card pathology-card",
-    alt: "Pathology diagnostic laboratory with sample analysis equipment"
-  },
-  {
-    id: "histopathology",
-    name: "Histopathology",
-    description: "Microscopic examination of tissue samples to identify diseases, tumours and cancer.",
-    image: "/images/services/histo.jpeg",
-    className: "service-bento-card histopathology-card",
-    alt: "Histopathology tissue slides prepared for microscopic examination"
-  },
-  {
-    id: "molecular-biology",
-    name: "Molecular Biology",
-    description: "Advanced DNA and RNA-based testing to detect infections, genetic disorders and molecular abnormalities.",
-    image: "/images/services/mole.jpeg",
-    className: "service-bento-card molecular-card",
-    alt: "Molecular biology PCR testing equipment"
-  }
-];
-
 export default function ServicesBento() {
-  const sectionRef = useRef(null);
+  const gridRef = useRef(null);
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || hasEntered) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setHasEntered(true);
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (!active || !data.success) return;
+        const publishedServices = Array.isArray(data.content?.services)
+          ? data.content.services
+              .filter((service) => service && service.visible !== false && service.name)
+              .map((service, index) => ({ ...service, _position: index }))
+              .sort((a, b) => {
+                const aOrder = Number(a.order);
+                const bOrder = Number(b.order);
+                const aHasOrder = Number.isFinite(aOrder) && a.order !== undefined && a.order !== null && a.order !== "";
+                const bHasOrder = Number.isFinite(bOrder) && b.order !== undefined && b.order !== null && b.order !== "";
+                if (aHasOrder && bHasOrder && aOrder !== bOrder) return aOrder - bOrder;
+                if (aHasOrder !== bHasOrder) return aHasOrder ? -1 : 1;
+                return a._position - b._position;
+              })
+              .slice(0, 3)
+          : [];
+        setServices(publishedServices);
+      })
+      .catch(() => {
+        if (active) setServices([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    const target = gridRef.current;
+    if (!target || hasEntered || loading || services.length === 0) return;
+
+    const reveal = () => setHasEntered(true);
+    const rect = target.getBoundingClientRect();
+    // If the grid is already on screen (including direct navigation/refresh),
+    // don't wait for an observer callback that may never cross a high threshold.
+    if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+      reveal();
       return;
     }
+
+    if (!("IntersectionObserver" in window)) {
+      reveal();
+      return;
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        setHasEntered(true);
+        reveal();
         observer.disconnect();
       }
-    }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
-    observer.observe(section);
+    }, { threshold: 0, rootMargin: "0px 0px 8% 0px" });
+
+    observer.observe(target);
     return () => observer.disconnect();
-  }, [hasEntered]);
-  const visibleServices = services;
+  }, [hasEntered, loading, services.length]);
+
+  if (loading || services.length === 0) return null;
 
   return (
-    <>
-      <section ref={sectionRef} className={`services-bento-section${hasEntered ? " is-visible" : ""}`} id="services">
-        <div className="container">
-          <div className="services-bento-heading">
-            <div>
-              <div className="eyebrow">What we do</div>
-              <h2>Our Services</h2>
-            </div>
-            <a className="services-more-link" href="/services">
-              More Services Info <span aria-hidden="true">→</span>
-            </a>
+    <section
+      className={`services-bento-section${hasEntered ? " is-visible" : ""}`}
+      id="services"
+    >
+      <div className="container">
+        <div className="services-bento-heading">
+          <div className="services-bento-title">
+            <div className="eyebrow">What we do</div>
+            <h2>Our Services</h2>
           </div>
-          <div className="services-bento-grid">
-            {visibleServices.map((service, index) => (
-              <a
-                key={service.id}
-                href={`#${service.id}-details`}
-                className={`${service.className} service-bento-card--${index === 0 ? "left" : index === 1 ? "top" : "bottom"}`}
-                style={{ "--service-image": `url("${service.image}")` }}
-                aria-label={`Read about ${service.name}`}
-              >
-                <span className="service-card-shade" aria-hidden="true" />
-                <span className="service-card-content">
-                  <strong>{service.name}</strong>
-                  <span>{service.description}</span>
-                </span>
-              </a>
-            ))}
-          </div>
+          <a className="services-more-link" href="/services">
+            More Services Info <span aria-hidden="true">→</span>
+          </a>
         </div>
-      </section>
-    </>
+        <div ref={gridRef} className="services-bento-grid">
+          {services.map((service, index) => {
+            const position = index === 0 ? "left" : index === 1 ? "top" : "bottom";
+            return (
+              <div
+                key={service.id || `${service.name}-${index}`}
+                className={`service-bento-entrance service-bento-entrance--${position}`}
+                style={{ "--bento-delay": `${[150, 350, 550][index]}ms` }}
+              >
+                <a
+                  href={service.id ? `/services#${service.id}` : "/services"}
+                  className="service-bento-card"
+                  style={{ "--service-image": service.image ? `url("${service.image}")` : "none" }}
+                  aria-label={`Read about ${service.name}`}
+                >
+                  <span className="service-card-shade" aria-hidden="true" />
+                  <span className="service-card-content">
+                    <strong>{service.name}</strong>
+                    {service.description ? <span>{service.description}</span> : null}
+                  </span>
+                </a>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

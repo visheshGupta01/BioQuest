@@ -37,10 +37,16 @@ const itemFields = {
     ["description", "Description", "textarea"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   aboutGallery: [["title", "Image title", "text", true]],
-  slideshowImages: [["title", "Slide title", "text", true], ["alt", "Accessible image description", "text", true], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]],
+  slideshowImages: [["title", "Slide title (optional)", "text"], ["alt", "Accessible image description (optional)", "text"], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]],
   whyChooseFeatures: [["icon", "Icon key (flask, map, users, microscope, calendar, heart)", "text"], ["title", "Feature title", "text", true], ["description", "Feature description", "textarea", true]],
   detailedServices: [["id", "URL id (unique)", "text", true], ["name", "Category name", "text", true], ["headline", "Headline", "text"], ["alt", "Image alt text", "text"], ["image", "Image path or URL", "text"], ["intro", "Introduction", "textarea", true], ["detail", "Detailed description", "textarea"], ["areas", "What it helps detect or assess (one per line)", "list"], ["tests", "Key tests (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"]]
 };
+
+function normalizeSlideshowImages(items = []) {
+  return [...items]
+    .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+    .map((item, index) => ({ ...item, order: index + 1 }));
+}
 
 function normalizeContact(contact = {}) {
   const legacy = Array.isArray(contact.openingHours) ? contact.openingHours : [];
@@ -54,12 +60,12 @@ function normalizeContact(contact = {}) {
   };
 }
 
-function newItem(key) {
+function newItem(key, existingItems = []) {
   if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
   if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
-  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
+  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: Math.max(0, ...existingItems.map((item) => Number(item.order) || 0)) + 1, visible: true };
   if (key === "whyChooseFeatures") return { icon: "flask", title: "", description: "" };
   if (key === "detailedServices") return { id: "", name: "", headline: "", alt: "", image: "", intro: "", detail: "", areas: [], tests: [], benefits: [] };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: true };
@@ -81,7 +87,7 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) setContent({ ...emptyContent, ...result.content, whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: (result.content.services || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) });
+        if (alive) setContent({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: (result.content.services || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) });
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
@@ -94,12 +100,14 @@ export default function WebsiteContentManager() {
     const form = new FormData();
     form.append("file", file);
     form.append("folder", folder);
+    form.append("collection", collection);
+    form.append("index", String(index));
     try {
       const response = await fetch("/api/admin/cloudinary/upload", { method: "POST", body: form });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
       setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
-      setNotice(`Image uploaded to Cloudinary. Save & publish to show it on the ${collection === "slideshowImages" ? "homepage slideshow" : "About page"}.`);
+      setNotice(`Image uploaded and saved to MongoDB for ${collection === "slideshowImages" ? "the homepage slideshow" : collection === "services" ? "the services section" : collection === "healthPackages" ? "health packages" : collection === "detailedServices" ? "the detailed services page" : "the About page"}. You can still use Save & publish for any other edits.`);
     } catch (e) { setError(e.message); }
     finally { setUploadingImage(""); }
   }
@@ -108,7 +116,7 @@ export default function WebsiteContentManager() {
     setContent((current) => ({ ...current, [active]: current[active].map((item, i) => i === index ? { ...item, [field]: value } : item) }));
   }
   function addItem() {
-    setContent((current) => ({ ...current, [active]: [...current[active], newItem(active)] }));
+    setContent((current) => ({ ...current, [active]: [...current[active], newItem(active, current[active])] }));
   }
   function removeItem(index) {
     setContent((current) => ({ ...current, [active]: current[active].filter((_, i) => i !== index) }));
@@ -141,7 +149,7 @@ export default function WebsiteContentManager() {
       const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: (content.services || []).map(({ featured, ...service }) => service), reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
-      setContent({ ...emptyContent, ...result.content, whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
+      setContent({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
       setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
@@ -169,7 +177,7 @@ export default function WebsiteContentManager() {
             <label className="crm-detail-field"><span>WhatsApp number</span><input value={content.contact.whatsapp || ""} onChange={(e) => updateContact("whatsapp", e.target.value)} placeholder="+91…" /></label>
             <label className="crm-detail-field"><span>Email</span><input type="email" value={content.contact.email || ""} onChange={(e) => updateContact("email", e.target.value)} /></label>
             <label className="crm-detail-field site-content-full"><span>Full address</span><textarea rows={2} value={content.contact.address || ""} onChange={(e) => updateContact("address", e.target.value)} /></label>
-            <label className="crm-detail-field site-content-full"><span>Google Maps URL</span><input value={content.contact.mapUrl || ""} onChange={(e) => updateContact("mapUrl", e.target.value)} placeholder="https://maps.google.com/…" /></label>
+            <label className="crm-detail-field site-content-full"><span>Google Maps URL (exact location)</span><input value={content.contact.mapUrl || ""} onChange={(e) => updateContact("mapUrl", e.target.value)} placeholder="Paste the Google Maps Share or Embed link" /><small>For the most accurate map, open the exact pin in Google Maps, choose Share, and paste that link here. Use an Embed a map link if available.</small></label>
             <label className="crm-detail-field site-content-full"><span>Opening-hours note</span><input value={content.contact.hoursNote || ""} onChange={(e) => updateContact("hoursNote", e.target.value)} placeholder="Optional note shown with opening hours" /></label>
           </div>
           <div className="site-hours-editor">
@@ -201,8 +209,8 @@ export default function WebsiteContentManager() {
                   </>}
                 </label>)}
               </div>
-              {(active === "aboutGallery" || active === "slideshowImages") && <div className="site-content-fields">
-                <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
+              {(active === "aboutGallery" || active === "slideshowImages" || active === "services" || active === "healthPackages" || active === "detailedServices") && <div className="site-content-fields">
+                <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : active === "services" ? "services" : active === "healthPackages" ? "health-packages" : active === "detailedServices" ? "detailed-services" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
                 {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
               </div>}
             </article>)}

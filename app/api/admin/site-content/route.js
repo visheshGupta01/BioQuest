@@ -96,8 +96,12 @@ export async function PUT(request) {
   for (const key of SECTIONS) {
     if (!(key in content)) return fail(`Missing content section: ${key}.`);
     const value = content[key];
-    if (key === "contact" ? (!value || typeof value !== "object" || Array.isArray(value)) : !Array.isArray(value)) {
+    const expectsObject = key === "contact" || key === "healthPackageTable";
+    if (expectsObject ? (!value || typeof value !== "object" || Array.isArray(value)) : !Array.isArray(value)) {
       return fail(`Invalid data format for ${key}.`);
+    }
+    if (key === "healthPackageTable" && value.rows !== undefined && !Array.isArray(value.rows)) {
+      return fail("Invalid data format for healthPackageTable.rows.");
     }
   }
   try {

@@ -93,3 +93,7 @@
 .serviceCard.revealed:hover .photoWrap img{transform:scale(1.055)}
 
 .emptyState{max-width:760px;margin:28px auto;padding:34px 24px;border:1px solid #dce8f3;border-radius:16px;background:#f6faff;text-align:center}.emptyState h3{margin:0 0 8px;color:#00346b;font-size:22px}.emptyState p{margin:0 0 14px;color:#64788c;line-height:1.7}.emptyState a{display:inline-flex;gap:8px;color:#0054b8;font-weight:800}
+
+
+/* Keep service photos crisp without hover scaling */
+.serviceCard.revealed:hover .photoWrap img{transform:scale(1) !important}

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { getAdminSession } from "../../../../../lib/admin-auth";
+import connectToDatabase from "../../../../../lib/mongodb";
+import SiteContent from "../../../../../models/SiteContent";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,10 +39,19 @@ export async function POST(request) {
   try {
     const timestamp = Math.floor(Date.now() / 1000).toString();
     const requestedFolder = form.get("folder");
-    const folder = requestedFolder === "homepage-slideshow" ? "bioquest/homepage-slideshow" : "bioquest/about-lab";
-    const publicId = `${requestedFolder === "homepage-slideshow" ? "slide" : "lab"}-${randomUUID()}`;
+    const folderConfig = {
+      "homepage-slideshow": { folder: "bioquest/homepage-slideshow", prefix: "slide" },
+      "about-lab": { folder: "bioquest/about-lab", prefix: "lab" },
+      "services": { folder: "bioquest/services", prefix: "service" },
+      "health-packages": { folder: "bioquest/health-packages", prefix: "package" },
+      "detailed-services": { folder: "bioquest/detailed-services", prefix: "detail" },
+    };
+    const destination = folderConfig[requestedFolder] || folderConfig["about-lab"];
+    const { folder, prefix } = destination;
+    const publicId = `${prefix}-${randomUUID()}`;
     const signatureBase = `folder=${folder}&public_id=${publicId}&timestamp=${timestamp}`;
-    const signature = createHmac("sha1", apiSecret).update(signatureBase).digest("hex");
+    // Cloudinary signs the sorted parameter string followed by the API secret using SHA-1 (not HMAC-SHA1).
+    const signature = createHash("sha1").update(`${signatureBase}${apiSecret}`).digest("hex");
 
     const upload = new FormData();
     upload.append("file", new Blob([await file.arrayBuffer()], { type: file.type }), file.name || "lab-image");
@@ -61,8 +72,28 @@ export async function POST(request) {
       return fail(result?.error?.message || "Cloudinary could not upload this image.", 502);
     }
 
+    const collection = form.get("collection");
+    const itemIndex = Number(form.get("index"));
+    const imageCollections = new Set(["healthPackages", "slideshowImages", "aboutGallery", "services", "detailedServices"]);
+    if (!imageCollections.has(collection) || !Number.isInteger(itemIndex) || itemIndex < 0) {
+      return fail("Upload target is invalid. Refresh the admin editor and try again.");
+    }
+
+    // Persist the Cloudinary URL and Public ID immediately after upload.
+    await connectToDatabase();
+    const existing = await SiteContent.findOne({ key: "global" }).lean();
+    const items = Array.isArray(existing?.[collection]) ? [...existing[collection]] : [];
+    if (itemIndex >= items.length) return fail("The selected item no longer exists. Refresh the admin editor and try again.", 409);
+    items[itemIndex] = { ...items[itemIndex], image: result.secure_url, publicId: result.public_id };
+    await SiteContent.findOneAndUpdate(
+      { key: "global" },
+      { $set: { [collection]: items }, $setOnInsert: { key: "global" } },
+      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+    );
+
     return NextResponse.json({
       success: true,
+      saved: true,
       image: {
         secureUrl: result.secure_url,
         publicId: result.public_id,

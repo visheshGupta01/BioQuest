@@ -4,66 +4,37 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const slides = [
   {
-    id: "advanced-diagnostics",
-    image: "https://images.unsplash.com/photo-1758206523826-a65d4cf070aa?auto=format&fit=crop&fm=webp&w=2600&q=86",
-    alt: "Medical laboratory specialist looking through a microscope in a diagnostic laboratory",
-    position: "62% center",
-    label: "ADVANCED DIAGNOSTICS",
-    lineOne: "Precision in Every Test.",
-    lineTwo: "Confidence in Every Result.",
-    description: "Advanced diagnostic solutions designed to support informed healthcare decisions and better health.",
-    action: "Explore Our Services",
-    href: "/services",
-    credit: "Photo: Navy Medicine / Unsplash"
+    id: "modern-pathology-laboratory",
+    image: "https://images.pexels.com/photos/9574320/pexels-photo-9574320.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    alt: "Modern pathology laboratory with clinical sample testing equipment",
+    position: "72% center"
   },
   {
-    id: "preventive-healthcare",
-    image: "https://images.unsplash.com/photo-1758691461957-474a7686e388?auto=format&fit=crop&fm=webp&w=2600&q=86",
-    alt: "Doctor consulting with a patient in a bright modern medical office",
-    position: "64% center",
-    label: "PREVENTIVE HEALTHCARE",
-    lineOne: "Your Health.",
-    lineTwo: "Our Highest Priority.",
-    description: "Discover comprehensive health checkup packages designed to support early detection and preventive healthcare.",
-    action: "Explore Health Packages",
-    href: "/health-packages",
-    credit: "Photo: Vitaly Gariev / Unsplash"
+    id: "microscopic-examination",
+    image: "https://images.unsplash.com/photo-1639772823907-a716be4bdecc?auto=format&fit=crop&fm=webp&w=2600&q=88",
+    alt: "Laboratory technician examining a specimen through a microscope",
+    position: "72% center"
   },
   {
-    id: "laboratory-excellence",
-    image: "https://images.unsplash.com/photo-1760074032551-fef8992ca72d?auto=format&fit=crop&fm=webp&w=2600&q=86",
-    alt: "Laboratory specialists examining a blood sample in a test tube",
-    position: "66% center",
-    label: "LABORATORY EXCELLENCE",
-    lineOne: "Advanced Science.",
-    lineTwo: "Better Health Insights.",
-    description: "Explore laboratory services that combine scientific expertise and modern diagnostic technology.",
-    action: "Discover Our Services",
-    href: "/services",
-    credit: "Photo: Amari Shutters / Unsplash"
+    id: "blood-sample-testing",
+    image: "https://images.pexels.com/photos/3908179/pexels-photo-3908179.jpeg?auto=compress&cs=tinysrgb&w=2600",
+    alt: "Blood sample preparation in a professional diagnostic laboratory",
+    position: "72% center"
   },
   {
-    id: "home-sample-collection",
-    image: "https://images.pexels.com/videos/7659143/adult-beautiful-beauty-cancer-7659143.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1080&w=1920",
-    alt: "Nurse collecting a blood sample from a patient during a home visit",
-    position: "68% center",
-    label: "HOME SAMPLE COLLECTION",
-    lineOne: "Quality Healthcare.",
-    lineTwo: "At Your Doorstep.",
-    description: "Experience convenient home sample collection services designed around your comfort.",
-    action: "Book Home Collection",
-    href: "/#collection",
-    credit: "Photo: Thirdman / Pexels"
+    id: "advanced-diagnostic-technology",
+    image: "https://images.unsplash.com/photo-1578496479530-799fd6d0803a?auto=format&fit=crop&fm=webp&w=2600&q=88",
+    alt: "Advanced diagnostic laboratory equipment for clinical testing",
+    position: "72% center"
   }
 ];
 
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const touchStart = useRef(null);
+
   const go = useCallback((direction) => {
     setActive((current) => (current + direction + slides.length) % slides.length);
   }, []);
@@ -77,18 +48,18 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    if (paused || hovered || focused || reducedMotion) return;
+    if (paused || reducedMotion) return;
     const timer = window.setInterval(() => go(1), 5600);
     return () => window.clearInterval(timer);
-  }, [paused, hovered, focused, reducedMotion, go]);
+  }, [paused, reducedMotion, go]);
 
   useEffect(() => {
-    // Warm the next images before they are needed to keep crossfades seamless.
     slides.forEach((slide, index) => {
       if (index === 0) return;
       const image = new window.Image();
       image.decoding = "async";
       image.src = slide.image;
+      image.decode?.().catch(() => {});
     });
   }, []);
 
@@ -96,8 +67,7 @@ export default function Hero() {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       go(-1);
-    }
-    if (event.key === "ArrowRight") {
+    } else if (event.key === "ArrowRight") {
       event.preventDefault();
       go(1);
     }
@@ -114,20 +84,12 @@ export default function Hero() {
     touchStart.current = null;
   };
 
-  const slide = slides[active];
-
   return (
     <section
       className="hero hero-fullscreen hero-premium"
       id="home"
-      aria-label="BioQuest Path Labs highlights"
+      aria-label="BioQuest Path Labs"
       aria-roledescription="carousel"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-      }}
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -135,53 +97,62 @@ export default function Hero() {
     >
       <link rel="preload" as="image" href={slides[0].image} fetchPriority="high" />
       <div className="hero-background" aria-hidden="true">
-        {slides.map((item, index) => (
-          <div className={`hero-background-slide ${index === active ? "is-active" : "is-inactive"}`} key={item.id}>
+        {slides.map((slide, index) => (
+          <div
+            className={`hero-background-slide ${index === active ? "is-active" : "is-inactive"}`}
+            key={slide.id}
+          >
             <img
-              src={item.image}
+              src={slide.image}
               alt=""
-              className={`hero-background-image ${index === active ? "is-active" : ""}`}
-              style={{ objectPosition: item.position }}
+              className="hero-background-image"
+              style={{ objectPosition: slide.position }}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
               decoding="async"
             />
           </div>
         ))}
-        <div className="hero-background-overlay" />
       </div>
 
       <div className="hero-content-wrap">
-        <div className="hero-content" key={slide.id}>
+        <div className="hero-content">
           <div className="eyebrow hero-eyebrow">
-            <span className="hero-eyebrow-mark" />
-            {slide.label}
+            <span>TRUSTED DIAGNOSTICS · THOUGHTFUL CARE</span>
           </div>
+
           <h1 className="hero-premium-heading">
-            <span className="hero-heading-line hero-heading-line-one">{slide.lineOne}</span>
-            <span className="hero-heading-line hero-heading-line-two">{slide.lineTwo}</span>
+            <span className="hero-heading-line hero-heading-line-one">
+              Test Today <span className="hero-heading-dot">•</span>
+            </span>
+            <span className="hero-heading-line hero-heading-line-two">Healthier Tomorrow</span>
           </h1>
-          <p className="hero-premium-description">{slide.description}</p>
-          <div className="hero-tagline">TEST TODAY <span>•</span> HEALTHIER TOMORROW</div>
+
+          <p className="hero-premium-description">
+            Reliable answers for better health decisions. From routine checkups to advanced diagnostics, BioQuest brings clarity closer to you.
+          </p>
+
           <div className="buttons hero-premium-actions">
-            <a className="btn primary hero-premium-cta" href={slide.href}>
-              {slide.action} <span aria-hidden="true">→</span>
+            <a className="hero-action hero-action-book" href="/#book">
+              Book a Test <span aria-hidden="true">→</span>
+            </a>
+            <a className="hero-action hero-action-packages" href="/health-packages">
+              View Test Packages
             </a>
           </div>
         </div>
       </div>
 
       <div className="hero-premium-footer">
-        <div className="hero-premium-credit">{slide.credit}</div>
-        <div className="hero-fullscreen-dots" role="group" aria-label="Choose a hero slide">
-          {slides.map((item, index) => (
+        <div className="hero-fullscreen-dots" role="group" aria-label="Choose a hero background">
+          {slides.map((slide, index) => (
             <button
-              key={item.id}
+              key={slide.id}
               type="button"
               className={`hero-fullscreen-dot ${active === index ? "is-active" : ""}`}
               onClick={() => setActive(index)}
-              aria-label={`Show slide ${index + 1}: ${item.label}`}
-              aria-pressed={active === index}
+              aria-label={`Show background photograph ${index + 1} of ${slides.length}`}
+              aria-current={active === index ? "true" : undefined}
             />
           ))}
         </div>
@@ -197,7 +168,7 @@ export default function Hero() {
         </button>
       </div>
       <span className="sr-only" aria-live="off" aria-atomic="true">
-        Slide {active + 1} of {slides.length}: {slide.label}. {slide.lineOne} {slide.lineTwo}
+        Background photograph {active + 1} of {slides.length}
       </span>
     </section>
   );

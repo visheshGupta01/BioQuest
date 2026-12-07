@@ -4,6 +4,33 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./ContactPage.module.css";
 
+function getMapEmbedUrl(address, mapUrl) {
+  const fallback = address
+    ? `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`
+    : "";
+  if (!mapUrl) return fallback;
+
+  try {
+    const url = new URL(mapUrl);
+    const host = url.hostname.toLowerCase();
+    if (!host.includes("google.") && !host.includes("goo.gl")) return fallback;
+
+    if (url.pathname.includes("/maps/embed")) return url.toString();
+
+    const query = url.searchParams.get("q") || url.searchParams.get("query") || url.searchParams.get("destination");
+    if (query) return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+
+    const coordinates = url.href.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)
+      || url.href.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if (coordinates) {
+      const point = `${coordinates[1]},${coordinates[2]}`;
+      return `https://www.google.com/maps?q=${encodeURIComponent(point)}&output=embed`;
+    }
+  } catch {}
+
+  return fallback;
+}
+
 function formatOpeningHours(contact) {
   if (!contact) return "";
   const format = (hours) => !hours ? "" : hours.closed ? "Closed" : hours.open && hours.close ? `${hours.open}–${hours.close}` : "";
@@ -92,8 +119,8 @@ export default function ContactPage() {
   const phone = siteContact?.phone || "";
   const email = siteContact?.email || "";
   const address = siteContact?.address || "";
-  const mapQuery = address;
   const mapUrl = siteContact?.mapUrl || (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : "");
+  const mapEmbedUrl = getMapEmbedUrl(address, mapUrl);
   const whatsappNumber = String(siteContact?.whatsapp || phone).replace(/\D/g, "");
   const waUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello, I would like to enquire about your diagnostic services.")}` : "";
   const openingHours = formatOpeningHours(siteContact);
@@ -122,7 +149,7 @@ export default function ContactPage() {
       <div className={styles.wrap}>
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>FIND OUR LOCATION</span><h2>Visit <em>BioQuest Diagnostics.</em></h2><p>{address ? "Use the address and map below to find the laboratory." : "The laboratory location will appear here when configured."}</p></Reveal>
         <div className={styles.locationGrid}>
-          {mapQuery && <div className={styles.mapFrame}><iframe title="Map search for BioQuest Diagnostics" src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>}
+          {mapEmbedUrl && <div className={styles.mapFrame}><iframe title="Map search for BioQuest Diagnostics" src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>}
           <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Healthcare reception" loading="lazy" /><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p>{phone && <p><strong>Phone</strong><br /><a href={`tel:${phone}`}>{phone}</a></p>}<p><strong>Opening hours</strong><br />{openingHours || hoursNote}</p>{mapUrl && <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a>}</div>
         </div>
       </div>
