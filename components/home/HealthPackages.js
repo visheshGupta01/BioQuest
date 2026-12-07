@@ -67,7 +67,7 @@ function PackageCard({ item, index, revealed }) {
 export default function HealthPackages({ showMoreLink = true }) {
   const sectionRef = useRef(null);
   const [revealed, setRevealed] = useState(false);
-  const [managedPackages, setManagedPackages] = useState(null);
+  const [managedPackages, setManagedPackages] = useState([]);
 
   useEffect(() => {
     let active = true;
