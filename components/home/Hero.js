@@ -139,9 +139,6 @@ export default function Hero() {
             <a className="hero-action hero-action-packages" href="/health-packages">
               View Test Packages
             </a>
-            <a className="hero-action hero-action-report" href="/contact?request=report">
-              Download Report
-            </a>
           </div>
         </div>
       </div>
