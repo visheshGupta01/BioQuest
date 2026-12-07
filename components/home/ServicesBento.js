@@ -42,6 +42,10 @@ export default function ServicesBento() {
     return () => { active = false; };
   }, []);
   const visibleServices = managedServices || services;
+
+  // Do not render an empty homepage section when no services are featured/published.
+  if (visibleServices.length === 0) return null;
+
   return (
     <>
       <section className="services-bento-section" id="services">
