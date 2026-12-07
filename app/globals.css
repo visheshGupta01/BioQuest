@@ -3721,3 +3721,6 @@ section {
 @keyframes bq-spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) { .bq-loading-grid { grid-template-columns: 1fr; } .bq-loading-card:nth-child(n+3) { display:none; } }
 @media (prefers-reduced-motion: reduce) { .bq-skeleton::after,.bq-loading-spinner { animation: none; } }
+
+.health-packages-empty { margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--pale); color: var(--muted); text-align: center; }
+.health-packages-empty a { display: inline-flex; margin-top: 10px; color: var(--navy); font-weight: 800; }
