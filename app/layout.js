@@ -4,10 +4,7 @@ import WhatsAppFloat from '../components/layout/WhatsAppFloat';
 
 export const metadata = {
   applicationName: "BioQuest Diagnostics",
-  title: {
-    default: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
-    template: "%s | BioQuest Diagnostics",
-  },
+  title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
   description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Diagnostics.",
   icons: {
     icon: [
