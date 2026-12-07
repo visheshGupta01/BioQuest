@@ -3671,3 +3671,21 @@ section {
     display: none;
   }
 }
+
+
+/* Health package comparison table editor */
+.site-package-table-editor {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid #dce7f1;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+.site-package-table-editor > .cms-panel-heading { margin-bottom: 18px; }
+.site-package-table-editor .site-content-item { margin-top: 14px; }
+.site-package-table-rows { display: grid; gap: 12px; }
+.site-package-table-editor .site-content-fields { margin-top: 12px; }
+.site-package-table-editor .site-content-add { margin-top: 16px; }
+@media (max-width: 640px) {
+  .site-package-table-editor { padding: 15px; }
+}
