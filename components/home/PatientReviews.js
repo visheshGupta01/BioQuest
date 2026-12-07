@@ -4,15 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  */
-const SAMPLE_REVIEWS = [
-  { id: "sample-01", name: "Sample Patient 01", text: "The staff were welcoming and guided me through the entire process. The experience felt smooth and well organised.", rating: 5, demo: true },
-  { id: "sample-02", name: "Sample Patient 02", text: "Booking the test was straightforward, and I appreciated the clear instructions and professional service.", rating: 5, demo: true },
-  { id: "sample-03", name: "Sample Patient 03", text: "A clean and comfortable centre with a helpful team. Everything was explained clearly from start to finish.", rating: 5, demo: true },
-  { id: "sample-04", name: "Sample Patient 04", text: "The process was efficient and the staff were courteous. I had a reassuring experience during my visit.", rating: 5, demo: true },
-  { id: "sample-05", name: "Sample Patient 05", text: "The team was attentive and made the diagnostic process easy to understand. Thank you for the care.", rating: 5, demo: true },
-  { id: "sample-06", name: "Sample Patient 06", text: "Well managed service, friendly assistance and a smooth visit. I felt looked after throughout.", rating: 5, demo: true },
-];
-
 function GoogleReviewsMark() {
   return (
     <svg viewBox="0 0 48 48" role="img" aria-label="Google review" focusable="false">
@@ -33,7 +24,7 @@ function ReviewCard({ review }) {
       <div className="patient-review-top">
         <div className="patient-review-person">
           <strong>{name}</strong>
-          {review.demo ? <span className="patient-review-demo">Demo content</span> : review.verified && <span className="patient-review-verified"><span aria-hidden="true">✓</span> Verified patient</span>}
+          {review.verified && <span className="patient-review-verified"><span aria-hidden="true">✓</span> Verified patient</span>}
         </div>
         {review.source === "google" && <span className="patient-review-google"><GoogleReviewsMark /></span>}
       </div>
@@ -49,7 +40,19 @@ function ReviewCard({ review }) {
 export default function PatientReviews() {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
-  const reviews = SAMPLE_REVIEWS;
+  const [managedReviews, setManagedReviews] = useState(null);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && data.configured && Array.isArray(data.content?.reviews)) {
+        const approved = data.content.reviews.filter((item) => item.approved === true).map((item, index) => ({ ...item, id: item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
+        setManagedReviews(approved);
+      }
+    }).catch(() => {}).finally(() => { if (active) setReviewsLoading(false); });
+    return () => { active = false; };
+  }, []);
+  const reviews = managedReviews || [];
   const [duration, setDuration] = useState(48);
 
   useEffect(() => {
@@ -78,26 +81,28 @@ export default function PatientReviews() {
           <p>Your trust inspires us to deliver accurate diagnostics and exceptional care.</p>
         </header>
 
-        {hasReviews ? (
+        {reviewsLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading patient reviews">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : hasReviews ? (
           <div className="patient-reviews-viewport" aria-label="Patient testimonials">
-            <div className="patient-reviews-track" style={{ "--review-marquee-duration": `${duration}s` }}>
+            <div className={`patient-reviews-track${reviews.length === 1 ? " patient-reviews-track--single" : ""}`} style={{ "--review-marquee-duration": `${duration}s` }}>
               <div className="patient-reviews-group" ref={groupRef}>
                 {reviews.map((review, index) => (
                   <ReviewCard key={review.id || `review-${index}`} review={review} />
                 ))}
               </div>
-              <div className="patient-reviews-group" aria-hidden="true">
-                {reviews.map((review, index) => (
-                  <ReviewCard key={`duplicate-${review.id || index}`} review={review} />
-                ))}
-              </div>
+              {reviews.length > 1 && (
+                <div className="patient-reviews-group" aria-hidden="true">
+                  {reviews.map((review, index) => (
+                    <ReviewCard key={`duplicate-${review.id || index}`} review={review} />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ) : (
           <div className="patient-reviews-empty" role="status">
             <span className="patient-reviews-empty-mark" aria-hidden="true">“</span>
-            <p>"Patient stories will appear here soon."</p>
-            <span>Sample testimonials are displayed for layout preview.</span>
+            <p>No approved patient reviews are published yet.</p>
+            <span>Approved reviews added in the admin dashboard will appear here.</span>
           </div>
         )}
       </div>

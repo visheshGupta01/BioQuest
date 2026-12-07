@@ -1,3 +1,5 @@
+
+
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/home/Hero";
 import HeroSlideshow from "../components/home/HeroSlideshow";
@@ -9,6 +11,11 @@ import HomeCollection from "../components/home/HomeCollection";
 import BookingSection from "../components/home/BookingSection";
 import PatientReviews from "../components/home/PatientReviews";
 import Footer from "../components/layout/Footer";
+
+export const metadata = {
+  title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
+  description: "Explore BioQuest Diagnostics laboratory services, preventive health packages, home sample collection information and appointment enquiries.",
+};
 
 export default function Home() {
   return (

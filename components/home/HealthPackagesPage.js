@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./HealthPackagesPage.module.css";
 
-const packages = [
+const DEFAULT_PACKAGES = [
   {
     number: "01",
     name: "Essential Health Checkup",
@@ -12,8 +12,8 @@ const packages = [
     tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"],
     benefits: "Provides an overview of blood health, blood sugar, cholesterol and urinary health.",
     suitable: "Adults looking for routine preventive health screening.",
-    image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85",
-    imageAlt: "Healthcare professional preparing a blood sample collection",
+    image: "https://images.unsplash.com/photo-1778864874378-c3aa56a744c5?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "Medical professional drawing a blood sample from a patient",
   },
   {
     number: "02",
@@ -22,8 +22,8 @@ const packages = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test (LFT)", "Kidney Function Test (KFT)", "Thyroid Profile", "Lipid Profile", "Fasting Blood Sugar", "HbA1c", "Urine Routine Examination"],
     benefits: "Helps assess liver, kidney, thyroid and metabolic health.",
     suitable: "Adults seeking a broader preventive health assessment.",
-    image: "https://images.unsplash.com/photo-1581093458791-9d42e3c3e9d3?auto=format&fit=crop&w=1100&q=85",
-    imageAlt: "Modern diagnostic laboratory equipment",
+    image: "https://images.unsplash.com/photo-1758691461957-474a7686e388?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "Doctor discussing preventive health findings with a patient",
   },
   {
     number: "03",
@@ -32,7 +32,7 @@ const packages = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Vitamin D", "Vitamin B12", "HbA1c", "Lipid Profile", "Serum Calcium", "Iron Profile"],
     benefits: "Helps identify nutritional deficiencies and assess metabolic and organ health.",
     suitable: "Individuals experiencing fatigue, nutritional concerns or seeking advanced wellness screening.",
-    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1579154341184-22069e4614d2?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Advanced laboratory testing equipment and sample tubes",
   },
   {
@@ -42,7 +42,7 @@ const packages = [
     tests: ["Fasting Blood Sugar", "Postprandial Blood Sugar", "HbA1c", "Lipid Profile", "Kidney Function Test", "Urine Albumin-to-Creatinine Ratio"],
     benefits: "Supports blood glucose monitoring and assessment of diabetes-related kidney and cardiovascular risk factors.",
     suitable: "Individuals with diabetes, prediabetes or relevant risk factors.",
-    image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1100&q=85",
+    image: "https://images.unsplash.com/photo-1684156486280-ff59f07fc5bb?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Blood glucose testing equipment in a clinical setting",
   },
   {
@@ -52,8 +52,8 @@ const packages = [
     tests: ["Total Cholesterol", "HDL Cholesterol", "LDL Cholesterol", "Triglycerides", "Fasting Blood Sugar", "HbA1c", "Kidney Function Test"],
     benefits: "Helps evaluate cholesterol levels and metabolic risk factors associated with cardiovascular disease.",
     suitable: "Individuals with high cholesterol, diabetes or a family history of heart disease.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
-    imageAlt: "Cardiology consultation in a professional healthcare environment",
+    image: "https://images.unsplash.com/photo-1707136241555-6e2fe9d13fd0?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "Stethoscope and heart-shaped medical symbols representing cardiovascular health",
   },
   {
     number: "06",
@@ -62,8 +62,8 @@ const packages = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Lipid Profile", "HbA1c", "Vitamin D", "Vitamin B12", "Serum Calcium", "Urine Routine Examination"],
     benefits: "Helps assess nutritional status, metabolic health and major organ functions.",
     suitable: "Senior citizens seeking preventive healthcare and regular health monitoring.",
-    image: "https://images.unsplash.com/photo-1576765608866-5b51046452b3?auto=format&fit=crop&w=1100&q=85",
-    imageAlt: "Older couple speaking with a healthcare professional",
+    image: "https://images.unsplash.com/photo-1758691462858-f1286e5daf40?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "Female doctor consulting an elderly patient in a clinic",
   }
 ];
 
@@ -76,7 +76,13 @@ const faqs = [
   { q: "How often should I get a health checkup?", a: "The appropriate frequency depends on your age, medical history, risk factors and clinician advice. Your healthcare professional can recommend a suitable screening schedule." }
 ];
 
-function BookingModal({ selected, onClose }) {
+function resolvePackageAsset(name) {
+  const value = String(name || "").toLowerCase();
+  const keyword = value.includes("diabet") ? "diabetes" : value.includes("heart") || value.includes("cardiac") ? "heart" : value.includes("senior") || value.includes("citizen") ? "senior" : value.includes("full body") || value.includes("comprehensive") ? "full body" : value.includes("advanced") || value.includes("wellness") ? "advanced" : value.includes("essential") ? "essential" : "";
+  return keyword ? DEFAULT_PACKAGES.find((item) => item.name.toLowerCase().includes(keyword)) || null : null;
+}
+
+function BookingModal({ selected, onClose, whatsappNumber }) {
   const [form, setForm] = useState({ name: "", age: "", phone: "", email: "", date: "", time: "", notes: "" });
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
@@ -93,6 +99,7 @@ function BookingModal({ selected, onClose }) {
       setError("Please enter a valid mobile number.");
       return;
     }
+    if (!whatsappNumber) { setError("WhatsApp contact is not configured. Please use the Contact page."); return; }
     const message = [
       "Hello BioQuest Diagnostics, I would like to request an appointment.",
       `Package: ${selected.name}`,
@@ -105,7 +112,7 @@ function BookingModal({ selected, onClose }) {
       form.notes ? `Additional requirements: ${form.notes}` : ""
     ].filter(Boolean).join("\n");
     setError("");
-    setWhatsappUrl(`https://wa.me/918420072725?text=${encodeURIComponent(message)}`);
+    setWhatsappUrl(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
     setSent(true);
   };
 
@@ -128,7 +135,7 @@ function BookingModal({ selected, onClose }) {
             <span className={styles.successMark}>↗</span>
             <h3>Your request is ready to send</h3>
             <p>Your appointment details are ready. Open WhatsApp and send the prepared message so the BioQuest team can review and confirm your request. This is not a confirmed appointment yet.</p>
-            <a className={styles.primaryButton} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp <span>↗</span></a>
+            {whatsappUrl && <a className={styles.primaryButton} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp <span>↗</span></a>}
             <button type="button" className={styles.expandButton} onClick={onClose}>Close this window</button>
           </div>
         ) : (
@@ -183,7 +190,7 @@ function PackageCard({ item, index, onBook }) {
   return (
     <article ref={cardRef} className={`${styles.packageCard} ${index % 2 ? styles.reverse : ""} ${visible ? styles.revealed : ""}`} onPointerMove={pointerMove} onPointerLeave={() => setTilt({ x: 0, y: 0 })} style={{ "--tilt-x": `${tilt.x}deg`, "--tilt-y": `${tilt.y}deg` }}>
       <div className={styles.packageImage}>
-        <img src={item.image} alt={item.imageAlt} loading={index === 0 ? "eager" : "lazy"} />
+        <img src={item.image} alt={item.imageAlt} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" />
         <span className={styles.imageNumber}>BIOQUEST · {item.number}</span>
       </div>
       <div className={styles.packageInfo}>
@@ -196,16 +203,16 @@ function PackageCard({ item, index, onBook }) {
         </div>
         <div className={styles.testSummary}>
           <span>{item.tests.length} listed tests</span>
-          <span className={styles.priceNote}>Pricing: Contact BioQuest</span>
-        </div>
-        <div className={styles.packageActions}>
-          <button className={styles.primaryButton} type="button" onClick={() => onBook(item)}>Book Package <span>→</span></button>
-          <button className={styles.expandButton} type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Hide test details" : "View test details"} <span>{expanded ? "−" : "+"}</span></button>
+          <span className={styles.priceNote}>{item.price ? `Price: ${item.price}` : "Pricing: Contact BioQuest"}</span>
         </div>
         <div className={`${styles.testDetails} ${expanded ? styles.testDetailsOpen : ""}`} aria-hidden={!expanded}>
           <h3>Included tests</h3>
           <ul>{item.tests.map((test) => <li key={test}><span>✓</span>{test}</li>)}</ul>
           <p className={styles.includedServices}><strong>Service arrangements:</strong> Please confirm collection options, processing and report delivery with BioQuest.</p>
+        </div>
+        <div className={styles.packageActions}>
+          <button className={styles.primaryButton} type="button" onClick={() => onBook(item)}>Book Package <span>→</span></button>
+          <button className={styles.expandButton} type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? "Hide test details" : "View test details"} <span>{expanded ? "−" : "+"}</span></button>
         </div>
       </div>
     </article>
@@ -213,10 +220,54 @@ function PackageCard({ item, index, onBook }) {
 }
 
 export default function HealthPackagesPage() {
+  const [packages, setPackages] = useState([]);
+  const [contentLoading, setContentLoading] = useState(true);
+  const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] });
+  const [whatsappNumber, setWhatsappNumber] = useState("");
   const [selected, setSelected] = useState(null);
+  const promiseRef = useRef(null);
+  const [promiseVisible, setPromiseVisible] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && data.content?.healthPackageTable) setComparisonTable(data.content.healthPackageTable);
+      if (active && data.success && data.configured && data.content?.contact) {
+        const contactNumber = data.content.contact.whatsapp || data.content.contact.phone;
+        if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\D/g, ""));
+      }
+      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
+        const published = data.content.healthPackages.filter((item) => item.visible !== false);
+        setPackages(published.map((item, index) => {
+          const packageAsset = resolvePackageAsset(item.name);
+          return {
+            number: String(index + 1).padStart(2, "0"),
+            name: item.name || "Health Package",
+            description: item.description || item.note || "",
+            tests: Array.isArray(item.tests) ? item.tests : [],
+            benefits: item.benefits || "Please contact BioQuest for package details.",
+            suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
+            price: item.price || "",
+            image: item.image || packageAsset?.image || "",
+            imageAlt: item.imageAlt || packageAsset?.imageAlt || item.name || "Health package"
+          };
+        }));
+      }
+    }).catch(() => {}).finally(() => { if (active) setContentLoading(false); });
+    return () => { active = false; };
+  }, []);
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, []);
+  useEffect(() => {
+    const node = promiseRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { setPromiseVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setPromiseVisible(true); observer.disconnect(); }
+    }, { threshold: 0.16 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const openBooking = (item) => setSelected(item);
 
   return (
@@ -226,30 +277,31 @@ export default function HealthPackagesPage() {
         <div className={styles.heroShade} />
         <div className={styles.heroInner}>
           <div className={styles.breadcrumb}><Link href="/">Home</Link><span>/</span><span>Health Packages</span></div>
-          <span className={styles.eyebrow}>PREVENTIVE HEALTHCARE · BIOQUEST DIAGNOSTICS</span>
-          <h1>Your Health,<br /><em>Our Priority</em></h1>
-          <p>Discover comprehensive health checkup packages designed to support early detection, preventive healthcare and overall wellness.</p>
+          <span className={styles.eyebrow}>PREVENTIVE HEALTHCARE • BIOQUEST</span>
+          <h1><span>Better Health Begins</span><br /><em>With Better Insights.</em></h1>
+          <p>Discover thoughtfully designed health checkup packages that support early detection, preventive healthcare and long-term wellness for you and your family.</p>
           <div className={styles.tagline}>TEST TODAY <i>•</i> HEALTHIER TOMORROW</div>
-          <a className={styles.heroButton} href="#all-packages">Explore Packages <span>↓</span></a>
+          <a className={styles.heroButton} href="#all-packages">Explore Health Packages <span>↓</span></a>
         </div>
         <div className={styles.heroFoot}>CARE THAT STARTS WITH KNOWING</div>
       </section>
 
       <section className={styles.intro} id="all-packages">
         <span className={styles.eyebrow}>A CLEARER PICTURE OF YOUR HEALTH</span>
-        <h2>Find the checkup that fits your needs.</h2>
-        <p>Six thoughtfully arranged screening options. Review the tests, understand what each package covers and contact our team before booking.</p>
+        <h2>Choose a clearer path to better health.</h2>
+        <p>Explore the available BioQuest screening packages, review the listed tests and speak with our team about the option that best fits your needs.</p>
       </section>
 
-      <section className={styles.packageList} aria-label="Available health checkup packages">
-        {packages.map((item, index) => <PackageCard key={item.number} item={item} index={index} onBook={openBooking} />)}
+      <section className={styles.packageList} aria-label="Available health checkup packages" aria-busy={contentLoading}>
+        {contentLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : packages.length ? packages.map((item, index) => <PackageCard key={item.number} item={item} index={index} onBook={openBooking} />) : <div className={styles.emptyPackages} role="status"><h2>Health packages are being updated.</h2><p>Please contact our team for current package details and availability.</p><Link href="/contact">Contact BioQuest <span>→</span></Link></div>}
       </section>
 
-      <section className={styles.compareSection}>
+      {!contentLoading && packages.length > 0 && (
+      <section className={styles.compareSection} aria-busy={contentLoading}>
         <div className={styles.sectionHeading}>
           <span className={styles.eyebrow}>AT A GLANCE</span>
-          <h2>Compare Our Health Packages</h2>
-          <p>Compare the included screening tests before choosing a package.</p>
+          <h2>{comparisonTable.title || "Compare Our Health Packages"}</h2>
+          <p>{comparisonTable.description || "Compare the included screening tests before choosing a package."}</p>
         </div>
         <div className={styles.compareWrap}>
           <table className={styles.compareTable}>
@@ -258,14 +310,16 @@ export default function HealthPackagesPage() {
               {[...new Set(packages.flatMap((item) => item.tests))].map((test) => (
                 <tr key={test}><th scope="row">{test}</th>{packages.map((item) => <td key={item.number}>{item.tests.includes(test) ? <span className={styles.checkMark} aria-label="Included">✓</span> : <span className={styles.notIncluded}>—</span>}</td>)}</tr>
               ))}
+              {(comparisonTable.rows || []).filter((row) => row.label?.trim()).map((row, rowIndex) => <tr key={`custom-comparison-${rowIndex}`}><th scope="row">{row.label}</th>{packages.map((item) => <td key={item.number}>{row.values?.[item.name] || "—"}</td>)}</tr>)}
               <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Confirm with BioQuest</td>)}</tr>
-              <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>Contact for pricing</td>)}</tr>
+              <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price || "Contact for pricing"}</td>)}</tr>
               <tr><th scope="row">Next step</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>Book</button></td>)}</tr>
             </tbody>
           </table>
         </div>
-        <p className={styles.compareNote}>Package contents and service arrangements should be reconfirmed with BioQuest before your visit. Prices have not been provided and are therefore not displayed.</p>
+        <p className={styles.compareNote}>{comparisonTable.note || "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit."}</p>
       </section>
+      )}
 
       <section className={styles.faqSection}>
         <div className={styles.faqIntro}><span className={styles.eyebrow}>GOOD TO KNOW</span><h2>Frequently Asked Questions</h2><p>Helpful information before arranging your health checkup.</p></div>
@@ -277,14 +331,32 @@ export default function HealthPackagesPage() {
         </div>
       </section>
 
+      <section ref={promiseRef} className={`${styles.healthPromise} ${promiseVisible ? styles.promiseVisible : ""}`}>
+        <div className={styles.promiseCopy}>
+          <span className={styles.eyebrow}>PREVENTION STARTS WITH A CONVERSATION</span>
+          <h2>Invest in Your Health Today.</h2>
+          <p>Taking a proactive approach to your health starts with understanding your body. Explore preventive health checkups designed to support informed healthcare decisions at every stage of life.</p>
+          <ul>
+            <li><span>✓</span>Comprehensive Health Screening</li>
+            <li><span>✓</span>Quality-Focused Laboratory Testing</li>
+            <li><span>✓</span>Patient-Centred Healthcare</li>
+            <li><span>✓</span>Convenient Booking Assistance</li>
+          </ul>
+        </div>
+        <div className={styles.promiseImage}>
+          <img src="https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?auto=format&fit=crop&w=1400&q=85" alt="Doctor consulting a patient in a modern medical office" loading="lazy" decoding="async" />
+          <span>CARE THAT STARTS WITH KNOWING</span>
+        </div>
+      </section>
+
       <section className={styles.cta}>
         <div className={styles.ctaPattern} />
-        <span className={styles.eyebrow}>YOUR WELLNESS JOURNEY STARTS HERE</span>
-        <h2>Take the First Step Towards a Healthier Tomorrow</h2>
-        <p>Discover the right health checkup package for your healthcare needs.</p>
-        <div className={styles.ctaActions}><button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Checkup <span>→</span></button><Link href="/#footer-contact" className={styles.ctaSecondary}>Contact Our Team</Link></div>
+        <span className={styles.eyebrow}>BIOQUEST DIAGNOSTICS</span>
+        <h2>Your Health. Your Future. Our Priority.</h2>
+        <p>Choose a health checkup package suited to your healthcare needs and take the next step towards better wellness.</p>
+        <div className={styles.ctaActions}>{packages.length > 0 ? <button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Package <span>→</span></button> : <Link href="/contact" className={styles.ctaPrimary}>Book Your Health Package <span>→</span></Link>}<Link href="/contact" className={styles.ctaSecondary}>Contact Us</Link></div>
       </section>
-      {selected && <BookingModal selected={selected} onClose={() => setSelected(null)} />}
+      {selected && <BookingModal selected={selected} onClose={() => setSelected(null)} whatsappNumber={whatsappNumber} />}
     </div>
   );
 }

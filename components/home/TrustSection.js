@@ -2,12 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const stats = [
-  { value: 12000, suffix: "+", label: "Tests completed" },
-  { value: 100, suffix: "%", label: "Accuracy rate" },
-  { value: 25, suffix: "+", label: "Test categories" },
-  { value: 24, suffix: "/7", label: "Care support" },
-];
+
 
 function AnimatedStat({ value, suffix, label, active, reducedMotion }) {
   const [count, setCount] = useState(0);
@@ -48,11 +43,25 @@ export default function TrustSection() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [managedStats, setManagedStats] = useState([]);
+  const [statsLoading, setStatsLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
+      if (active && data.success && data.configured && Array.isArray(data.content?.trustStats)) {
+        const published = data.content.trustStats.filter((item) => item.visible !== false && item.value !== "" && item.label);
+        setManagedStats(published.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ ...item, value: Number(item.value) || 0, suffix: item.suffix || "" })));
+      }
+    }).catch(() => {}).finally(() => { if (active) setStatsLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(reduce.matches);
     const node = sectionRef.current;
+    // CMS metrics arrive asynchronously. Re-run this effect after they render,
+    // otherwise the ref is still null on the first mount and the counter stays at 0.
     if (!node) return;
     if (reduce.matches || !("IntersectionObserver" in window)) {
       setVisible(true);
@@ -69,16 +78,19 @@ export default function TrustSection() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [managedStats.length]);
+
+  if (statsLoading) return <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading BioQuest statistics…</div>;
+  if (!managedStats.length) return null;
 
   return (
     <section
       ref={sectionRef}
-      className={`stats-section ${visible ? "is-visible" : ""}`}
+      className={`stats-section stats-count-${managedStats.length} ${visible ? "is-visible" : ""}`}
       aria-label="BioQuest at a glance"
     >
       <div className="stats-bar">
-        {stats.map((stat) => (
+        {managedStats.map((stat) => (
           <AnimatedStat
             key={stat.label}
             {...stat}
@@ -87,10 +99,6 @@ export default function TrustSection() {
           />
         ))}
       </div>
-      <p className="stats-demo-note">
-        Illustrative demo figures — replace with verified BioQuest data before
-        publishing.
-      </p>
     </section>
   );
 }

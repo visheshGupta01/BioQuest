@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 const services = [
   {
     id: "pathology",
@@ -26,9 +30,30 @@ const services = [
 ];
 
 export default function ServicesBento() {
+  const sectionRef = useRef(null);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || hasEntered) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setHasEntered(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setHasEntered(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasEntered]);
+  const visibleServices = services;
+
   return (
     <>
-      <section className="services-bento-section" id="services">
+      <section ref={sectionRef} className={`services-bento-section${hasEntered ? " is-visible" : ""}`} id="services">
         <div className="container">
           <div className="services-bento-heading">
             <div>
@@ -40,11 +65,11 @@ export default function ServicesBento() {
             </a>
           </div>
           <div className="services-bento-grid">
-            {services.map((service) => (
+            {visibleServices.map((service, index) => (
               <a
                 key={service.id}
                 href={`#${service.id}-details`}
-                className={service.className}
+                className={`${service.className} service-bento-card--${index === 0 ? "left" : index === 1 ? "top" : "bottom"}`}
                 style={{ "--service-image": `url("${service.image}")` }}
                 aria-label={`Read about ${service.name}`}
               >

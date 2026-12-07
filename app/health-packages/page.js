@@ -4,7 +4,7 @@ import Footer from "../../components/layout/Footer";
 
 export const metadata = {
   title: "Health Packages | BioQuest Diagnostics",
-  description: "Explore six preventive health checkup packages from BioQuest Diagnostics, compare included tests and request an appointment.",
+  description: "Explore preventive health checkup packages from BioQuest Diagnostics, compare included tests and request an appointment.",
 };
 
 export default function HealthPackagesRoute() {

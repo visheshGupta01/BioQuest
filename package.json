@@ -2,6 +2,18 @@
   "name": "bioquest-nextjs",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"dev":"next dev","build":"next build","start":"next start"},
-  "dependencies": {"next":"^16.0.0","react":"^19.0.0","react-dom":"^19.0.0"}
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@better-auth/mongo-adapter": "^1.7.29",
+    "better-auth": "^1.7.29",
+    "mongodb": "^6.21.0",
+    "mongoose": "^9.1.1"
+  }
 }
