@@ -6,6 +6,18 @@ import styles from "./ServicesDetailed.module.css";
 
 
 
+function getOptimizedServiceImage(url) {
+  if (!url || typeof url !== "string") return url;
+  try {
+    const parsed = new URL(url);
+    if (!parsed.hostname.endsWith("cloudinary.com") || !parsed.pathname.includes("/upload/")) return url;
+    parsed.pathname = parsed.pathname.replace("/upload/", "/upload/f_auto,q_auto:best,dpr_auto/");
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 export default function ServicesDetailed() {
   const [activeService, setActiveService] = useState("");
   const [services, setServices] = useState([]);
@@ -83,7 +95,7 @@ export default function ServicesDetailed() {
           {services.map((service, index) => (
             <article className={`${styles.serviceCard} ${index % 2 === 0 ? styles.fromLeft : styles.fromRight} ${revealed[service.id] ? styles.revealed : ""}`} id={service.id} key={service.id}>
               <div className={styles.photoWrap}>
-                {service.image ? <img src={service.image} alt={service.alt || `${service.name} laboratory service`} loading={index === 0 ? "eager" : "lazy"} /> : <div className={styles.imagePending}><span> BIOQUEST DIAGNOSTICS </span><strong>{service.name}</strong></div>}
+                {service.image ? <img src={getOptimizedServiceImage(service.image)} alt={service.alt || `${service.name} laboratory service`} loading={index === 0 ? "eager" : "lazy"} /> : <div className={styles.imagePending}><span> BIOQUEST DIAGNOSTICS </span><strong>{service.name}</strong></div>}
                 <span className={styles.photoNumber}>{String(index + 1).padStart(2, "0")} <i>/ {services.length}</i></span>
               </div>
               <div className={styles.content}>
