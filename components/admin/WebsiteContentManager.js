@@ -28,7 +28,7 @@ const itemFields = {
   ],
   reviews: [
     ["name", "Display name", "text", true], ["rating", "Rating (1–5)", "number"], ["date", "Review date", "date"],
-    ["text", "Review text", "textarea", true], ["approved", "Approved for public display", "checkbox"], ["featured", "Featured review", "checkbox"]
+    ["text", "Review text", "textarea", true], ["approved", "Approved for public display", "checkbox"]
   ],
   trustStats: [
     ["value", "Value (number)", "number", true], ["suffix", "Suffix (e.g. + or %)", "text"], ["label", "Label", "text", true],
@@ -53,7 +53,7 @@ function normalizeContact(contact = {}) {
 function newItem(key) {
   if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
   if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
-  if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
+  if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: true };
@@ -74,7 +74,7 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
+        if (alive) setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) });
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
@@ -115,7 +115,7 @@ export default function WebsiteContentManager() {
   async function saveAll() {
     setSaving(true); setError(""); setNotice("");
     try {
-      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: (content.services || []).map(({ featured, ...service }) => service) } }) });
+      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: (content.services || []).map(({ featured, ...service }) => service), reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
       setContent({ ...emptyContent, ...result.content, services: (result.content.services || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
