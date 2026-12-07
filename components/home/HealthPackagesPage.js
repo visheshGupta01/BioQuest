@@ -12,8 +12,8 @@ const DEFAULT_PACKAGES = [
     tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"],
     benefits: "Provides an overview of blood health, blood sugar, cholesterol and urinary health.",
     suitable: "Adults looking for routine preventive health screening.",
-    image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85",
-    imageAlt: "Healthcare professional preparing a blood sample collection",
+    image: "https://images.unsplash.com/photo-1778864874378-c3aa56a744c5?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "Medical professional drawing a blood sample from a patient",
   },
   {
     number: "02",
@@ -62,8 +62,8 @@ const DEFAULT_PACKAGES = [
     tests: ["Complete Blood Count (CBC)", "Liver Function Test", "Kidney Function Test", "Thyroid Profile", "Lipid Profile", "HbA1c", "Vitamin D", "Vitamin B12", "Serum Calcium", "Urine Routine Examination"],
     benefits: "Helps assess nutritional status, metabolic health and major organ functions.",
     suitable: "Senior citizens seeking preventive healthcare and regular health monitoring.",
-    image: "https://images.unsplash.com/photo-1576765608866-5b51046452b3?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Older couple speaking with a healthcare professional",
+    image: "https://images.unsplash.com/photo-1758691462858-f1286e5daf40?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "Female doctor consulting an elderly patient in a clinic",
   }
 ];
 
