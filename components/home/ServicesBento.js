@@ -35,7 +35,7 @@ export default function ServicesBento() {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (active && data.success && data.configured && Array.isArray(data.content?.services)) {
-        const published = data.content.services.filter((item) => item.visible !== false);
+        const published = data.content.services.filter((item) => item.visible !== false && item.featured === true);
         setManagedServices(published.map((item, index) => ({ id: item.id || `service-${index}`, name: item.name || "Service", description: item.description || "", image: item.image || "", className: index === 0 ? "service-bento-card pathology-card" : index === 1 ? "service-bento-card histopathology-card" : "service-bento-card molecular-card" })));
       }
     }).catch(() => {});
