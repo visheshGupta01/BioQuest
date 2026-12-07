@@ -4403,3 +4403,10 @@ section {
 .hero-premium .hero-heading-dot {
   color: #ffffff !important;
 }
+
+
+/* Add a subtle soft-focus effect to the homepage hero photography. */
+.hero-premium .hero-background-image {
+  filter: blur(2px) !important;
+  transform: scale(1.025);
+}
