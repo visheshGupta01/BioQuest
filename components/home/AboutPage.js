@@ -53,7 +53,6 @@ function Reveal({ children, className = "" }) {
 export default function AboutPage() {
   const [activeImage, setActiveImage] = useState(-1);
   const [labGallery, setLabGallery] = useState(gallery);
-  const [hasManagedGallery, setHasManagedGallery] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -62,7 +61,7 @@ export default function AboutPage() {
       .then((result) => {
         if (!alive || !result.success) return;
         const images = (result.content?.aboutGallery || []).filter((item) => item?.image && item?.title);
-        if (images.length) { setLabGallery(images); setHasManagedGallery(true); }
+        if (images.length) setLabGallery(images);
       })
       .catch(() => {});
     return () => { alive = false; };
@@ -83,7 +82,7 @@ export default function AboutPage() {
     <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroImage} />
-        <div className={styles.heroShade} /><span className={styles.heroPhotoNote}>Illustrative stock photography</span>
+        <div className={styles.heroShade} />
         <div className={styles.wrap}>
           <span className={styles.eyebrow}>ABOUT BIOQUEST DIAGNOSTICS</span>
           <h1>Precision in Diagnostics.<br /><em>Excellence in Healthcare.</em></h1>
@@ -96,8 +95,8 @@ export default function AboutPage() {
         <div className={styles.wrap}>
           <Reveal className={styles.introGrid}>
             <div className={styles.introVisual}>
-              <img src={photo("photo-1584982751601-97dcc096659c")} alt="Illustrative photograph of a modern clinical laboratory" />
-              <span className={styles.photoNote}>Illustrative laboratory photography</span>
+              <img src={photo("photo-1584982751601-97dcc096659c")} alt="Clinical laboratory environment" />
+              
               <span className={styles.cornerMark} />
             </div>
             <div className={styles.introCopy}>
@@ -133,11 +132,11 @@ export default function AboutPage() {
           <Reveal className={styles.sectionHead}>
             <span className={styles.eyebrow}>A CLOSER LOOK</span>
             <h2>Our laboratory & <em>infrastructure.</em></h2>
-            <p>{hasManagedGallery ? "A look inside BioQuest Diagnostics, our laboratory environment and diagnostic infrastructure." : "A visual introduction to diagnostic environments and equipment. These stock photographs are illustrative placeholders, not verified BioQuest facility photographs."}</p>
+            <p>"A closer look at laboratory environments and diagnostic equipment."</p>
           </Reveal>
           <div className={styles.galleryGrid}>
             {labGallery.map((item, index) => <button className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item.title} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
-              <img src={item.image} alt={hasManagedGallery ? item.title : `${item.title} — illustrative stock photograph`} loading="lazy" /><span>{item.title}{!hasManagedGallery && <small>Illustrative image</small>}</span>
+              <img src={item.image} alt={item.title} loading="lazy" /><span>{item.title}</span>
             </button>)}
           </div>
         </div>
@@ -152,8 +151,8 @@ export default function AboutPage() {
           </Reveal>
           <div className={styles.teamGrid}>
             {["Pathologist / Medical Lead", "Laboratory Technologist", "Sample Collection Professional"].map((role, index) => <article className={styles.teamCard} key={role}>
-              <div className={styles.teamPhoto}><img src={[photo("photo-1559839734-2b71ea197ec2", 700), photo("photo-1612349317150-e413f6a5b16d", 700), photo("photo-1582750433449-648ed127bb54", 700)][index]} alt="Stock placeholder portrait, not a BioQuest team member" /><span>PLACEHOLDER</span></div>
-              <div className={styles.teamInfo}><span className={styles.cardIndex}>PROFILE AWAITING APPROVAL</span><h3>Team profile to be added</h3><p>{role}</p><small>Name, qualifications, expertise and professional introduction will be added after verification.</small></div>
+              <div className={styles.teamPhoto}><img src={[photo("photo-1559839734-2b71ea197ec2", 700), photo("photo-1612349317150-e413f6a5b16d", 700), photo("photo-1582750433449-648ed127bb54", 700)][index]} alt="Healthcare professional" /></div>
+              <div className={styles.teamInfo}><h3>{role}</h3></div>
             </article>)}
           </div>
         </div>
@@ -179,7 +178,7 @@ export default function AboutPage() {
       {activeImage >= 0 && <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label="Laboratory photo gallery" onClick={() => setActiveImage(-1)}>
         <button className={styles.closeLightbox} onClick={() => setActiveImage(-1)} aria-label="Close gallery">×</button>
         <button className={styles.prevLightbox} onClick={(event) => { event.stopPropagation(); setActiveImage((activeImage - 1 + labGallery.length) % labGallery.length); }} aria-label="Previous image">‹</button>
-        <figure onClick={(event) => event.stopPropagation()}><img src={labGallery[activeImage].image} alt={labGallery[activeImage].title} /><figcaption>{labGallery[activeImage].title}{!hasManagedGallery && " · Illustrative stock photograph"}</figcaption></figure>
+        <figure onClick={(event) => event.stopPropagation()}><img src={labGallery[activeImage].image} alt={labGallery[activeImage].title} /><figcaption>{labGallery[activeImage].title}</figcaption></figure>
         <button className={styles.nextLightbox} onClick={(event) => { event.stopPropagation(); setActiveImage((activeImage + 1) % labGallery.length); }} aria-label="Next image">›</button>
       </div>}
     </main>
