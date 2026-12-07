@@ -71,6 +71,28 @@ const groups = [
     ],
   },
 ];
+function getMapEmbedUrl(address, mapUrl) {
+  const fallback = address
+    ? `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`
+    : "";
+  if (!mapUrl) return fallback;
+  try {
+    const url = new URL(mapUrl);
+    const host = url.hostname.toLowerCase();
+    if (!host.includes("google.") && !host.includes("goo.gl")) return fallback;
+    if (url.pathname.includes("/maps/embed")) return url.toString();
+    const query = url.searchParams.get("q") || url.searchParams.get("query") || url.searchParams.get("destination");
+    if (query) return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+    const coordinates = url.href.match(/@(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)/)
+      || url.href.match(/!3d(-?\\d+(?:\\.\\d+)?)!4d(-?\\d+(?:\\.\\d+)?)/);
+    if (coordinates) {
+      const point = `${coordinates[1]},${coordinates[2]}`;
+      return `https://www.google.com/maps?q=${encodeURIComponent(point)}&output=embed`;
+    }
+  } catch {}
+  return fallback;
+}
+
 function formatOpeningHours(contact) {
   if (!contact) return "";
   const format = (hours) =>
@@ -129,6 +151,7 @@ export default function Footer() {
     (contactAddress
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactAddress)}`
       : "");
+  const mapEmbedUrl = getMapEmbedUrl(contactAddress, contactMap);
   const openingHours = formatOpeningHours(siteContact);
   const hoursText =
     openingHours ||
@@ -302,20 +325,19 @@ export default function Footer() {
               {contactAddress && (
                 <p className={styles.mapDescription}>{contactAddress}</p>
               )}
-              {contactMap && (
-                <a
-                  className={styles.mapPreview}
-                  href={contactMap}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open BioQuest location in Google Maps"
-                >
-                  <span className={styles.mapPin}>
-                    <Icon name="pin" size={25} />
-                  </span>
-                  <strong>View location on Google Maps</strong>
-                  <span className={styles.mapAction}>Get directions ↗</span>
-                </a>
+              {mapEmbedUrl && (
+                <div className={styles.footerMapFrame}>
+                  <iframe
+                    title="BioQuest Diagnostics location map"
+                    src={mapEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                  <a href={contactMap} target="_blank" rel="noopener noreferrer" className={styles.mapAction}>
+                    Get directions ↗
+                  </a>
+                </div>
               )}
               {contactAddress && (
                 <p className={styles.locationNote}>
