@@ -82,7 +82,7 @@ export default function AboutPage() {
         <div className={styles.wrap}>
           <Reveal className={styles.introGrid}>
             <div className={styles.introVisual}>
-              <img src={photo("photo-1584982751601-97dcc096659c")} alt="Clinical laboratory environment" />
+              <img src="/images/services/path.jpeg" alt="Pathology laboratory testing equipment" />
               
               <span className={styles.cornerMark} />
             </div>
