@@ -44,7 +44,7 @@ function newItem(key) {
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false, featured: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
-  return { value: "", suffix: "", label: "", description: "", order: 1, visible: false };
+  return { value: "", suffix: "", label: "", description: "", order: 1, visible: true };
 }
 
 export default function WebsiteContentManager() {
