@@ -79,7 +79,8 @@
 .promiseImage img{display:block;width:100%;height:100%;min-height:390px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .promiseImage:hover img{transform:scale(1.035)}
 .promiseImage>span{position:absolute;left:20px;bottom:20px;padding:9px 12px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,42,82,.72);color:#fff;font-size:9px;font-weight:800;letter-spacing:.15em;backdrop-filter:blur(8px)}
-.promiseVisible .promiseCopy{animation:promiseCopyIn .8s .08s cubic-bezier(.16,1,.3,1) both}.promiseVisible .promiseImage{animation:promiseImageIn .9s .18s cubic-bezier(.16,1,.3,1) both}\n@keyframes promiseCopyIn{to{opacity:1;transform:translate3d(0,0,0)}}
+.promiseVisible .promiseCopy{animation:promiseCopyIn .8s .08s cubic-bezier(.16,1,.3,1) both}.promiseVisible .promiseImage{animation:promiseImageIn .9s .18s cubic-bezier(.16,1,.3,1) both}
+@keyframes promiseCopyIn{to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes promiseImageIn{to{opacity:1;transform:translate3d(0,0,0)}}
 .cta{padding:76px 24px 80px}
 .cta h2{max-width:850px}
