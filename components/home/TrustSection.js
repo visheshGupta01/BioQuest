@@ -2,12 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const stats = [
-  { value: 12000, suffix: "+", label: "Tests completed" },
-  { value: 100, suffix: "%", label: "Accuracy rate" },
-  { value: 25, suffix: "+", label: "Test categories" },
-  { value: 24, suffix: "/7", label: "Care support" },
-];
+
 
 function AnimatedStat({ value, suffix, label, active, reducedMotion }) {
   const [count, setCount] = useState(0);
@@ -48,12 +43,12 @@ export default function TrustSection() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [managedStats, setManagedStats] = useState(null);
+  const [managedStats, setManagedStats] = useState([]);
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (active && data.success && data.configured && Array.isArray(data.content?.trustStats)) {
-        const published = data.content.trustStats.filter((item) => item.visible === true);
+        const published = data.content.trustStats.filter((item) => item.visible === true && item.value !== "" && item.label);
         setManagedStats(published.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ ...item, value: Number(item.value) || 0, suffix: item.suffix || "" })));
       }
     }).catch(() => {});
@@ -89,7 +84,7 @@ export default function TrustSection() {
       aria-label="BioQuest at a glance"
     >
       <div className="stats-bar">
-        {(managedStats || stats).map((stat) => (
+        {managedStats.map((stat) => (
           <AnimatedStat
             key={stat.label}
             {...stat}
