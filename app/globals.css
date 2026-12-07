@@ -4008,3 +4008,13 @@ section {
     --bento-from-transform: translate3d(55px, 45px, 0) scale(.94);
   }
 }
+
+
+/* Give hover elevation its own subtle depth without touching the entrance wrapper. */
+.services-bento-section .service-bento-card {
+  transform-style: preserve-3d;
+}
+.services-bento-section .service-bento-card:hover,
+.services-bento-section .service-bento-card:focus-visible {
+  transform: perspective(900px) translate3d(0, -5px, 0) scale(1.025) !important;
+}
