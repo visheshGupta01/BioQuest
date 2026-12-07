@@ -3613,3 +3613,10 @@ section {
   }
   .hero-premium .hero-background-image { transform: none; }
 }
+
+
+/* A single published review is shown once and does not enter the marquee loop. */
+.patient-reviews-track--single {
+  animation: none !important;
+  transform: none !important;
+}
