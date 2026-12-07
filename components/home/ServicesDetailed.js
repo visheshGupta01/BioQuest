@@ -79,7 +79,7 @@ export default function ServicesDetailed() {
             <article className={`${styles.serviceCard} ${index % 2 === 0 ? styles.fromLeft : styles.fromRight} ${revealed[service.id] ? styles.revealed : ""}`} id={service.id} key={service.id}>
               <div className={styles.photoWrap}>
                 {service.image ? <img src={service.image} alt={service.alt || `${service.name} laboratory service`} loading={index === 0 ? "eager" : "lazy"} /> : <div className={styles.imagePending}><span> BIOQUEST DIAGNOSTICS </span><strong>{service.name}</strong><small>Original service photograph to be supplied</small></div>}
-                <span className={styles.photoNumber}>{String(index + 1).padStart(2, "0")} <i>/ 15</i></span>
+                <span className={styles.photoNumber}>{String(index + 1).padStart(2, "0")} <i>/ {services.length}</i></span>
               </div>
               <div className={styles.content}>
                 <div className={styles.cardEyebrow}>BIOQUEST DIAGNOSTICS <span>•</span> SERVICE {String(index + 1).padStart(2, "0")}</div>
