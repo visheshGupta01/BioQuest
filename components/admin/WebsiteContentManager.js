@@ -54,12 +54,12 @@ function normalizeContact(contact = {}) {
   };
 }
 
-function newItem(key) {
+function newItem(key, existingItems = []) {
   if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
   if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
-  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: 1, visible: true };
+  if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: Math.max(0, ...existingItems.map((item) => Number(item.order) || 0)) + 1, visible: true };
   if (key === "whyChooseFeatures") return { icon: "flask", title: "", description: "" };
   if (key === "detailedServices") return { id: "", name: "", headline: "", alt: "", image: "", intro: "", detail: "", areas: [], tests: [], benefits: [] };
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: true };
@@ -108,7 +108,7 @@ export default function WebsiteContentManager() {
     setContent((current) => ({ ...current, [active]: current[active].map((item, i) => i === index ? { ...item, [field]: value } : item) }));
   }
   function addItem() {
-    setContent((current) => ({ ...current, [active]: [...current[active], newItem(active)] }));
+    setContent((current) => ({ ...current, [active]: [...current[active], newItem(active, current[active])] }));
   }
   function removeItem(index) {
     setContent((current) => ({ ...current, [active]: current[active].filter((_, i) => i !== index) }));
