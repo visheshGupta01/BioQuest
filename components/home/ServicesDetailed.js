@@ -78,7 +78,7 @@ export default function ServicesDetailed() {
           {services.map((service, index) => (
             <article className={`${styles.serviceCard} ${index % 2 === 0 ? styles.fromLeft : styles.fromRight} ${revealed[service.id] ? styles.revealed : ""}`} id={service.id} key={service.id}>
               <div className={styles.photoWrap}>
-                {service.image ? <img src={service.image} alt={service.alt || `${service.name} laboratory service`} loading={index === 0 ? "eager" : "lazy"} /> : <div className={styles.imagePending}><span> BIOQUEST DIAGNOSTICS </span><strong>{service.name}</strong><small>Original service photograph to be supplied</small></div>}
+                {service.image ? <img src={service.image} alt={service.alt || `${service.name} laboratory service`} loading={index === 0 ? "eager" : "lazy"} /> : <div className={styles.imagePending}><span> BIOQUEST DIAGNOSTICS </span><strong>{service.name}</strong></div>}
                 <span className={styles.photoNumber}>{String(index + 1).padStart(2, "0")} <i>/ {services.length}</i></span>
               </div>
               <div className={styles.content}>
