@@ -101,8 +101,8 @@ export default function WhyChooseUs() {
           </div>
         </div>
 
-        {contentLoading && <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading laboratory details…</div>}
         <aside className={styles.hoursCard} aria-label="Laboratory opening hours">
+          {contentLoading && <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading laboratory details…</div>}
           <div className={styles.hoursTop}>
             <span className={styles.clockWrap}><ClockIcon /></span>
             <span className={styles.openLabel}>LABORATORY HOURS</span>
