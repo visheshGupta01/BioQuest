@@ -59,6 +59,8 @@ export default function TrustSection() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(reduce.matches);
     const node = sectionRef.current;
+    // CMS metrics arrive asynchronously. Re-run this effect after they render,
+    // otherwise the ref is still null on the first mount and the counter stays at 0.
     if (!node) return;
     if (reduce.matches || !("IntersectionObserver" in window)) {
       setVisible(true);
@@ -75,7 +77,7 @@ export default function TrustSection() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [managedStats.length]);
 
   if (!managedStats.length) return null;
 
