@@ -99,7 +99,7 @@ export default function WebsiteContentManager() {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
       setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
-      setNotice(`Image uploaded to Cloudinary. Save & publish to show it on the ${collection === "slideshowImages" ? "homepage slideshow" : "About page"}.`);
+      setNotice(`Image uploaded to Cloudinary. Save & publish to show it on the ${collection === "slideshowImages" ? "homepage slideshow" : collection === "services" ? "services section" : "About page"}.`);
     } catch (e) { setError(e.message); }
     finally { setUploadingImage(""); }
   }
@@ -201,8 +201,8 @@ export default function WebsiteContentManager() {
                   </>}
                 </label>)}
               </div>
-              {(active === "aboutGallery" || active === "slideshowImages") && <div className="site-content-fields">
-                <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
+              {(active === "aboutGallery" || active === "slideshowImages" || active === "services") && <div className="site-content-fields">
+                <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : active === "services" ? "services" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
                 {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
               </div>}
             </article>)}
