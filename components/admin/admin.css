@@ -134,3 +134,16 @@
 @media(max-width:900px){.bq-admin-sidebar{flex-basis:224px;width:224px}.bq-admin-topbar{min-height:62px}.bq-admin-content{padding-top:23px}}
 @media(max-width:700px){.bq-admin-sidebar{display:none}.bq-admin-topbar{padding:0 15px;min-height:58px}.bq-admin-topbar-title{font-size:10px}.bq-admin-topbar-actions{gap:12px}.bq-admin-live{display:none}.bq-admin-content{padding:18px 13px 16px}.bq-admin-mobile-brand{display:flex;align-items:center;gap:9px;margin-bottom:15px;color:var(--bq-navy);font:800 11px Manrope;letter-spacing:.1em}.bq-admin-mobile-brand .bq-admin-brand-mark{width:31px;height:31px;border-radius:10px;font-size:19px}.bq-admin-mobile-nav{display:flex;gap:7px;margin-bottom:19px;padding:5px;border:1px solid var(--bq-line);border-radius:11px;background:#fff}.bq-admin-mobile-nav button{flex:1;padding:10px 7px;border:0;border-radius:8px;background:transparent;color:#718397;font:700 10px 'DM Sans';cursor:pointer}.bq-admin-mobile-nav button.active{background:#eaf4ff;color:var(--bq-navy);box-shadow:inset 0 -2px 0 var(--bq-gold)}.bq-admin-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.bq-admin-shell *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Branded sign-in screen */
+.cms-login-page{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 12% 18%,rgba(255,193,7,.14),transparent 25%),radial-gradient(circle at 88% 82%,rgba(7,86,166,.2),transparent 30%),linear-gradient(145deg,#052747 0%,#00346b 58%,#0756a6 100%)}
+.cms-login-page:before,.cms-login-page:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.11);border-radius:50%;pointer-events:none}
+.cms-login-page:before{width:520px;height:520px;right:-210px;top:-260px;box-shadow:0 0 0 36px rgba(255,255,255,.025),0 0 0 74px rgba(255,255,255,.02)}
+.cms-login-page:after{width:390px;height:390px;left:-190px;bottom:-220px;box-shadow:0 0 0 34px rgba(255,255,255,.025)}
+.cms-login-card{position:relative;border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:0 28px 90px rgba(0,15,34,.28)}
+.cms-login-brand{color:#00346b}
+.cms-login-card>.cms-kicker{color:#a77b08}
+.cms-login-card h1{color:#00346b}
+.cms-login-submit{background:#0756a6!important;border-color:#0756a6!important}
+.cms-login-submit:hover{background:#003f7c!important}
