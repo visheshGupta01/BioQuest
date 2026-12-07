@@ -28,7 +28,7 @@ const faqs = [
   ["How can I receive my test reports?", "Please contact the laboratory team for the current report delivery process and any identity or booking details required to access your report."],
   ["Is home sample collection available?", "Please contact the team to confirm whether home sample collection is available for your area and preferred time."],
   ["Do I need an appointment?", "Appointment requirements can vary by test. We recommend calling ahead to confirm availability and any preparation instructions."],
-  ["What are the laboratory's opening hours?", "Opening hours have not yet been confirmed for this page. Please call the laboratory before visiting to check today's schedule."],
+  ["What are the laboratory's opening hours?", "Please check the opening hours listed on this page."],
 ];
 
 function Reveal({ children, className = "" }) {
@@ -115,7 +115,7 @@ export default function ContactPage() {
   }
   return <main className={styles.page}>
     <section className={styles.hero}>
-      <div className={styles.heroPhoto} /><div className={styles.heroOverlay} /><span className={styles.heroPhotoNote}>Illustrative stock photography</span>
+      <div className={styles.heroPhoto} /><div className={styles.heroOverlay} />
       <div className={styles.wrap}><span className={styles.eyebrow}>CONTACT BIOQUEST DIAGNOSTICS</span><h1>We're Here <em>to Help You.</em></h1><p>Connect with BioQuest Diagnostics for laboratory tests, health packages, appointments and general enquiries.</p><div className={styles.heroActions}>{phone && <a href={`tel:${phone}`} className={styles.goldButton}>Call Our Team <span>↗</span></a>}{waUrl && <a href={waUrl} target="_blank" rel="noreferrer" className={styles.glassButton}>Chat on WhatsApp</a>}</div></div>
     </section>
 
@@ -132,17 +132,17 @@ export default function ContactPage() {
     </section>
     <section className={styles.section}>
       <div className={styles.wrap}>
-        <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>FIND OUR LOCATION</span><h2>Visit <em>BioQuest Diagnostics.</em></h2><p>Our listed area is Bariyatu, Ranchi. Confirm the exact location pin with the laboratory before travelling.</p></Reveal>
+        <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>FIND OUR LOCATION</span><h2>Visit <em>BioQuest Diagnostics.</em></h2><p>{address ? "Use the address and map below to find the laboratory." : "The laboratory location will appear here when configured."}</p></Reveal>
         <div className={styles.locationGrid}>
           {mapQuery && <div className={styles.mapFrame}><iframe title="Map search for BioQuest Diagnostics" src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>}
-          <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Illustrative stock photograph of a healthcare reception" loading="lazy" /><span className={styles.placeholderTag}>ILLUSTRATIVE PHOTO — NOT VERIFIED BIOQUEST PREMISES</span><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p>{phone && <p><strong>Phone</strong><br /><a href={`tel:${phone}`}>{phone}</a></p>}<p><strong>Opening hours</strong><br />{openingHours || hoursNote}</p>{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a>}</div>
+          <div className={styles.locationInfo}><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Healthcare reception" loading="lazy" /><span className={styles.eyebrow}>OUR LOCATION</span><h3>BioQuest Diagnostics</h3><p>{address}</p>{phone && <p><strong>Phone</strong><br /><a href={`tel:${phone}`}>{phone}</a></p>}<p><strong>Opening hours</strong><br />{openingHours || hoursNote}</p>{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" className={styles.primaryButton}>Get Directions <span>↗</span></a>}</div>
         </div>
       </div>
     </section>
         <section className={`${styles.section} ${styles.formSection}`}>
       <div className={styles.wrap}>
         <div className={styles.formLayout}>
-          <div className={styles.formVisual}><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=85" alt="Illustrative stock photograph of a healthcare professional" /><span>Illustrative stock photography</span><div className={styles.formVisualCaption}><small>WE’RE LISTENING</small><h2>How Can We <em>Assist You?</em></h2><p>Share your question with us. Our team will help you understand the next step.</p></div></div>
+          <div className={styles.formVisual}><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=85" alt="Healthcare professional" /><div className={styles.formVisualCaption}><small>WE’RE LISTENING</small><h2>How Can We <em>Assist You?</em></h2><p>Share your question with us. Our team will help you understand the next step.</p></div></div>
           <div className={styles.formPanel}><span className={styles.eyebrow}>SEND AN ENQUIRY</span><h2>Let’s start a <em>conversation.</em></h2><p className={styles.formIntro}>Fill in the details below and we’ll get back to you.</p><ContactForm /></div>
         </div>
       </div>
