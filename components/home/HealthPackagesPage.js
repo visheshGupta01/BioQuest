@@ -221,6 +221,7 @@ function PackageCard({ item, index, onBook }) {
 
 export default function HealthPackagesPage() {
   const [packages, setPackages] = useState(DEFAULT_PACKAGES);
+  const [contentLoading, setContentLoading] = useState(true);
   const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] });
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [selected, setSelected] = useState(null);
@@ -251,7 +252,7 @@ export default function HealthPackagesPage() {
           };
         }));
       }
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => { if (active) setContentLoading(false); });
     return () => { active = false; };
   }, []);
   const [openFaq, setOpenFaq] = useState(0);
@@ -291,11 +292,11 @@ export default function HealthPackagesPage() {
         <p>Explore the available BioQuest screening packages, review the listed tests and speak with our team about the option that best fits your needs.</p>
       </section>
 
-      <section className={styles.packageList} aria-label="Available health checkup packages">
-        {packages.map((item, index) => <PackageCard key={item.number} item={item} index={index} onBook={openBooking} />)}
+      <section className={styles.packageList} aria-label="Available health checkup packages" aria-busy={contentLoading}>
+        {contentLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading health packages">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image"/><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : packages.map((item, index) => <PackageCard key={item.number} item={item} index={index} onBook={openBooking} />)}
       </section>
 
-      <section className={styles.compareSection}>
+      <section className={styles.compareSection} aria-busy={contentLoading}>
         <div className={styles.sectionHeading}>
           <span className={styles.eyebrow}>AT A GLANCE</span>
           <h2>{comparisonTable.title || "Compare Our Health Packages"}</h2>
