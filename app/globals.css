@@ -4410,3 +4410,27 @@ section {
   filter: blur(2px) !important;
   transform: scale(1.025);
 }
+
+
+/* Final hero palette: yellow eyebrow and heading dot, white remaining text. */
+.hero-premium .hero-eyebrow,
+.hero-premium .hero-heading-dot {
+  color: #ffc107 !important;
+}
+.hero-premium h1.hero-premium-heading,
+.hero-premium .hero-heading-line,
+.hero-premium .hero-premium-description {
+  color: #ffffff !important;
+}
+
+/* Blue package CTA with a darker navy label. */
+.hero-premium .hero-action-packages {
+  background: #2f8fdf !important;
+  color: #001a35 !important;
+  border-color: #2f8fdf !important;
+}
+.hero-premium .hero-action-packages:hover {
+  background: #237ac4 !important;
+  border-color: #237ac4 !important;
+  color: #001a35 !important;
+}
