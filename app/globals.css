@@ -4434,3 +4434,12 @@ section {
   border-color: #237ac4 !important;
   color: #001a35 !important;
 }
+
+
+/* Use the BioQuest yellow accent for the homepage package CTA */
+.hero-premium .hero-action-packages,
+.hero-premium .hero-action-packages:hover {
+  background: #ffc107 !important;
+  border-color: #ffc107 !important;
+  color: #07233b !important;
+}
