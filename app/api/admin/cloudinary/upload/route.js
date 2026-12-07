@@ -42,6 +42,7 @@ export async function POST(request) {
       "about-lab": { folder: "bioquest/about-lab", prefix: "lab" },
       "services": { folder: "bioquest/services", prefix: "service" },
       "health-packages": { folder: "bioquest/health-packages", prefix: "package" },
+      "detailed-services": { folder: "bioquest/detailed-services", prefix: "detail" },
     };
     const destination = folderConfig[requestedFolder] || folderConfig["about-lab"];
     const { folder, prefix } = destination;
