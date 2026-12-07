@@ -69,17 +69,17 @@
 .testDetails ul{grid-template-columns:1fr}
 .compareSection{padding:78px 0 84px}
 .healthPromise{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(35px,6vw,82px);width:min(1160px,calc(100% - 56px));margin:0 auto;padding:100px 0}
-.promiseCopy{opacity:0;transform:translate3d(-28px,0,0);animation:promiseCopyIn .8s .1s cubic-bezier(.16,1,.3,1) both}
+.promiseCopy{opacity:0;transform:translate3d(-28px,0,0)}
 .promiseCopy h2{margin:13px 0 16px;color:var(--navy);font-size:clamp(34px,4vw,48px);line-height:1.1;letter-spacing:-.045em}
 .promiseCopy>p{max-width:510px;margin:0;color:#64788c;font-size:14px;line-height:1.85}
 .promiseCopy ul{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:28px 0 0;padding:0;list-style:none}
 .promiseCopy li{display:flex;align-items:flex-start;gap:9px;color:#294967;font-size:12px;font-weight:700;line-height:1.5}
 .promiseCopy li span{display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;border-radius:50%;background:#fff5d6;color:#8b6800;font-size:12px}
-.promiseImage{position:relative;min-height:390px;overflow:hidden;border-radius:22px;background:var(--ice);box-shadow:0 18px 45px rgba(0,52,107,.12);opacity:0;transform:translate3d(28px,0,0);animation:promiseImageIn .9s .18s cubic-bezier(.16,1,.3,1) both}
+.promiseImage{position:relative;min-height:390px;overflow:hidden;border-radius:22px;background:var(--ice);box-shadow:0 18px 45px rgba(0,52,107,.12);opacity:0;transform:translate3d(28px,0,0)}
 .promiseImage img{display:block;width:100%;height:100%;min-height:390px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .promiseImage:hover img{transform:scale(1.035)}
 .promiseImage>span{position:absolute;left:20px;bottom:20px;padding:9px 12px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,42,82,.72);color:#fff;font-size:9px;font-weight:800;letter-spacing:.15em;backdrop-filter:blur(8px)}
-@keyframes promiseCopyIn{to{opacity:1;transform:translate3d(0,0,0)}}
+.promiseVisible .promiseCopy{animation:promiseCopyIn .8s .08s cubic-bezier(.16,1,.3,1) both}.promiseVisible .promiseImage{animation:promiseImageIn .9s .18s cubic-bezier(.16,1,.3,1) both}\n@keyframes promiseCopyIn{to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes promiseImageIn{to{opacity:1;transform:translate3d(0,0,0)}}
 .cta{padding:76px 24px 80px}
 .cta h2{max-width:850px}
