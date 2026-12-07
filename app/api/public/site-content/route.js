@@ -11,7 +11,8 @@ const DEFAULTS = {
   reviews: [],
   contact: {},
   trustStats: [],
-  aboutGallery: []
+  aboutGallery: [],
+  slideshowImages: []
 };
 
 export async function GET() {
