@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function ServicesBento() {
   const sectionRef = useRef(null);
+  const gridRef = useRef(null);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
@@ -41,29 +42,45 @@ export default function ServicesBento() {
   }, []);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || hasEntered) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setHasEntered(true);
+    const target = gridRef.current;
+    if (!target || hasEntered || loading || services.length === 0) return;
+
+    const reveal = () => setHasEntered(true);
+    const rect = target.getBoundingClientRect();
+    // If the grid is already on screen (including direct navigation/refresh),
+    // don't wait for an observer callback that may never cross a high threshold.
+    if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+      reveal();
       return;
     }
+
+    if (!("IntersectionObserver" in window)) {
+      reveal();
+      return;
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        setHasEntered(true);
+        reveal();
         observer.disconnect();
       }
-    }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
-    observer.observe(section);
+    }, { threshold: 0, rootMargin: "0px 0px 8% 0px" });
+
+    observer.observe(target);
     return () => observer.disconnect();
-  }, [hasEntered]);
+  }, [hasEntered, loading, services.length]);
 
   if (loading || services.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className={`services-bento-section${hasEntered ? " is-visible" : ""}`} id="services">
+    <section
+      ref={sectionRef}
+      className={`services-bento-section${hasEntered ? " is-visible" : ""}`}
+      id="services"
+    >
       <div className="container">
         <div className="services-bento-heading">
-          <div>
+          <div className="services-bento-title">
             <div className="eyebrow">What we do</div>
             <h2>Our Services</h2>
           </div>
@@ -71,22 +88,30 @@ export default function ServicesBento() {
             More Services Info <span aria-hidden="true">→</span>
           </a>
         </div>
-        <div className="services-bento-grid">
-          {services.map((service, index) => (
-            <a
-              key={service.id || `${service.name}-${index}`}
-              href={service.id ? `/services#${service.id}` : "/services"}
-              className={`service-bento-card service-bento-card--${index === 0 ? "left" : index === 1 ? "top" : "bottom"}`}
-              style={{ "--service-image": service.image ? `url("${service.image}")` : "none" }}
-              aria-label={`Read about ${service.name}`}
-            >
-              <span className="service-card-shade" aria-hidden="true" />
-              <span className="service-card-content">
-                <strong>{service.name}</strong>
-                {service.description ? <span>{service.description}</span> : null}
-              </span>
-            </a>
-          ))}
+        <div ref={gridRef} className="services-bento-grid">
+          {services.map((service, index) => {
+            const position = index === 0 ? "left" : index === 1 ? "top" : "bottom";
+            return (
+              <div
+                key={service.id || `${service.name}-${index}`}
+                className={`service-bento-entrance service-bento-entrance--${position}`}
+                style={{ "--bento-delay": `${[150, 350, 550][index]}ms` }}
+              >
+                <a
+                  href={service.id ? `/services#${service.id}` : "/services"}
+                  className="service-bento-card"
+                  style={{ "--service-image": service.image ? `url("${service.image}")` : "none" }}
+                  aria-label={`Read about ${service.name}`}
+                >
+                  <span className="service-card-shade" aria-hidden="true" />
+                  <span className="service-card-content">
+                    <strong>{service.name}</strong>
+                    {service.description ? <span>{service.description}</span> : null}
+                  </span>
+                </a>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
