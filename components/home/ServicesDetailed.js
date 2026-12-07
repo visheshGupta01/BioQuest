@@ -11,7 +11,7 @@ function getOptimizedServiceImage(url) {
   try {
     const parsed = new URL(url);
     if (!parsed.hostname.endsWith("cloudinary.com") || !parsed.pathname.includes("/upload/")) return url;
-    parsed.pathname = parsed.pathname.replace("/upload/", "/upload/f_auto,q_auto:best,dpr_auto/");
+    parsed.pathname = parsed.pathname.replace("/upload/", "/upload/f_auto,q_100,e_sharpen:80,dpr_auto/");
     return parsed.toString();
   } catch {
     return url;
