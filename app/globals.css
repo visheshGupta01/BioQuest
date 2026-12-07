@@ -3521,10 +3521,7 @@ section {
     min-height: clamp(590px, calc(100svh - 70px), 760px);
     align-items: center;
   }
-  .hero-premium .hero-background-image {
-    object-position: 72% center !important;
-  }
-  .hero-premium .hero-background-overlay {
+.hero-premium .hero-background-overlay {
     background: linear-gradient(
       90deg,
       rgba(0,34,68,.79) 0%,
@@ -3803,10 +3800,7 @@ section {
   .hero.hero-fullscreen.hero-premium {
     min-height: clamp(620px, calc(90svh - 64px), 780px);
   }
-  .hero-premium .hero-background-image {
-    object-position: 68% center !important;
-  }
-  .hero-premium .hero-background-overlay {
+.hero-premium .hero-background-overlay {
     background: linear-gradient(
       90deg,
       rgba(0,34,68,.84) 0%,
