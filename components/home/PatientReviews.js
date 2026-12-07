@@ -41,6 +41,7 @@ export default function PatientReviews() {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
   const [managedReviews, setManagedReviews] = useState(null);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
@@ -48,7 +49,7 @@ export default function PatientReviews() {
         const approved = data.content.reviews.filter((item) => item.approved === true).map((item, index) => ({ ...item, id: item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
         setManagedReviews(approved);
       }
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => { if (active) setReviewsLoading(false); });
     return () => { active = false; };
   }, []);
   const reviews = managedReviews || [];
@@ -80,7 +81,7 @@ export default function PatientReviews() {
           <p>Your trust inspires us to deliver accurate diagnostics and exceptional care.</p>
         </header>
 
-        {hasReviews ? (
+        {reviewsLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading patient reviews">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : hasReviews ? (
           <div className="patient-reviews-viewport" aria-label="Patient testimonials">
             <div className={`patient-reviews-track${reviews.length === 1 ? " patient-reviews-track--single" : ""}`} style={{ "--review-marquee-duration": `${duration}s` }}>
               <div className="patient-reviews-group" ref={groupRef}>
