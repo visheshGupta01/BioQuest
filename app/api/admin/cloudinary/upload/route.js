@@ -36,8 +36,9 @@ export async function POST(request) {
 
   try {
     const timestamp = Math.floor(Date.now() / 1000).toString();
-    const folder = "bioquest/about-lab";
-    const publicId = `lab-${randomUUID()}`;
+    const requestedFolder = form.get("folder");
+    const folder = requestedFolder === "homepage-slideshow" ? "bioquest/homepage-slideshow" : "bioquest/about-lab";
+    const publicId = `${requestedFolder === "homepage-slideshow" ? "slide" : "lab"}-${randomUUID()}`;
     const signatureBase = `folder=${folder}&public_id=${publicId}&timestamp=${timestamp}`;
     const signature = createHmac("sha1", apiSecret).update(signatureBase).digest("hex");
 
