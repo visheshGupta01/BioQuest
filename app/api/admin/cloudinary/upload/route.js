@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { getAdminSession } from "../../../../../lib/admin-auth";
 
 export const runtime = "nodejs";
@@ -48,7 +48,8 @@ export async function POST(request) {
     const { folder, prefix } = destination;
     const publicId = `${prefix}-${randomUUID()}`;
     const signatureBase = `folder=${folder}&public_id=${publicId}&timestamp=${timestamp}`;
-    const signature = createHmac("sha1", apiSecret).update(signatureBase).digest("hex");
+    // Cloudinary signs the sorted parameter string followed by the API secret using SHA-1 (not HMAC-SHA1).
+    const signature = createHash("sha1").update(`${signatureBase}${apiSecret}`).digest("hex");
 
     const upload = new FormData();
     upload.append("file", new Blob([await file.arrayBuffer()], { type: file.type }), file.name || "lab-image");
