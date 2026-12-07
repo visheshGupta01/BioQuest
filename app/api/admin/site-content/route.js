@@ -64,7 +64,13 @@ export async function GET(request) {
   try {
     await connectToDatabase();
     let doc = await SiteContent.findOne({ key: "global" }).lean();
-    if (doc && (!Array.isArray(doc.whyChooseFeatures) || !Array.isArray(doc.detailedServices))) {
+    if (!doc) {
+      doc = await SiteContent.findOneAndUpdate(
+        { key: "global" },
+        { $setOnInsert: { key: "global", whyChooseFeatures: DEFAULT_WHY_CHOOSE_FEATURES, detailedServices: DEFAULT_DETAILED_SERVICES } },
+        { new: true, upsert: true, setDefaultsOnInsert: true }
+      ).lean();
+    } else if (!Array.isArray(doc.whyChooseFeatures) || !Array.isArray(doc.detailedServices)) {
       const seed = {};
       if (!Array.isArray(doc.whyChooseFeatures)) seed.whyChooseFeatures = DEFAULT_WHY_CHOOSE_FEATURES;
       if (!Array.isArray(doc.detailedServices)) seed.detailedServices = DEFAULT_DETAILED_SERVICES;
