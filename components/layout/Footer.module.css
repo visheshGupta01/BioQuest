@@ -1,4 +1,4 @@
-.footer{--n:#001a35;--g:#f9a825;background:var(--n);color:#fff;font-family:"Plus Jakarta Sans","Manrope",sans-serif;overflow:hidden}
+.footer{--n:#07233b;--g:#f9a825;background:var(--n);color:#fff;font-family:"Plus Jakarta Sans","Manrope",sans-serif;overflow:hidden}
 .inner{width:min(1200px,calc(100% - 48px));margin:auto}
 .top{display:flex;align-items:center;justify-content:flex-start;gap:42px;padding:43px 0 35px;opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .visible .top{opacity:1;transform:translateY(0)}
