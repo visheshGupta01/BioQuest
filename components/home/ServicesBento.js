@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 
 export default function ServicesBento() {
-  const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -74,7 +73,6 @@ export default function ServicesBento() {
 
   return (
     <section
-      ref={sectionRef}
       className={`services-bento-section${hasEntered ? " is-visible" : ""}`}
       id="services"
     >
