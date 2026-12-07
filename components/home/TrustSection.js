@@ -48,7 +48,7 @@ export default function TrustSection() {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (active && data.success && data.configured && Array.isArray(data.content?.trustStats)) {
-        const published = data.content.trustStats.filter((item) => item.visible === true && item.value !== "" && item.label);
+        const published = data.content.trustStats.filter((item) => item.visible !== false && item.value !== "" && item.label);
         setManagedStats(published.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ ...item, value: Number(item.value) || 0, suffix: item.suffix || "" })));
       }
     }).catch(() => {});
