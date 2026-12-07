@@ -76,6 +76,13 @@ const faqs = [
   { q: "How often should I get a health checkup?", a: "The appropriate frequency depends on your age, medical history, risk factors and clinician advice. Your healthcare professional can recommend a suitable screening schedule." }
 ];
 
+function resolvePackageImage(name, index) {
+  const value = String(name || "").toLowerCase();
+  const keyword = value.includes("diabet") ? "diabetes" : value.includes("heart") || value.includes("cardiac") ? "heart" : value.includes("senior") || value.includes("citizen") ? "senior" : value.includes("full body") || value.includes("comprehensive") ? "full body" : value.includes("advanced") || value.includes("wellness") ? "advanced" : value.includes("essential") ? "essential" : "";
+  const matched = keyword ? DEFAULT_PACKAGES.find((item) => item.name.toLowerCase().includes(keyword)) : null;
+  return matched?.image || DEFAULT_PACKAGES[index % DEFAULT_PACKAGES.length]?.image || "";
+}
+
 function BookingModal({ selected, onClose, whatsappNumber }) {
   const [form, setForm] = useState({ name: "", age: "", phone: "", email: "", date: "", time: "", notes: "" });
   const [error, setError] = useState("");
@@ -216,6 +223,8 @@ export default function HealthPackagesPage() {
   const [packages, setPackages] = useState(DEFAULT_PACKAGES);
   const [whatsappNumber, setWhatsappNumber] = useState("917250261090");
   const [selected, setSelected] = useState(null);
+  const promiseRef = useRef(null);
+  const [promiseVisible, setPromiseVisible] = useState(false);
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
@@ -233,7 +242,7 @@ export default function HealthPackagesPage() {
           benefits: item.benefits || "Please contact BioQuest for package details.",
           suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
           price: item.price || "",
-          image: item.image || DEFAULT_PACKAGES[index % DEFAULT_PACKAGES.length]?.image,
+          image: item.image || resolvePackageImage(item.name, index),
           imageAlt: item.imageAlt || item.name || "Health package"
         })));
       }
@@ -243,6 +252,16 @@ export default function HealthPackagesPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, []);
+  useEffect(() => {
+    const node = promiseRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { setPromiseVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setPromiseVisible(true); observer.disconnect(); }
+    }, { threshold: 0.16 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const openBooking = (item) => setSelected(item);
 
   return (
@@ -290,7 +309,7 @@ export default function HealthPackagesPage() {
             </tbody>
           </table>
         </div>
-        <p className={styles.compareNote}>Package contents and service arrangements should be reconfirmed with BioQuest before your visit. Prices have not been provided and are therefore not displayed.</p>
+        <p className={styles.compareNote}>Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.</p>
       </section>
 
       <section className={styles.faqSection}>
@@ -303,7 +322,7 @@ export default function HealthPackagesPage() {
         </div>
       </section>
 
-      <section className={styles.healthPromise}>
+      <section ref={promiseRef} className={`${styles.healthPromise} ${promiseVisible ? styles.promiseVisible : ""}`}>
         <div className={styles.promiseCopy}>
           <span className={styles.eyebrow}>PREVENTION STARTS WITH A CONVERSATION</span>
           <h2>Invest in Your Health Today.</h2>
