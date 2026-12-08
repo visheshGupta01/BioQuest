@@ -39,7 +39,6 @@ export default function AdminWorkspace() {
           <button title="Website content" className={area === "content" ? "active" : ""} onClick={() => { setArea("content"); setMobileSidebarOpen(false); }}><span className="bq-admin-nav-icon">✧</span><span><strong>Website content</strong><small>Homepage & site sections</small></span><i>›</i></button>
         </nav>
         <div className="bq-admin-sidebar-bottom">
-          <div className="bq-admin-secure"><span className="bq-admin-secure-dot"/><span><strong>Secure workspace</strong><small>Administrator access</small></span></div>
           <button className="bq-admin-signout" onClick={signOut} disabled={signingOut}>↗ {signingOut ? "Signing out…" : "Sign out"}</button>
         </div>
       </aside>
@@ -54,9 +53,7 @@ export default function AdminWorkspace() {
             <div className="bq-admin-topbar-title"><span>BioQuest</span><b>/</b>{area === "crm" ? "CRM workspace" : "Website content"}</div>
           </div>
           <div className="bq-admin-topbar-actions">
-            <span className="bq-admin-live"><i/> System ready</span>
             <Link href="/" target="_blank" rel="noreferrer" className="bq-admin-view-site">View website <span>↗</span></Link>
-            <span className="bq-admin-user-avatar">B</span>
           </div>
         </header>
         <main className="bq-admin-content">
