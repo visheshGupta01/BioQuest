@@ -310,7 +310,35 @@ export default function WebsiteContentManager() {
       </nav>
       <section className="cms-panel site-content-editor">
         <div className="cms-panel-heading"><div><h2>{section.label}</h2><p>{section.description}</p></div></div>
-        {loading ? <div className="bq-loading-grid" role="status" aria-label="Loading website content">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : active === "contact" ? <>
+        {loading ? <div className="bq-loading-grid" role="status" aria-label="Loading website content">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : active === "comparisonTable" ? <>
+  <section className="site-package-table-editor site-dedicated-page">
+    <div className="cms-panel-heading"><div><h3>Table presentation</h3><p>Configure the comparison table shown on the public Health Packages page.</p></div></div>
+    <div className="site-content-fields">
+      <label className="crm-detail-field"><span>Table title</span><input value={content.healthPackageTable?.title || ""} onChange={(e) => updatePackageTable("title", e.target.value)} /></label>
+      <label className="crm-detail-field site-content-full"><span>Table description</span><textarea rows={2} value={content.healthPackageTable?.description || ""} onChange={(e) => updatePackageTable("description", e.target.value)} /></label>
+    </div>
+    <div className="site-content-fields">
+      <label className="crm-detail-field"><span>Included tests</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showIncludedTests !== false} onChange={(e) => updatePackageTable("showIncludedTests", e.target.checked)} /> Generate rows from package test lists</span></label>
+      <label className="crm-detail-field"><span>Package services</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showPackageServices !== false} onChange={(e) => updatePackageTable("showPackageServices", e.target.checked)} /> Generate rows from package services</span></label>
+      <label className="crm-detail-field"><span>Services heading</span><input value={content.healthPackageTable?.serviceLabel || "Package services"} onChange={(e) => updatePackageTable("serviceLabel", e.target.value)} /></label>
+      <label className="crm-detail-field"><span>Price row</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showPackagePrice !== false} onChange={(e) => updatePackageTable("showPackagePrice", e.target.checked)} /> Show package prices</span></label>
+      <label className="crm-detail-field"><span>Booking row</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showNextStep !== false} onChange={(e) => updatePackageTable("showNextStep", e.target.checked)} /> Show booking buttons</span></label>
+      <label className="crm-detail-field"><span>Booking row heading</span><input value={content.healthPackageTable?.nextStepLabel || "Next step"} onChange={(e) => updatePackageTable("nextStepLabel", e.target.value)} /></label>
+      <label className="crm-detail-field"><span>Booking button text</span><input value={content.healthPackageTable?.bookButtonText || "Book"} onChange={(e) => updatePackageTable("bookButtonText", e.target.value)} /></label>
+    </div>
+  </section>
+  <section className="site-package-table-editor site-dedicated-page">
+    <div className="cms-panel-heading"><div><h3>Custom comparison rows</h3><p>Add optional rows for details not generated from tests or services.</p></div><button type="button" className="cms-button secondary" onClick={addPackageTableRow}>＋ Add row</button></div>
+    <div className="site-package-table-rows">
+      {(content.healthPackageTable?.rows || []).map((row, rowIndex) => <article className="site-content-item" key={"comparison-" + rowIndex}>
+        <div className="site-content-item-head"><strong>Custom row {rowIndex + 1}</strong><button type="button" className="crm-action danger" onClick={() => removePackageTableRow(rowIndex)}>Remove</button></div>
+        <label className="crm-detail-field"><span>Row label</span><input value={row.label || ""} onChange={(e) => updatePackageTableRow(rowIndex, "label", e.target.value)} placeholder="e.g. Home sample collection" /></label>
+        <div className="site-content-fields">{(content.healthPackages || []).filter((pkg) => pkg.visible !== false).map((pkg) => <label className="crm-detail-field" key={"row-" + rowIndex + "-" + pkg.name}><span>{pkg.name || "Unnamed package"}</span><input value={row.values?.[pkg.name] || ""} onChange={(e) => updatePackageTableCell(rowIndex, pkg.name, e.target.value)} placeholder="e.g. Available / Included / —" /></label>)}</div>
+      </article>)}
+      {!content.healthPackageTable?.rows?.length && <p className="site-content-empty">No custom rows. Test and service rows are generated automatically.</p>}
+    </div>
+  </section>
+ </> : active === "contact" ? <>
           <div className="site-content-fields">
             <label className="crm-detail-field"><span>Phone</span><input value={content.contact.phone || ""} onChange={(e) => updateContact("phone", e.target.value)} placeholder="+91…" /></label>
             <label className="crm-detail-field"><span>WhatsApp number</span><input value={content.contact.whatsapp || ""} onChange={(e) => updateContact("whatsapp", e.target.value)} placeholder="+91…" /></label>
@@ -335,6 +363,13 @@ export default function WebsiteContentManager() {
             })}
           </div>
         </> : <>
+          {active === "services" && <section className="site-package-table-editor site-dedicated-page">
+            <div className="cms-panel-heading"><div><h3>Shared test & service catalogues</h3><p>Manage names once. Renaming an entry updates every package and diagnostic-service assignment.</p></div></div>
+            <div className="site-catalog-manager">
+              <CatalogEditor title="Test catalogue" items={content.healthTestCatalog || []} onAdd={(value) => addCatalogEntry("test", value)} onRename={(oldName, value) => renameCatalogEntry("test", oldName, value)} onRemove={(name) => removeCatalogEntry("test", name)} />
+              <CatalogEditor title="Service catalogue" items={content.healthServiceCatalog || []} onAdd={(value) => addCatalogEntry("service", value)} onRename={(oldName, value) => renameCatalogEntry("service", oldName, value)} onRemove={(name) => removeCatalogEntry("service", name)} />
+            </div>
+          </section>}
           <div className="site-content-items">
             {(content[active] || []).map((item, index) => <article className="site-content-item" key={item._id || `${active}-${index}`}>
               <div className="site-content-item-head">
@@ -368,40 +403,6 @@ export default function WebsiteContentManager() {
               </>}
             </article>)}
           </div>
-          {active === "healthPackages" && <section className="site-package-table-editor">
-            <div className="cms-panel-heading"><div><h3>Shared test & service catalogues</h3><p>Manage names once. Renaming an entry updates every package and diagnostic-service assignment.</p></div></div>
-            <div className="site-catalog-manager">
-              <CatalogEditor title="Test catalogue" items={content.healthTestCatalog || []} onAdd={(value) => addCatalogEntry("test", value)} onRename={(oldName, value) => renameCatalogEntry("test", oldName, value)} onRemove={(name) => removeCatalogEntry("test", name)} />
-              <CatalogEditor title="Service catalogue" items={content.healthServiceCatalog || []} onAdd={(value) => addCatalogEntry("service", value)} onRename={(oldName, value) => renameCatalogEntry("service", oldName, value)} onRemove={(name) => removeCatalogEntry("service", name)} />
-            </div>
-          </section>}
-          {active === "healthPackages" && <section className="site-package-table-editor">
-            <div className="cms-panel-heading"><div><h3>Comparison table management</h3><p>Control the comparison table shown below the health package cards. Package test lists and prices above also feed into the table.</p></div></div>
-            <div className="site-content-fields">
-              <label className="crm-detail-field"><span>Table title</span><input value={content.healthPackageTable?.title || ""} onChange={(e) => updatePackageTable("title", e.target.value)} /></label>
-              <label className="crm-detail-field site-content-full"><span>Table description</span><textarea rows={2} value={content.healthPackageTable?.description || ""} onChange={(e) => updatePackageTable("description", e.target.value)} /></label>
-            </div>
-            <div className="site-content-fields">
-              <label className="crm-detail-field"><span>Included tests row</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showIncludedTests !== false} onChange={(e) => updatePackageTable("showIncludedTests", e.target.checked)} /> Show automatically from package test lists</span></label>
-              <label className="crm-detail-field"><span>Package services row</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showPackageServices !== false} onChange={(e) => updatePackageTable("showPackageServices", e.target.checked)} /> Show this row</span></label>
-              <label className="crm-detail-field"><span>Package services row label</span><input value={content.healthPackageTable?.serviceLabel || "Package services"} onChange={(e) => updatePackageTable("serviceLabel", e.target.value)} /></label>
-              <label className="crm-detail-field"><span>Price row</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showPackagePrice !== false} onChange={(e) => updatePackageTable("showPackagePrice", e.target.checked)} /> Show package prices</span></label>
-              <label className="crm-detail-field"><span>Next step row</span><span className="site-content-check"><input type="checkbox" checked={content.healthPackageTable?.showNextStep !== false} onChange={(e) => updatePackageTable("showNextStep", e.target.checked)} /> Show booking buttons</span></label>
-              <label className="crm-detail-field"><span>Next step row label</span><input value={content.healthPackageTable?.nextStepLabel || "Next step"} onChange={(e) => updatePackageTable("nextStepLabel", e.target.value)} /></label>
-              <label className="crm-detail-field"><span>Booking button text</span><input value={content.healthPackageTable?.bookButtonText || "Book"} onChange={(e) => updatePackageTable("bookButtonText", e.target.value)} /></label>
-            </div>
-            <p className="site-content-empty">Service comparison rows are generated automatically from each package's Included services selections above. Add or rename services in the shared service catalogue.</p>
-            <div className="site-package-table-rows">
-              {(content.healthPackageTable?.rows || []).map((row, rowIndex) => <article className="site-content-item" key={`comparison-${rowIndex}`}>
-                <div className="site-content-item-head"><strong>Custom comparison row {rowIndex + 1}</strong><button type="button" className="crm-action danger" onClick={() => removePackageTableRow(rowIndex)}>Remove</button></div>
-                <label className="crm-detail-field"><span>Row label</span><input value={row.label || ""} onChange={(e) => updatePackageTableRow(rowIndex, "label", e.target.value)} placeholder="e.g. Home sample collection" /></label>
-                <div className="site-content-fields">
-                  {(content.healthPackages || []).map((pkg) => <label className="crm-detail-field" key={`${rowIndex}-${pkg.name}`}><span>{pkg.name || "Unnamed package"}</span><input value={row.values?.[pkg.name] || ""} onChange={(e) => updatePackageTableCell(rowIndex, pkg.name, e.target.value)} placeholder="e.g. Available / Included / —" /></label>)}
-                </div>
-              </article>)}
-            </div>
-            <button type="button" className="cms-button secondary site-content-add" onClick={addPackageTableRow}>＋ Add comparison row</button>
-          </section>}
           <button type="button" className="cms-button secondary site-content-add" onClick={addItem}>＋ {section.addLabel}</button>
           {!content[active]?.length && <p className="site-content-empty">No items yet. Add your first {section.label.toLowerCase().replace(/s$/, "")}.</p>}
         </>}
