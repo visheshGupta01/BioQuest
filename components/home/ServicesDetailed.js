@@ -132,7 +132,7 @@ export default function ServicesDetailed() {
                 <div className={styles.infoBlock}><h4>What It Helps Detect or Assess</h4><div className={styles.pills}>{(service.areas || []).map((item) => <span key={item}>{item}</span>)}</div></div>
                 <div className={styles.infoBlock}><h4>Key Tests</h4><div className={styles.pills}>{(service.tests || []).map((item) => <span key={item}>{item}</span>)}</div></div>
                 <div className={styles.infoBlock}><h4>Diagnostic Benefits</h4><ul>{(service.benefits || []).map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
-                {service.sampleType && <div className={styles.infoBlock}><h4>Sample Information</h4><div className={styles.pills}><span>{service.sampleType}</span></div></div>}
+                
                 <Link className={styles.learnLink} href="/contact">Enquire about this service <span aria-hidden="true">→</span></Link>
               </div>
             </article>
