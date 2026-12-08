@@ -363,9 +363,7 @@ export default function WebsiteContentManager() {
               <label className="crm-detail-field"><span>Next step row label</span><input value={content.healthPackageTable?.nextStepLabel || "Next step"} onChange={(e) => updatePackageTable("nextStepLabel", e.target.value)} /></label>
               <label className="crm-detail-field"><span>Booking button text</span><input value={content.healthPackageTable?.bookButtonText || "Book"} onChange={(e) => updatePackageTable("bookButtonText", e.target.value)} /></label>
             </div>
-            {content.healthPackageTable?.showPackageServices !== false && <div className="site-package-table-rows"><h4>Package services by package</h4><div className="site-content-fields">
-              {(content.healthPackages || []).map((pkg) => <label className="crm-detail-field" key={"service-" + pkg.name}><span>{pkg.name || "Unnamed package"}</span><input value={content.healthPackageTable?.serviceValues?.[pkg.name] || "Confirm with BioQuest"} onChange={(e) => updatePackageTable("serviceValues", { ...(content.healthPackageTable?.serviceValues || {}), [pkg.name]: e.target.value })} placeholder="e.g. Home collection included" /></label>)}
-            </div></div>}
+            <p className="site-content-empty">Service comparison rows are generated automatically from each package's Included services selections above. Add or rename services in the shared service catalogue.</p>
             <div className="site-package-table-rows">
               {(content.healthPackageTable?.rows || []).map((row, rowIndex) => <article className="site-content-item" key={`comparison-${rowIndex}`}>
                 <div className="site-content-item-head"><strong>Custom comparison row {rowIndex + 1}</strong><button type="button" className="crm-action danger" onClick={() => removePackageTableRow(rowIndex)}>Remove</button></div>
