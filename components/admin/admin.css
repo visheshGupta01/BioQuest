@@ -252,3 +252,11 @@
 /* Dedicated Website Content management pages */
 .site-dedicated-page{margin:0 0 20px}.site-dedicated-page+.site-content-items{margin-top:20px}.site-content-nav{position:sticky;top:95px;align-self:start}.site-content-nav button strong{line-height:1.35}.site-content-nav button small{line-height:1.4}
 @media(max-width:700px){.site-content-nav{position:static}}
+
+/* Prevent comparison-table switch controls from colliding with field labels */
+.site-package-table-editor .site-content-fields>.crm-detail-field:has(>.site-content-check){display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;justify-content:initial;gap:12px;min-width:0}
+.site-package-table-editor .crm-detail-field>.site-content-check{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0;width:100%;white-space:normal;line-height:1.4}
+.site-package-table-editor .site-content-check input[type=checkbox]{position:relative;display:block;flex:0 0 34px;width:34px;min-width:34px;height:19px;margin:0}
+.site-package-table-editor .site-content-fields>.crm-detail-field:has(>.site-content-check)>span:first-child{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.site-package-table-editor .site-content-fields>.crm-detail-field:has(>.site-content-check){grid-template-columns:minmax(90px,.75fr) minmax(0,1.25fr);gap:9px}}
+@media(max-width:480px){.site-package-table-editor .site-content-fields>.crm-detail-field:has(>.site-content-check){grid-template-columns:1fr;gap:7px}.site-package-table-editor .crm-detail-field>.site-content-check{padding-left:1px}}
