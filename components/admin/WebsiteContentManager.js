@@ -134,6 +134,7 @@ export default function WebsiteContentManager() {
     form.append("folder", folder);
     form.append("collection", collection);
     form.append("index", String(index));
+    if (collection === "services") form.append("itemId", content.services[index]?.id || "");
     try {
       const response = await fetch("/api/admin/cloudinary/upload", { method: "POST", body: form });
       const result = await response.json();
@@ -178,7 +179,8 @@ export default function WebsiteContentManager() {
   async function saveAll() {
     setSaving(true); setError(""); setNotice("");
     try {
-      const serviceContent = (content.services || []).map(({ featured, ...service }) => service);\n      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: serviceContent, detailedServices: serviceContent, reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
+      const serviceContent = (content.services || []).map(({ featured, ...service }) => service);
+      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: serviceContent, detailedServices: serviceContent, reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
       setContent({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
