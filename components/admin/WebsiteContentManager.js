@@ -167,7 +167,17 @@ export default function WebsiteContentManager() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [collapsedItems, setCollapsedItems] = useState({});
-  const section = useMemo(() => sections.find((item) => item.key === active), [active]);
+  const section = useMemo(() => active === "comparisonTable"
+    ? { key: active, label: "Comparison Table", description: "Manage the public health package comparison table. Tests, services, package columns and prices are generated from the catalogue and package records." }
+    : active === "services"
+      ? { key: active, label: "Tests & Services", description: "Manage shared test and service catalogues and diagnostic service categories." }
+      : sections.find((item) => item.key === active), [active]);
+  const navigationSections = [
+    sections.find((item) => item.key === "healthPackages"),
+    { key: "services", label: "Tests & Services", description: "Manage tests, services and diagnostic categories." },
+    { key: "comparisonTable", label: "Comparison Table", description: "Manage the public package comparison table." },
+    ...sections.filter((item) => !["healthPackages", "services"].includes(item.key))
+  ];
 
   useEffect(() => {
     let alive = true;
@@ -296,7 +306,7 @@ export default function WebsiteContentManager() {
     {notice && <div className="crm-alert success" role="status">{notice}</div>}
     <div className="site-content-layout">
       <nav className="site-content-nav" aria-label="Website content sections">
-        {sections.map((item) => <button key={item.key} className={active === item.key ? "active" : ""} onClick={() => setActive(item.key)}><strong>{item.label}</strong><small>{itemCount(item.key)}</small></button>)}
+        {navigationSections.map((item) => <button key={item.key} className={active === item.key ? "active" : ""} onClick={() => setActive(item.key)}><strong>{item.label}</strong><small>{item.key === "comparisonTable" ? "Table settings & custom rows" : item.key === "services" ? `${content.healthTestCatalog?.length || 0} tests · ${content.healthServiceCatalog?.length || 0} services` : itemCount(item.key)}</small></button>)}
       </nav>
       <section className="cms-panel site-content-editor">
         <div className="cms-panel-heading"><div><h2>{section.label}</h2><p>{section.description}</p></div></div>
