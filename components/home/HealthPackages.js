@@ -37,7 +37,7 @@ function PackageCard({ item, index, revealed }) {
       <div className="health-package-content">
         <span className="health-package-index">0{index + 1} / BIOQUEST CARE</span>
         <h3>{item.name}</h3>
-        <p className="health-package-note">{item.shortDescription || item.description || item.note}</p>
+        <p className="health-package-note">{item.description || item.note}</p>
         {item.price && <p className="health-package-price">Price: {item.price}</p>}
         <ul>{item.tests.slice(0, 4).map((test) => <li key={test}>{test}</li>)}</ul>\n        {item.tests.length > 4 && <p className="health-package-note">+ {item.tests.length - 4} more tests included</p>}
         <button type="button" className="health-package-book" onClick={bookPackage}>
