@@ -161,7 +161,6 @@ export default function WebsiteContentManager() {
       <div><span className="cms-kicker">PUBLIC WEBSITE MANAGEMENT</span><h1>Website content</h1><p>Manage the information displayed across BioQuest’s public website.</p></div>
       <div className="crm-heading-actions"><a className="cms-button secondary" href="/" target="_blank" rel="noreferrer">↗ View website</a><button className="cms-button primary" onClick={saveAll} disabled={loading || saving}>{saving ? "Saving…" : "Save & publish"}</button></div>
     </div>
-    <div className="crm-privacy-note"><strong>Publishing note</strong><span>Only publish accurate, approved information. Reviews need permission; trust figures and opening hours must be verified before going live.</span></div>
     {error && <div className="crm-alert error" role="alert">{error}</div>}
     {notice && <div className="crm-alert success" role="status">{notice}</div>}
     <div className="site-content-layout">
