@@ -233,3 +233,11 @@
 .bq-admin-shell * {
   font-style: normal !important;
 }
+
+
+/* Collapsible health package and service cards in website content admin */
+.site-content-item-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.site-content-collapse{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce7f0;border-radius:8px;background:#f5f9fc;color:#315875;padding:8px 11px;font:700 10px 'DM Sans',sans-serif;cursor:pointer}
+.site-content-collapse:hover{border-color:#a9cdec;background:#edf6fd;color:#0756a6}
+.site-content-collapse span{font-size:15px;line-height:1}
+@media(max-width:520px){.site-content-item-head{align-items:flex-start}.site-content-item-controls{gap:5px}.site-content-collapse,.site-content-item-head .crm-action{padding:7px 8px;font-size:9px}}
