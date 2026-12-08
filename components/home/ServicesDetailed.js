@@ -11,16 +11,16 @@ function mergePublishedServices(services = [], detailedServices = []) {
   [...detailedServices, ...services].forEach((item, index) => {
     if (!item || item.visible === false) return;
     const id = item.id || String(item.name || `service-${index}`).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const merged = { ...(byId.get(id) || {}), ...item };
     byId.set(id, {
-      ...(byId.get(id) || {}),
-      ...item,
+      ...merged,
       id,
-      headline: item.headline || item.name || "",
-      intro: item.intro || item.description || "",
-      detail: item.detail || "",
-      areas: Array.isArray(item.areas) ? item.areas : (Array.isArray(item.features) ? item.features : []),
-      tests: Array.isArray(item.tests) ? item.tests : [],
-      benefits: Array.isArray(item.benefits) ? item.benefits : []
+      headline: merged.headline || merged.name || "",
+      intro: merged.intro || merged.description || "",
+      detail: merged.detail || "",
+      areas: Array.isArray(merged.areas) ? merged.areas : (Array.isArray(merged.features) ? merged.features : []),
+      tests: Array.isArray(merged.tests) ? merged.tests : [],
+      benefits: Array.isArray(merged.benefits) ? merged.benefits : []
     });
   });
   return [...byId.values()].sort((a, b) => {
