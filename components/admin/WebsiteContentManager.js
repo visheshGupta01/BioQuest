@@ -169,14 +169,14 @@ export default function WebsiteContentManager() {
   const [collapsedItems, setCollapsedItems] = useState({});
   const section = useMemo(() => active === "comparisonTable"
     ? { key: active, label: "Comparison Table", description: "Manage the public health package comparison table. Tests, services, package columns and prices are generated from the catalogue and package records." }
-    : active === "services"
-      ? { key: active, label: "Tests & Services", description: "Manage shared test and service catalogues and diagnostic service categories." }
+    : active === "catalogues"
+      ? { key: active, label: "Tests & Services", description: "Manage shared test and service catalogues. Changes update package and diagnostic service assignments." }
       : sections.find((item) => item.key === active), [active]);
   const navigationSections = [
     sections.find((item) => item.key === "healthPackages"),
-    { key: "services", label: "Tests & Services", description: "Manage tests, services and diagnostic categories." },
+    { key: "catalogues", label: "Tests & Services", description: "Manage shared test and service catalogues." },
     { key: "comparisonTable", label: "Comparison Table", description: "Manage the public package comparison table." },
-    ...sections.filter((item) => !["healthPackages", "services"].includes(item.key))
+    ...sections.filter((item) => item.key !== "healthPackages")
   ];
 
   useEffect(() => {
@@ -338,7 +338,15 @@ export default function WebsiteContentManager() {
       {!content.healthPackageTable?.rows?.length && <p className="site-content-empty">No custom rows. Test and service rows are generated automatically.</p>}
     </div>
   </section>
- </> : active === "contact" ? <>
+ </> : active === "catalogues" ? <>
+          <section className="site-package-table-editor site-dedicated-page">
+            <div className="cms-panel-heading"><div><h3>Shared test & service catalogues</h3><p>Manage names once. Renaming or removing an entry updates every package and diagnostic-service assignment.</p></div></div>
+            <div className="site-catalog-manager">
+              <CatalogEditor title="Test catalogue" items={content.healthTestCatalog || []} onAdd={(value) => addCatalogEntry("test", value)} onRename={(oldName, value) => renameCatalogEntry("test", oldName, value)} onRemove={(name) => removeCatalogEntry("test", name)} />
+              <CatalogEditor title="Service catalogue" items={content.healthServiceCatalog || []} onAdd={(value) => addCatalogEntry("service", value)} onRename={(oldName, value) => renameCatalogEntry("service", oldName, value)} onRemove={(name) => removeCatalogEntry("service", name)} />
+            </div>
+          </section>
+        </> : active === "contact" ? <>
           <div className="site-content-fields">
             <label className="crm-detail-field"><span>Phone</span><input value={content.contact.phone || ""} onChange={(e) => updateContact("phone", e.target.value)} placeholder="+91…" /></label>
             <label className="crm-detail-field"><span>WhatsApp number</span><input value={content.contact.whatsapp || ""} onChange={(e) => updateContact("whatsapp", e.target.value)} placeholder="+91…" /></label>
@@ -363,13 +371,6 @@ export default function WebsiteContentManager() {
             })}
           </div>
         </> : <>
-          {active === "services" && <section className="site-package-table-editor site-dedicated-page">
-            <div className="cms-panel-heading"><div><h3>Shared test & service catalogues</h3><p>Manage names once. Renaming an entry updates every package and diagnostic-service assignment.</p></div></div>
-            <div className="site-catalog-manager">
-              <CatalogEditor title="Test catalogue" items={content.healthTestCatalog || []} onAdd={(value) => addCatalogEntry("test", value)} onRename={(oldName, value) => renameCatalogEntry("test", oldName, value)} onRemove={(name) => removeCatalogEntry("test", name)} />
-              <CatalogEditor title="Service catalogue" items={content.healthServiceCatalog || []} onAdd={(value) => addCatalogEntry("service", value)} onRename={(oldName, value) => renameCatalogEntry("service", oldName, value)} onRemove={(name) => removeCatalogEntry("service", name)} />
-            </div>
-          </section>}
           <div className="site-content-items">
             {(content[active] || []).map((item, index) => <article className="site-content-item" key={item._id || `${active}-${index}`}>
               <div className="site-content-item-head">
