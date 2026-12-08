@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./ServicesDetailed.module.css";
 
@@ -50,6 +50,7 @@ export default function ServicesDetailed() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [revealed, setRevealed] = useState({});
+  const serviceNavRef = useRef(null);
 
 
   useEffect(() => {
@@ -87,6 +88,16 @@ export default function ServicesDetailed() {
     return () => { revealObserver.disconnect(); activeObserver.disconnect(); };
   }, [services]);
 
+  function handleServiceNavWheel(event) {
+    const nav = serviceNavRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const verticalDelta = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+    if (verticalDelta) {
+      event.preventDefault();
+      nav.scrollLeft += event.deltaY;
+    }
+  }
+
   function jumpToService(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
@@ -108,7 +119,7 @@ export default function ServicesDetailed() {
 
       {services.length > 0 && (
         <nav className={styles.serviceNav} aria-label="Service categories">
-          <div className={styles.navInner}>
+          <div ref={serviceNavRef} onWheel={handleServiceNavWheel} className={styles.navInner}>
             <span className={styles.navLabel}>EXPLORE SERVICES</span>
             {services.map((service) => <button key={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
           </div>
