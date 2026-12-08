@@ -67,6 +67,9 @@ const DEFAULT_PACKAGES = [
   }
 ];
 
+const displayText = (value, fallback = "") => typeof value === "string" || typeof value === "number" ? String(value) : fallback;
+const displayList = (value) => Array.isArray(value) ? value.filter((entry) => typeof entry === "string" || typeof entry === "number").map(String) : [];
+
 const faqs = [
   { q: "Which health package should I choose?", a: "The right package depends on your age, health history, symptoms and the advice of your healthcare professional. Review the included tests and speak with the BioQuest team if you are unsure which package is appropriate." },
   { q: "Is fasting required before a health checkup?", a: "Some tests, including fasting blood sugar and certain lipid assessments, may require fasting. Requirements can vary by test and individual circumstances. Please confirm preparation instructions with BioQuest when arranging your appointment." },
@@ -208,7 +211,6 @@ function PackageCard({ item, index, onBook }) {
         <div className={`${styles.testDetails} ${expanded ? styles.testDetailsOpen : ""}`} aria-hidden={!expanded}>
           <h3>Included tests</h3>
           <ul>{item.tests.map((test) => <li key={test}><span>✓</span>{test}</li>)}</ul>
-          {item.sampleType && <p className={styles.includedServices}><strong>Sample / collection:</strong> {item.sampleType}</p>}
           {item.duration && <p className={styles.includedServices}><strong>Estimated visit duration:</strong> {item.duration}</p>}
           {item.includedServices.length > 0 && <><h3>Additional inclusions</h3><ul>{item.includedServices.map((service) => <li key={service}><span>✓</span>{service}</li>)}</ul></>}
         </div>
@@ -232,7 +234,14 @@ export default function HealthPackagesPage() {
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.content?.healthPackageTable) setComparisonTable(data.content.healthPackageTable);
+      if (active && data.success && data.content?.healthPackageTable && typeof data.content.healthPackageTable === "object") {
+        const table = data.content.healthPackageTable;
+        setComparisonTable({
+          title: displayText(table.title, "Compare Our Health Packages"),
+          description: displayText(table.description, "Compare the included screening tests before choosing a package."),
+          rows: Array.isArray(table.rows) ? table.rows.filter((row) => row && typeof row === "object") : []
+        });
+      }
       if (active && data.success && data.configured && data.content?.contact) {
         const contactNumber = data.content.contact.whatsapp || data.content.contact.phone;
         if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\D/g, ""));
@@ -248,17 +257,16 @@ export default function HealthPackagesPage() {
           const packageAsset = resolvePackageAsset(item.name);
           return {
             number: String(index + 1).padStart(2, "0"),
-            name: item.name || "Health Package",
-            description: item.description || item.note || "",
-            tests: Array.isArray(item.tests) ? item.tests : [],
-            sampleType: item.sampleType || "",
-            duration: item.duration || "",
-            includedServices: Array.isArray(item.includedServices) ? item.includedServices : [],
-            benefits: item.benefits || "Please contact BioQuest for package details.",
-            suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
-            price: item.price || "",
-            image: item.image || packageAsset?.image || "",
-            imageAlt: item.imageAlt || packageAsset?.imageAlt || item.name || "Health package"
+            name: displayText(item.name, "Health Package"),
+            description: displayText(item.description || item.note),
+            tests: displayList(item.tests),
+            duration: displayText(item.duration),
+            includedServices: displayList(item.includedServices),
+            benefits: displayText(item.benefits, "Please contact BioQuest for package details."),
+            suitable: displayText(item.suitable, "Please contact BioQuest to discuss suitability."),
+            price: displayText(item.price),
+            image: displayText(item.image, packageAsset?.image || ""),
+            imageAlt: displayText(item.imageAlt, packageAsset?.imageAlt || displayText(item.name, "Health package"))
           };
         }));
       }
@@ -320,7 +328,7 @@ export default function HealthPackagesPage() {
               {[...new Set(packages.flatMap((item) => item.tests))].map((test) => (
                 <tr key={test}><th scope="row">{test}</th>{packages.map((item) => <td key={item.number}>{item.tests.includes(test) ? <span className={styles.checkMark} aria-label="Included">✓</span> : <span className={styles.notIncluded}>—</span>}</td>)}</tr>
               ))}
-              {(comparisonTable.rows || []).filter((row) => row.label?.trim()).map((row, rowIndex) => <tr key={`custom-comparison-${rowIndex}`}><th scope="row">{row.label}</th>{packages.map((item) => <td key={item.number}>{row.values?.[item.name] || "—"}</td>)}</tr>)}
+              {(Array.isArray(comparisonTable.rows) ? comparisonTable.rows : []).filter((row) => displayText(row.label).trim()).map((row, rowIndex) => <tr key={`custom-comparison-${rowIndex}`}><th scope="row">{displayText(row.label)}</th>{packages.map((item) => <td key={item.number}>{displayText(row.values?.[item.name], "—")}</td>)}</tr>)}
               <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Confirm with BioQuest</td>)}</tr>
               <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price || "Contact for pricing"}</td>)}</tr>
               <tr><th scope="row">Next step</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>Book</button></td>)}</tr>
