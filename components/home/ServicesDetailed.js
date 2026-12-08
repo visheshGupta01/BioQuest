@@ -88,6 +88,19 @@ export default function ServicesDetailed() {
     return () => { revealObserver.disconnect(); activeObserver.disconnect(); };
   }, [services]);
 
+  useEffect(() => {
+    const nav = serviceNavRef.current;
+    if (!nav || !activeService) return;
+    const activeButton = Array.from(nav.querySelectorAll("[data-service-nav-id]"))
+      .find((button) => button.dataset.serviceNavId === activeService);
+    if (!activeButton) return;
+    const targetLeft = activeButton.offsetLeft - (nav.clientWidth - activeButton.clientWidth) / 2;
+    nav.scrollTo({
+      left: Math.max(0, Math.min(targetLeft, nav.scrollWidth - nav.clientWidth)),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  }, [activeService]);
+
   function handleServiceNavWheel(event) {
     const nav = serviceNavRef.current;
     if (!nav || nav.scrollWidth <= nav.clientWidth) return;
@@ -121,7 +134,7 @@ export default function ServicesDetailed() {
         <nav className={styles.serviceNav} aria-label="Service categories">
           <div ref={serviceNavRef} onWheel={handleServiceNavWheel} className={styles.navInner}>
             <span className={styles.navLabel}>EXPLORE SERVICES</span>
-            {services.map((service) => <button key={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
+            {services.map((service) => <button key={service.id} data-service-nav-id={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
           </div>
         </nav>
       )}
