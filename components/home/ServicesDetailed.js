@@ -9,7 +9,7 @@ import styles from "./ServicesDetailed.module.css";
 function mergePublishedServices(services = [], detailedServices = []) {
   const byId = new Map();
   [...detailedServices, ...services].forEach((item, index) => {
-    if (!item || item.visible === false) return;
+    if (!item) return;
     const id = item.id || String(item.name || `service-${index}`).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const merged = { ...(byId.get(id) || {}), ...item };
     byId.set(id, {
@@ -23,7 +23,7 @@ function mergePublishedServices(services = [], detailedServices = []) {
       benefits: Array.isArray(merged.benefits) ? merged.benefits : []
     });
   });
-  return [...byId.values()].sort((a, b) => {
+  return [...byId.values()].filter((service) => service.visible !== false).sort((a, b) => {
     const aOrder = Number(a.order), bOrder = Number(b.order);
     const aHas = a.order !== undefined && a.order !== "" && Number.isFinite(aOrder);
     const bHas = b.order !== undefined && b.order !== "" && Number.isFinite(bOrder);
