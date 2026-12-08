@@ -7,8 +7,10 @@ import { DEFAULT_WHY_CHOOSE_FEATURES, DEFAULT_DETAILED_SERVICES } from "../../..
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECTIONS = ["healthPackages", "healthPackageTable", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages", "whyChooseFeatures", "detailedServices"];
+const SECTIONS = ["healthPackages", "healthTestCatalog", "healthServiceCatalog", "healthPackageTable", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages", "whyChooseFeatures", "detailedServices"];
 const DEFAULTS = {
+  healthTestCatalog: [],
+  healthServiceCatalog: [],
   healthPackages: [
     { name: "Essential Health Checkup", description: "A basic preventive health screening designed to assess general health.", tests: ["Complete Blood Count (CBC)", "Fasting Blood Sugar", "Lipid Profile", "Urine Routine Examination", "Erythrocyte Sedimentation Rate (ESR)"], image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1100&q=85", visible: true },
     { name: "Comprehensive Full Body Checkup", description: "A broader health assessment covering multiple major organ systems.", tests: ["Complete Blood Count (CBC)", "Liver Function Test (LFT)", "Kidney Function Test (KFT)", "Thyroid Profile", "Lipid Profile", "Fasting Blood Sugar", "HbA1c", "Urine Routine Examination"], image: "https://images.unsplash.com/photo-1581093458791-9d42e3c3e9d3?auto=format&fit=crop&w=1100&q=85", visible: true },
