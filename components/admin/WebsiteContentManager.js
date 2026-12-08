@@ -254,7 +254,6 @@ export default function WebsiteContentManager() {
             <div className="site-content-fields">
               <label className="crm-detail-field"><span>Table title</span><input value={content.healthPackageTable?.title || ""} onChange={(e) => updatePackageTable("title", e.target.value)} /></label>
               <label className="crm-detail-field site-content-full"><span>Table description</span><textarea rows={2} value={content.healthPackageTable?.description || ""} onChange={(e) => updatePackageTable("description", e.target.value)} /></label>
-              <label className="crm-detail-field site-content-full"><span>Note below table</span><textarea rows={2} value={content.healthPackageTable?.note || ""} onChange={(e) => updatePackageTable("note", e.target.value)} /></label>
             </div>
             <div className="site-package-table-rows">
               {(content.healthPackageTable?.rows || []).map((row, rowIndex) => <article className="site-content-item" key={`comparison-${rowIndex}`}>
