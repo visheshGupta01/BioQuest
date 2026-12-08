@@ -325,13 +325,13 @@ export default function HealthPackagesPage() {
           <table className={styles.compareTable}>
             <thead><tr><th>Included test</th>{packages.map((item) => <th key={item.number}>{item.name}</th>)}</tr></thead>
             <tbody>
-              {[...new Set(packages.flatMap((item) => item.tests))].map((test) => (
+              {comparisonTable.showIncludedTests !== false && [...new Set(packages.flatMap((item) => item.tests))].map((test) => (
                 <tr key={test}><th scope="row">{test}</th>{packages.map((item) => <td key={item.number}>{item.tests.includes(test) ? <span className={styles.checkMark} aria-label="Included">✓</span> : <span className={styles.notIncluded}>—</span>}</td>)}</tr>
               ))}
-              {(Array.isArray(comparisonTable.rows) ? comparisonTable.rows : []).filter((row) => displayText(row.label).trim()).map((row, rowIndex) => <tr key={`custom-comparison-${rowIndex}`}><th scope="row">{displayText(row.label)}</th>{packages.map((item) => <td key={item.number}>{displayText(row.values?.[item.name], "—")}</td>)}</tr>)}
-              <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Confirm with BioQuest</td>)}</tr>
-              <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price ? (String(item.price).match(/^(₹|Rs\.?)/i) ? item.price : `₹${item.price}`) : "Contact for pricing"}</td>)}</tr>
-              <tr><th scope="row">Next step</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>Book</button></td>)}</tr>
+              {(Array.isArray(comparisonTable.rows) ? comparisonTable.rows : []).filter((row) => displayText(row.label).trim()).map((row, rowIndex) => <tr key={"custom-comparison-" + rowIndex}><th scope="row">{displayText(row.label)}</th>{packages.map((item) => <td key={item.number}>{displayText(row.values?.[item.name], "—")}</td>)}</tr>)}
+              {comparisonTable.showPackageServices !== false && <tr className={styles.compareServiceRow}><th scope="row">{comparisonTable.serviceLabel || "Package services"}</th>{packages.map((item) => <td key={item.number}>{displayText(comparisonTable.serviceValues?.[item.name], "Confirm with BioQuest")}</td>)}</tr>}
+              {comparisonTable.showPackagePrice !== false && <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price ? (String(item.price).match(/^(₹|Rs\\.?)/i) ? item.price : "₹" + item.price) : "Contact for pricing"}</td>)}</tr>}
+              {comparisonTable.showNextStep !== false && <tr><th scope="row">{comparisonTable.nextStepLabel || "Next step"}</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>{comparisonTable.bookButtonText || "Book"}</button></td>)}</tr>}
             </tbody>
           </table>
         </div>
