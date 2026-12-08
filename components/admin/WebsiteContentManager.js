@@ -12,7 +12,7 @@ const sections = [
   { key: "contact", label: "Opening Hours & Contact", description: "Manage weekly opening hours displayed on the homepage footer and contact page, alongside contact details." },
 ];
 
-const emptyContent = {
+const itemFields = {
   healthPackages: [
     ["name", "Package name", "text", true], ["price", "Price", "text"],
     ["description", "Description", "textarea", true], ["benefits", "Health benefits", "textarea"],
@@ -45,6 +45,21 @@ const emptyContent = {
   slideshowImages: [["title", "Slide title (optional)", "text"], ["alt", "Accessible image description (optional)", "text"], ["order", "Display order", "number"], ["visible", "Show on homepage", "checkbox"]],
   whyChooseFeatures: [["icon", "Icon key (flask, map, users, microscope, calendar, heart)", "text"], ["title", "Feature title", "text", true], ["description", "Feature description", "textarea", true]],
   detailedServices: [["id", "URL id (unique)", "text", true], ["name", "Category name", "text", true], ["headline", "Headline", "text"], ["alt", "Image alt text", "text"], ["image", "Image path or URL", "text"], ["intro", "Introduction", "textarea", true], ["detail", "Detailed description", "textarea"], ["areas", "What it helps detect or assess (one per line)", "list"], ["tests", "Key tests (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"]]
+};
+
+const emptyContent = {
+  healthPackages: [],
+  services: [],
+  reviews: [],
+  trustStats: [],
+  aboutGallery: [],
+  slideshowImages: [],
+  whyChooseFeatures: [],
+  detailedServices: [],
+  contact: {
+    weeklyHours: { open: "", close: "", closed: false },
+    sundayHours: { open: "", close: "", closed: false }
+  }
 };
 
 function mergeServiceContent(services = [], detailedServices = []) {
