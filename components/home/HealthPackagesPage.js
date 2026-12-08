@@ -104,7 +104,7 @@ function BookingModal({ selected, onClose, whatsappNumber }) {
     }
     if (!whatsappNumber) { setError("WhatsApp contact is not configured. Please use the Contact page."); return; }
     const message = [
-      "Hello BioQuest Diagnostics, I would like to request an appointment.",
+      "Hello BioQuest Pathlabs, I would like to request an appointment.",
       `Package: ${selected.name}`,
       `Patient: ${form.name}`,
       `Age: ${form.age}`,
@@ -206,7 +206,7 @@ function PackageCard({ item, index, onBook }) {
         </div>
         <div className={styles.testSummary}>
           <span>{item.tests.length} listed tests</span>
-          <span className={styles.priceNote}>{item.price ? `Price: ${item.price}` : "Pricing: Contact BioQuest"}</span>
+          <span className={styles.priceNote}>{item.price ? `Price: ${String(item.price).match(/^(₹|Rs\.?)/i) ? item.price : `₹${item.price}`}` : "Pricing: Contact BioQuest"}</span>
         </div>
         <div className={`${styles.testDetails} ${expanded ? styles.testDetailsOpen : ""}`} aria-hidden={!expanded}>
           <h3>Included tests</h3>
@@ -330,7 +330,7 @@ export default function HealthPackagesPage() {
               ))}
               {(Array.isArray(comparisonTable.rows) ? comparisonTable.rows : []).filter((row) => displayText(row.label).trim()).map((row, rowIndex) => <tr key={`custom-comparison-${rowIndex}`}><th scope="row">{displayText(row.label)}</th>{packages.map((item) => <td key={item.number}>{displayText(row.values?.[item.name], "—")}</td>)}</tr>)}
               <tr className={styles.compareServiceRow}><th scope="row">Package services</th>{packages.map((item) => <td key={item.number}>Confirm with BioQuest</td>)}</tr>
-              <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price || "Contact for pricing"}</td>)}</tr>
+              <tr className={styles.comparePriceRow}><th scope="row">Package price</th>{packages.map((item) => <td key={item.number}>{item.price ? (String(item.price).match(/^(₹|Rs\.?)/i) ? item.price : `₹${item.price}`) : "Contact for pricing"}</td>)}</tr>
               <tr><th scope="row">Next step</th>{packages.map((item) => <td key={item.number}><button type="button" className={styles.tableBook} onClick={() => openBooking(item)}>Book</button></td>)}</tr>
             </tbody>
           </table>
@@ -368,7 +368,7 @@ export default function HealthPackagesPage() {
 
       <section className={styles.cta}>
         <div className={styles.ctaPattern} />
-        <span className={styles.eyebrow}>BIOQUEST DIAGNOSTICS</span>
+        <span className={styles.eyebrow}>BIOQUEST PATHLABS</span>
         <h2>Your Health. Your Future. Our Priority.</h2>
         <p>Choose a health checkup package suited to your healthcare needs and take the next step towards better wellness.</p>
         <div className={styles.ctaActions}>{packages.length > 0 ? <button type="button" className={styles.ctaPrimary} onClick={() => openBooking(packages[0])}>Book Your Health Package <span>→</span></button> : <Link href="/contact" className={styles.ctaPrimary}>Book Your Health Package <span>→</span></Link>}<Link href="/contact" className={styles.ctaSecondary}>Contact Us</Link></div>
