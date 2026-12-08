@@ -26,7 +26,7 @@ const itemFields = {
     ["fasting", "Fasting requirement", "text"], ["sampleType", "Sample type / collection", "text"],
     ["reportTime", "Report turnaround time", "text"], ["duration", "Estimated visit duration", "text"],
     ["includedServices", "Other inclusions / services (one per line)", "list"], ["terms", "Package notes and terms", "textarea"],
-    ["imageAlt", "Image description (alt text)", "text"], ["image", "Image path or URL", "text"],
+    ["alt", "Image alt text", "text"], ["image", "Image path or URL", "text"],
     ["featured", "Feature on homepage", "checkbox"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   services: [
