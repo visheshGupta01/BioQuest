@@ -119,6 +119,7 @@ export default function WebsiteContentManager() {
   const [uploadingImage, setUploadingImage] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [collapsedItems, setCollapsedItems] = useState({});
   const section = useMemo(() => sections.find((item) => item.key === active), [active]);
 
   useEffect(() => {
@@ -153,6 +154,10 @@ export default function WebsiteContentManager() {
     finally { setUploadingImage(""); }
   }
 
+  function toggleItemCollapsed(index) {
+    const key = `${active}-${index}`;
+    setCollapsedItems((current) => ({ ...current, [key]: !current[key] }));
+  }
   function updateItem(index, field, value) {
     setContent((current) => ({ ...current, [active]: current[active].map((item, i) => i === index ? { ...item, [field]: value } : item) }));
   }
@@ -247,7 +252,14 @@ export default function WebsiteContentManager() {
         </> : <>
           <div className="site-content-items">
             {(content[active] || []).map((item, index) => <article className="site-content-item" key={item._id || `${active}-${index}`}>
-              <div className="site-content-item-head"><strong>{item.name || item.label || item.title || `${section.label.slice(0, -1)} ${index + 1}`}</strong><button type="button" className="crm-action danger" onClick={() => removeItem(index)}>Remove</button></div>
+              <div className="site-content-item-head">
+                <strong>{item.name || item.label || item.title || `${section.label.slice(0, -1)} ${index + 1}`}</strong>
+                <div className="site-content-item-controls">
+                  {(active === "healthPackages" || active === "services") && <button type="button" className="crm-action site-content-collapse" aria-expanded={!collapsedItems[`${active}-${index}`]} onClick={() => toggleItemCollapsed(index)}>{collapsedItems[`${active}-${index}`] ? "Expand" : "Collapse"} <span aria-hidden="true">{collapsedItems[`${active}-${index}`] ? "＋" : "−"}</span></button>}
+                  <button type="button" className="crm-action danger" onClick={() => removeItem(index)}>Remove</button>
+                </div>
+              </div>
+              {!((active === "healthPackages" || active === "services") && collapsedItems[`${active}-${index}`]) && <>
               <div className="site-content-fields">
                 {itemFields[active].map(([field, label, type, required]) => <label className={type === "textarea" || type === "list" ? "crm-detail-field site-content-full" : "crm-detail-field"} key={field}>
                   {type === "checkbox" ? <span className="site-content-check"><input type="checkbox" checked={Boolean(item[field])} onChange={(e) => updateItem(index, field, e.target.checked)} /> {label}</span> : <>
@@ -262,6 +274,7 @@ export default function WebsiteContentManager() {
                 <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : active === "services" ? "services" : active === "healthPackages" ? "health-packages" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
                 {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
               </div>}
+              </>}
             </article>)}
           </div>
           {active === "healthPackages" && <section className="site-package-table-editor">
