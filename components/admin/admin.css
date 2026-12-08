@@ -147,3 +147,82 @@
 .cms-login-card h1{color:#00346b}
 .cms-login-submit{background:#0756a6!important;border-color:#0756a6!important}
 .cms-login-submit:hover{background:#003f7c!important}
+
+
+/* Larger, easier-to-read BioQuest admin workspace */
+.bq-admin-shell .bq-admin-sidebar{transition:flex-basis .24s ease,width .24s ease,padding .24s ease}
+.bq-admin-shell .bq-admin-brand-mark{overflow:hidden}
+.bq-admin-shell .bq-admin-brand-mark img{display:block;width:100%;height:100%;padding:5px;object-fit:contain;background:#fff;border-radius:11px}
+.bq-admin-shell .bq-admin-nav button{min-height:57px;padding:12px 11px}
+.bq-admin-shell .bq-admin-nav button strong{font-size:13px}
+.bq-admin-shell .bq-admin-nav button small{font-size:10px}
+.bq-admin-shell .bq-admin-sidebar-label{font-size:10px}
+.bq-admin-shell .bq-admin-topbar{min-height:76px}
+.bq-admin-shell .bq-admin-topbar-title{font-size:13px}
+.bq-admin-shell .bq-admin-topbar-actions{gap:23px}
+.bq-admin-shell .bq-admin-live,.bq-admin-shell .bq-admin-view-site{font-size:12px}
+.bq-admin-shell .bq-admin-content{padding-top:34px}
+.bq-admin-shell .crm-heading p,.bq-admin-shell .cms-page-heading p{font-size:14px}
+.bq-admin-shell .crm-metrics article{padding:21px 22px}
+.bq-admin-shell .crm-metrics article span,.bq-admin-shell .crm-metrics article small{font-size:11px}
+.bq-admin-shell .crm-metrics article strong{font-size:31px}
+.bq-admin-shell .cms-panel{padding:27px}
+.bq-admin-shell .cms-panel-heading h2{font-size:18px}
+.bq-admin-shell .cms-panel-heading p{font-size:13px}
+.bq-admin-shell .crm-tabs button{padding:14px 19px;font-size:13px}
+.bq-admin-shell .crm-table th{font-size:10px;padding:13px 18px}
+.bq-admin-shell .crm-table td{font-size:12px;padding:16px 18px}
+.bq-admin-shell .crm-table td strong{font-size:13px}
+.bq-admin-shell .crm-table td small{font-size:11px}
+.bq-admin-shell .cms-button{padding:12px 17px;font-size:12px}
+.bq-admin-shell .cms-field>span,.bq-admin-shell .crm-detail-field>span{font-size:13px}
+.bq-admin-shell .cms-field input,.bq-admin-shell .cms-field textarea,.bq-admin-shell .crm-detail-field input,.bq-admin-shell .crm-detail-field select,.bq-admin-shell .crm-detail-field textarea{font-size:13px;padding:13px 14px}
+.bq-admin-topbar-left{display:flex;align-items:center;gap:15px;min-width:0}
+.bq-admin-sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:40px;height:39px;padding:0 11px;border:1px solid #dce7f0;border-radius:9px;background:#fff;color:#17476f;font:800 17px 'DM Sans',sans-serif;cursor:pointer}
+.bq-admin-sidebar-toggle span{font-size:11px}
+.bq-admin-sidebar-toggle:hover{background:#f0f7fd;border-color:#b9d4e9}
+.bq-admin-shell.sidebar-collapsed .bq-admin-sidebar{flex-basis:82px;width:82px;padding-left:13px;padding-right:13px}
+.bq-admin-shell.sidebar-collapsed .bq-admin-brand{justify-content:center;padding-left:0;padding-right:0}
+.bq-admin-shell.sidebar-collapsed .bq-admin-brand-copy,
+.bq-admin-shell.sidebar-collapsed .bq-admin-sidebar-label,
+.bq-admin-shell.sidebar-collapsed .bq-admin-nav button>span:nth-child(2),
+.bq-admin-shell.sidebar-collapsed .bq-admin-nav button>i,
+.bq-admin-shell.sidebar-collapsed .bq-admin-secure span:last-child,
+.bq-admin-shell.sidebar-collapsed .bq-admin-signout{display:none}
+.bq-admin-shell.sidebar-collapsed .bq-admin-nav button{justify-content:center;padding:10px 5px}
+.bq-admin-shell.sidebar-collapsed .bq-admin-nav-icon{width:42px;height:42px;flex-basis:42px}
+.bq-admin-shell.sidebar-collapsed .bq-admin-sidebar-bottom{justify-items:center}
+.bq-admin-shell.sidebar-collapsed .bq-admin-secure{justify-content:center}
+.bq-admin-sidebar-backdrop{display:none}
+@media(max-width:900px){
+ .bq-admin-shell .bq-admin-sidebar{flex-basis:224px;width:224px}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-sidebar{flex-basis:82px;width:82px}
+ .bq-admin-shell .bq-admin-content{padding-top:26px}
+}
+@media(max-width:700px){
+ .bq-admin-shell .bq-admin-sidebar,
+ .bq-admin-shell.sidebar-collapsed .bq-admin-sidebar{display:flex;position:fixed;left:0;top:0;bottom:0;width:280px;height:100dvh;flex:0 0 280px;padding:24px 17px 17px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:15px 0 45px rgba(0,20,40,.2)}
+ .bq-admin-shell.mobile-sidebar-open .bq-admin-sidebar{transform:translateX(0)}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-brand{justify-content:flex-start}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-brand-copy,
+ .bq-admin-shell.sidebar-collapsed .bq-admin-sidebar-label,
+ .bq-admin-shell.sidebar-collapsed .bq-admin-nav button>span:nth-child(2),
+ .bq-admin-shell.sidebar-collapsed .bq-admin-nav button>i,
+ .bq-admin-shell.sidebar-collapsed .bq-admin-secure span:last-child,
+ .bq-admin-shell.sidebar-collapsed .bq-admin-signout{display:initial}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-nav button{justify-content:flex-start;padding:12px 10px}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-nav button>span:nth-child(2){display:grid}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-nav button>i{display:block}
+ .bq-admin-shell.sidebar-collapsed .bq-admin-sidebar-bottom{justify-items:stretch}
+ .bq-admin-sidebar-backdrop{display:block;position:fixed;inset:0;z-index:29;border:0;background:rgba(4,22,39,.48)}
+ .bq-admin-shell .bq-admin-topbar{min-height:64px;padding:0 13px}
+ .bq-admin-topbar-left{gap:9px}
+ .bq-admin-sidebar-toggle{width:38px;min-width:38px;height:36px;padding:0}
+ .bq-admin-sidebar-toggle span{display:none}
+ .bq-admin-shell .bq-admin-topbar-title{font-size:11px;gap:7px}
+ .bq-admin-shell .bq-admin-topbar-actions{gap:10px}
+ .bq-admin-shell .bq-admin-content{padding:19px 14px 16px}
+ .bq-admin-shell .crm-metrics article{padding:15px}
+ .bq-admin-shell .cms-panel{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.bq-admin-shell .bq-admin-sidebar{transition:none!important}}
