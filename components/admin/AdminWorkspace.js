@@ -46,7 +46,13 @@ export default function AdminWorkspace() {
 
       <div className="bq-admin-main">
         <header className="bq-admin-topbar">
-          <div className="bq-admin-topbar-title"><span>BioQuest</span><b>/</b>{area === "crm" ? "CRM workspace" : "Website content"}</div>
+          <div className="bq-admin-topbar-left">
+            <button className="bq-admin-sidebar-toggle" type="button" aria-label="Toggle navigation sidebar" onClick={() => {
+              if (window.matchMedia("(max-width: 700px)").matches) setMobileSidebarOpen((open) => !open);
+              else setSidebarCollapsed((collapsed) => !collapsed);
+            }}>☰<span>Menu</span></button>
+            <div className="bq-admin-topbar-title"><span>BioQuest</span><b>/</b>{area === "crm" ? "CRM workspace" : "Website content"}</div>
+          </div>
           <div className="bq-admin-topbar-actions">
             <span className="bq-admin-live"><i/> System ready</span>
             <Link href="/" target="_blank" rel="noreferrer" className="bq-admin-view-site">View website <span>↗</span></Link>
