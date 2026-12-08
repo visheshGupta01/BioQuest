@@ -94,7 +94,7 @@ function normalizeContact(contact = {}) {
 
 function newItem(key, existingItems = []) {
   if (key === "healthPackages") return { name: "", category: "", price: "", shortDescription: "", description: "", benefits: "", suitable: "", tests: [], preparation: "", fasting: "", sampleType: "", reportTime: "", duration: "", includedServices: [], terms: "", imageAlt: "", image: "", featured: false, order: existingItems.length + 1, visible: true };
-  if (key === "services") return { id: "", name: "", category: "", headline: "", shortDescription: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], preparation: "", sampleType: "", reportTime: "", imageAlt: "", image: "", order: existingItems.length + 1, visible: true };
+  if (key === "services") return { id: "", name: "", category: "", headline: "", shortDescription: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], preparation: "", sampleType: "", reportTime: "", alt: "", image: "", order: existingItems.length + 1, visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: Math.max(0, ...existingItems.map((item) => Number(item.order) || 0)) + 1, visible: true };
