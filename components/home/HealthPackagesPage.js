@@ -110,7 +110,8 @@ function BookingModal({ selected, onClose, whatsappNumber }) {
       `Preferred date: ${form.date}`,
       `Preferred time: ${form.time}`,
       form.notes ? `Additional requirements: ${form.notes}` : ""
-    ].filter(Boolean).join("\n");
+    ].filter(Boolean).join("
+");
     setError("");
     setWhatsappUrl(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
     setSent(true);
@@ -242,7 +243,12 @@ export default function HealthPackagesPage() {
         if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\D/g, ""));
       }
       if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
-        const published = data.content.healthPackages.filter((item) => item.visible !== false).sort((a, b) => {\n          const aOrder = Number(a.order), bOrder = Number(b.order);\n          const aHas = a.order !== undefined && a.order !== "" && Number.isFinite(aOrder);\n          const bHas = b.order !== undefined && b.order !== "" && Number.isFinite(bOrder);\n          return aHas && bHas ? aOrder - bOrder : aHas ? -1 : bHas ? 1 : 0;\n        });
+        const published = data.content.healthPackages.filter((item) => item.visible !== false).sort((a, b) => {
+          const aOrder = Number(a.order), bOrder = Number(b.order);
+          const aHas = a.order !== undefined && a.order !== "" && Number.isFinite(aOrder);
+          const bHas = b.order !== undefined && b.order !== "" && Number.isFinite(bOrder);
+          return aHas && bHas ? aOrder - bOrder : aHas ? -1 : bHas ? 1 : 0;
+        });
         setPackages(published.map((item, index) => {
           const packageAsset = resolvePackageAsset(item.name);
           return {
