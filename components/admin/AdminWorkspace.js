@@ -30,8 +30,7 @@ export default function AdminWorkspace() {
       {mobileSidebarOpen && <button className="bq-admin-sidebar-backdrop" aria-label="Close navigation" onClick={() => setMobileSidebarOpen(false)} />}
       <aside className="bq-admin-sidebar">
         <Link href="/" className="bq-admin-brand" aria-label="BioQuest home">
-          <span className="bq-admin-brand-mark"><img src="/logo.png" alt="" /></span>
-          <span className="bq-admin-brand-copy"><strong>BIOQUEST</strong><small>DIAGNOSTICS</small></span>
+          <span className="bq-admin-brand-mark"><img src="/logo.png" alt="BioQuest Pathlabs" /></span>
         </Link>
         <div className="bq-admin-sidebar-label">MANAGEMENT</div>
         <nav className="bq-admin-nav" aria-label="Admin navigation">
@@ -66,7 +65,7 @@ export default function AdminWorkspace() {
             <button className={area === "content" ? "active" : ""} onClick={() => setArea("content")}>Website content</button>
           </div>
           {area === "crm" ? <CrmWorkspace /> : <WebsiteContentManager />}
-          <footer className="bq-admin-footer"><span>© {new Date().getFullYear()} BioQuest Diagnostics</span><span>Care • Precision • Trust</span></footer>
+          <footer className="bq-admin-footer"><span>© {new Date().getFullYear()} BioQuest Pathlabs</span><span>Care • Precision • Trust</span></footer>
         </main>
       </div>
     </div>
