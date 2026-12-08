@@ -6,6 +6,33 @@ import styles from "./ServicesDetailed.module.css";
 
 
 
+function mergePublishedServices(services = [], detailedServices = []) {
+  const byId = new Map();
+  [...detailedServices, ...services].forEach((item, index) => {
+    if (!item || item.visible === false) return;
+    const id = item.id || String(item.name || `service-${index}`).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    byId.set(id, {
+      ...(byId.get(id) || {}),
+      ...item,
+      id,
+      headline: item.headline || item.name || "",
+      intro: item.intro || item.description || "",
+      detail: item.detail || "",
+      areas: Array.isArray(item.areas) ? item.areas : (Array.isArray(item.features) ? item.features : []),
+      tests: Array.isArray(item.tests) ? item.tests : [],
+      benefits: Array.isArray(item.benefits) ? item.benefits : []
+    });
+  });
+  return [...byId.values()].sort((a, b) => {
+    const aOrder = Number(a.order), bOrder = Number(b.order);
+    const aHas = a.order !== undefined && a.order !== "" && Number.isFinite(aOrder);
+    const bHas = b.order !== undefined && b.order !== "" && Number.isFinite(bOrder);
+    if (aHas && bHas && aOrder !== bOrder) return aOrder - bOrder;
+    if (aHas !== bHas) return aHas ? -1 : 1;
+    return 0;
+  });
+}
+
 function getOptimizedServiceImage(url) {
   if (!url || typeof url !== "string") return url;
   try {
@@ -29,7 +56,7 @@ export default function ServicesDetailed() {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (!active || !data.success) return;
-      const saved = Array.isArray(data.content?.detailedServices) ? data.content.detailedServices : [];
+      const saved = mergePublishedServices(data.content?.services || [], data.content?.detailedServices || []);
       setServices(saved);
       if (saved.length) setActiveService(saved[0].id);
     }).catch(() => {}).finally(() => { if (active) setLoading(false); });
@@ -102,9 +129,10 @@ export default function ServicesDetailed() {
                 <div className={styles.cardEyebrow}>BIOQUEST DIAGNOSTICS <span>•</span> SERVICE {String(index + 1).padStart(2, "0")}</div>
                 <h2>{service.name}</h2><h3 className={styles.headline}>{service.headline}</h3>
                 <p className={styles.lead}>{service.intro}</p><p className={styles.detail}>{service.detail}</p>
-                <div className={styles.infoBlock}><h4>What It Helps Detect or Assess</h4><div className={styles.pills}>{service.areas.map((item) => <span key={item}>{item}</span>)}</div></div>
-                <div className={styles.infoBlock}><h4>Key Tests</h4><div className={styles.pills}>{service.tests.map((item) => <span key={item}>{item}</span>)}</div></div>
-                <div className={styles.infoBlock}><h4>Diagnostic Benefits</h4><ul>{service.benefits.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
+                <div className={styles.infoBlock}><h4>What It Helps Detect or Assess</h4><div className={styles.pills}>{(service.areas || []).map((item) => <span key={item}>{item}</span>)}</div></div>
+                <div className={styles.infoBlock}><h4>Key Tests</h4><div className={styles.pills}>{(service.tests || []).map((item) => <span key={item}>{item}</span>)}</div></div>
+                <div className={styles.infoBlock}><h4>Diagnostic Benefits</h4><ul>{(service.benefits || []).map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
+                {(service.preparation || service.sampleType || service.reportTime) && <div className={styles.infoBlock}><h4>Test Information</h4><div className={styles.pills}>{service.sampleType ? <span>Sample: {service.sampleType}</span> : null}{service.reportTime ? <span>Reports: {service.reportTime}</span> : null}{service.preparation ? <span>Preparation: {service.preparation}</span> : null}</div></div>}
                 <Link className={styles.learnLink} href="/contact">Enquire about this service <span aria-hidden="true">→</span></Link>
               </div>
             </article>
