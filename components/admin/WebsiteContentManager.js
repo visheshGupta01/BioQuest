@@ -82,6 +82,25 @@ function mergeServiceContent(services = [], detailedServices = []) {
   return [...byId.values()];
 }
 
+
+function uniqueNames(values) {
+  const seen = new Set();
+  return values.map((value) => String(value || "").trim()).filter((value) => {
+    const key = value.toLocaleLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+}
+function prepareCatalogs(data) {
+  const packages = data.healthPackages || [];
+  const services = data.services || [];
+  const details = data.detailedServices || [];
+  return { ...data,
+    healthTestCatalog: uniqueNames([...(data.healthTestCatalog || []), ...packages.flatMap((item) => item.tests || []), ...services.flatMap((item) => item.tests || []), ...details.flatMap((item) => item.tests || [])]),
+    healthServiceCatalog: uniqueNames([...(data.healthServiceCatalog || []), ...packages.flatMap((item) => item.includedServices || [])])
+  };
+}
+
 function normalizeSlideshowImages(items = []) {
   return [...items]
     .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
@@ -111,6 +130,17 @@ function newItem(key, existingItems = []) {
   return { value: "", suffix: "", label: "", description: "", order: 1, visible: true };
 }
 
+
+function CatalogEditor({ title, items, onAdd, onRename, onRemove }) {
+  const [draft, setDraft] = useState("");
+  return <div className="site-catalog-panel">
+    <h4>{title}</h4>
+    <div className="site-catalog-add"><input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={"Add a " + title.toLowerCase().replace(" catalogue", "") + " name"} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onAdd(draft); setDraft(""); } }} /><button type="button" className="crm-action" onClick={() => { onAdd(draft); setDraft(""); }}>Add</button></div>
+    <div className="site-catalog-list">{items.map((name) => <div className="site-catalog-entry" key={name}><input aria-label={"Rename " + name} defaultValue={name} onBlur={(e) => { if (e.target.value.trim() && e.target.value.trim() !== name) onRename(name, e.target.value); else e.target.value = name; }} /><button type="button" className="crm-action danger" onClick={() => onRemove(name)}>Remove</button></div>)}</div>
+    {!items.length && <p className="site-content-empty">No entries yet.</p>}
+  </div>;
+}
+
 export default function WebsiteContentManager() {
   const [content, setContent] = useState(emptyContent);
   const [active, setActive] = useState("healthPackages");
@@ -128,7 +158,7 @@ export default function WebsiteContentManager() {
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Could not load content.");
-        if (alive) setContent({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) });
+        if (alive) setContent(prepareCatalogs({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), reviews: (result.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(result.content.contact) }));
       })
       .catch((e) => { if (alive) setError(e.message); })
       .finally(() => { if (alive) setLoading(false); });
@@ -167,6 +197,34 @@ export default function WebsiteContentManager() {
   function removeItem(index) {
     setContent((current) => ({ ...current, [active]: current[active].filter((_, i) => i !== index) }));
   }
+
+  function addCatalogEntry(kind, value) {
+    const field = kind === "test" ? "healthTestCatalog" : "healthServiceCatalog";
+    const name = String(value || "").trim();
+    if (!name) return;
+    if ((content[field] || []).some((entry) => entry.toLocaleLowerCase() === name.toLocaleLowerCase())) { setError('"' + name + '" already exists in the catalogue.'); return; }
+    setContent((state) => ({ ...state, [field]: [...(state[field] || []), name] }));
+  }
+  function renameCatalogEntry(kind, oldName, nextValue) {
+    const nextName = String(nextValue || "").trim();
+    const field = kind === "test" ? "healthTestCatalog" : "healthServiceCatalog";
+    if (!nextName) return;
+    if ((content[field] || []).some((entry) => entry !== oldName && entry.toLocaleLowerCase() === nextName.toLocaleLowerCase())) { setError('"' + nextName + '" already exists in the catalogue.'); return; }
+    const replaceIn = (items, property) => (items || []).map((item) => ({ ...item, [property]: (item[property] || []).map((entry) => entry === oldName ? nextName : entry) }));
+    setContent((state) => kind === "test" ? ({ ...state, [field]: (state[field] || []).map((entry) => entry === oldName ? nextName : entry), healthPackages: replaceIn(state.healthPackages, "tests"), services: replaceIn(state.services, "tests"), detailedServices: replaceIn(state.detailedServices, "tests") }) : ({ ...state, [field]: (state[field] || []).map((entry) => entry === oldName ? nextName : entry), healthPackages: replaceIn(state.healthPackages, "includedServices") }));
+  }
+  function removeCatalogEntry(kind, name) {
+    const field = kind === "test" ? "healthTestCatalog" : "healthServiceCatalog";
+    setContent((state) => {
+      const removeFrom = (items, property) => (items || []).map((item) => ({ ...item, [property]: (item[property] || []).filter((entry) => entry !== name) }));
+      return kind === "test" ? ({ ...state, [field]: (state[field] || []).filter((entry) => entry !== name), healthPackages: removeFrom(state.healthPackages, "tests"), services: removeFrom(state.services, "tests"), detailedServices: removeFrom(state.detailedServices, "tests") }) : ({ ...state, [field]: (state[field] || []).filter((entry) => entry !== name), healthPackages: removeFrom(state.healthPackages, "includedServices") });
+    });
+  }
+  function toggleAssignedEntry(sectionKey, index, property, name, checked) {
+    const list = content[sectionKey]?.[index]?.[property] || [];
+    updateItem(index, property, checked ? [...list, name] : list.filter((entry) => entry !== name));
+  }
+
   function updatePackageTable(field, value) {
     setContent((current) => ({ ...current, healthPackageTable: { ...current.healthPackageTable, [field]: value } }));
   }
@@ -204,7 +262,7 @@ export default function WebsiteContentManager() {
       const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, healthPackages: packageContent, services: serviceContent, detailedServices: serviceContent, reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
-      setContent({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
+      setContent(prepareCatalogs({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) }));
       setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
@@ -261,7 +319,7 @@ export default function WebsiteContentManager() {
               </div>
               {!((active === "healthPackages" || active === "services") && (collapsedItems[`${active}-${index}`] ?? true)) && <>
               <div className="site-content-fields">
-                {itemFields[active].map(([field, label, type, required]) => <label className={type === "textarea" || type === "list" ? "crm-detail-field site-content-full" : "crm-detail-field"} key={field}>
+                {itemFields[active].filter(([field]) => !((active === "healthPackages" && ["tests", "includedServices"].includes(field)) || (active === "services" && field === "tests"))).map(([field, label, type, required]) => <label className={type === "textarea" || type === "list" ? "crm-detail-field site-content-full" : "crm-detail-field"} key={field}>
                   {type === "checkbox" ? <span className="site-content-check"><input type="checkbox" checked={Boolean(item[field])} onChange={(e) => updateItem(index, field, e.target.checked)} /> {label}</span> : <>
                     <span>{label}{required ? " *" : ""}</span>
                     {type === "textarea" ? <textarea rows={3} required={Boolean(required)} value={item[field] || ""} onChange={(e) => updateItem(index, field, e.target.value)} /> :
@@ -270,6 +328,12 @@ export default function WebsiteContentManager() {
                   </>}
                 </label>)}
               </div>
+              {(active === "healthPackages" || active === "services") && <div className="site-content-fields site-catalog-assignment">
+                {active === "healthPackages" ? <>
+                  <div className="crm-detail-field site-content-full"><strong>Included tests</strong><small>Select tests from the shared catalogue. Test names stay consistent across packages and diagnostic services.</small><div className="site-catalog-checks">{(content.healthTestCatalog || []).map((name) => <label key={name}><input type="checkbox" checked={(item.tests || []).includes(name)} onChange={(e) => toggleAssignedEntry(active, index, "tests", name, e.target.checked)} /> {name}</label>)}</div></div>
+                  <div className="crm-detail-field site-content-full"><strong>Included services</strong><small>Assign shared services to this package.</small><div className="site-catalog-checks">{(content.healthServiceCatalog || []).map((name) => <label key={name}><input type="checkbox" checked={(item.includedServices || []).includes(name)} onChange={(e) => toggleAssignedEntry(active, index, "includedServices", name, e.target.checked)} /> {name}</label>)}</div></div>
+                </> : <div className="crm-detail-field site-content-full"><strong>Tests available under this diagnostic service</strong><div className="site-catalog-checks">{(content.healthTestCatalog || []).map((name) => <label key={name}><input type="checkbox" checked={(item.tests || []).includes(name)} onChange={(e) => toggleAssignedEntry(active, index, "tests", name, e.target.checked)} /> {name}</label>)}</div></div>}
+              </div>}
               {(active === "aboutGallery" || active === "slideshowImages" || active === "services" || active === "healthPackages") && <div className="site-content-fields">
                 <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : active === "services" ? "services" : active === "healthPackages" ? "health-packages" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
                 {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
@@ -277,6 +341,13 @@ export default function WebsiteContentManager() {
               </>}
             </article>)}
           </div>
+          {active === "healthPackages" && <section className="site-package-table-editor">
+            <div className="cms-panel-heading"><div><h3>Shared test & service catalogues</h3><p>Manage names once. Renaming an entry updates every package and diagnostic-service assignment.</p></div></div>
+            <div className="site-catalog-manager">
+              <CatalogEditor title="Test catalogue" items={content.healthTestCatalog || []} onAdd={(value) => addCatalogEntry("test", value)} onRename={(oldName, value) => renameCatalogEntry("test", oldName, value)} onRemove={(name) => removeCatalogEntry("test", name)} />
+              <CatalogEditor title="Service catalogue" items={content.healthServiceCatalog || []} onAdd={(value) => addCatalogEntry("service", value)} onRename={(oldName, value) => renameCatalogEntry("service", oldName, value)} onRemove={(name) => removeCatalogEntry("service", name)} />
+            </div>
+          </section>}
           {active === "healthPackages" && <section className="site-package-table-editor">
             <div className="cms-panel-heading"><div><h3>Comparison table management</h3><p>Control the comparison table shown below the health package cards. Package test lists and prices above also feed into the table.</p></div></div>
             <div className="site-content-fields">
