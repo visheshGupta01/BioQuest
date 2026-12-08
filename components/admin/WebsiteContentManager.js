@@ -133,11 +133,28 @@ function newItem(key, existingItems = []) {
 
 function CatalogEditor({ title, items, onAdd, onRename, onRemove }) {
   const [draft, setDraft] = useState("");
+  const [query, setQuery] = useState("");
+  const filtered = items.filter((name) => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).sort((a, b) => a.localeCompare(b));
   return <div className="site-catalog-panel">
-    <h4>{title}</h4>
+    <div className="site-catalog-heading"><h4>{title}</h4><span>{items.length} total</span></div>
     <div className="site-catalog-add"><input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={"Add a " + title.toLowerCase().replace(" catalogue", "") + " name"} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onAdd(draft); setDraft(""); } }} /><button type="button" className="crm-action" onClick={() => { onAdd(draft); setDraft(""); }}>Add</button></div>
-    <div className="site-catalog-list">{items.map((name) => <div className="site-catalog-entry" key={name}><input aria-label={"Rename " + name} defaultValue={name} onBlur={(e) => { if (e.target.value.trim() && e.target.value.trim() !== name) onRename(name, e.target.value); else e.target.value = name; }} /><button type="button" className="crm-action danger" onClick={() => onRemove(name)}>Remove</button></div>)}</div>
-    {!items.length && <p className="site-content-empty">No entries yet.</p>}
+    <input className="site-catalog-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={"Search " + title.toLowerCase() + "…"} aria-label={"Search " + title} />
+    <div className="site-catalog-list">{filtered.map((name) => <div className="site-catalog-entry" key={name}><input aria-label={"Rename " + name} defaultValue={name} onBlur={(e) => { const next = e.target.value.trim(); if (next && next !== name) onRename(name, next); else e.target.value = name; }} /><button type="button" className="crm-action danger" onClick={() => onRemove(name)}>Remove</button></div>)}</div>
+    {!filtered.length && <p className="site-content-empty">{items.length ? "No catalogue entries match this search." : "No entries yet."}</p>}
+    <small className="site-catalog-count">Showing {filtered.length} of {items.length}</small>
+  </div>;
+}
+function CatalogAssignment({ title, catalog, selected = [], onChange }) {
+  const [query, setQuery] = useState("");
+  const matches = catalog.filter((name) => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const ordered = [...matches.filter((name) => selected.includes(name)), ...matches.filter((name) => !selected.includes(name))];
+  const updateVisible = (checked) => onChange(checked ? [...new Set([...selected, ...matches])] : selected.filter((name) => !matches.includes(name)));
+  return <div className="site-catalog-assignment-group">
+    <div className="site-assignment-heading"><strong>{title}</strong><span>{selected.length} selected / {catalog.length}</span></div>
+    <input className="site-catalog-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={"Search " + title.toLowerCase() + "…"} aria-label={"Search " + title} />
+    <div className="site-assignment-actions"><button type="button" onClick={() => updateVisible(true)} disabled={!matches.length}>Select shown ({matches.length})</button><button type="button" onClick={() => updateVisible(false)} disabled={!matches.some((name) => selected.includes(name))}>Clear shown</button></div>
+    <div className="site-catalog-checks">{ordered.map((name) => <label key={name} className={selected.includes(name) ? "is-selected" : ""}><input type="checkbox" checked={selected.includes(name)} onChange={(e) => onChange(e.target.checked ? [...selected, name] : selected.filter((entry) => entry !== name))} /> <span>{name}</span></label>)}</div>
+    {!matches.length && <p className="site-content-empty">No entries match this search.</p>}
   </div>;
 }
 
@@ -330,9 +347,9 @@ export default function WebsiteContentManager() {
               </div>
               {(active === "healthPackages" || active === "services") && <div className="site-content-fields site-catalog-assignment">
                 {active === "healthPackages" ? <>
-                  <div className="crm-detail-field site-content-full"><strong>Included tests</strong><small>Select tests from the shared catalogue. Test names stay consistent across packages and diagnostic services.</small><div className="site-catalog-checks">{(content.healthTestCatalog || []).map((name) => <label key={name}><input type="checkbox" checked={(item.tests || []).includes(name)} onChange={(e) => toggleAssignedEntry(active, index, "tests", name, e.target.checked)} /> {name}</label>)}</div></div>
-                  <div className="crm-detail-field site-content-full"><strong>Included services</strong><small>Assign shared services to this package.</small><div className="site-catalog-checks">{(content.healthServiceCatalog || []).map((name) => <label key={name}><input type="checkbox" checked={(item.includedServices || []).includes(name)} onChange={(e) => toggleAssignedEntry(active, index, "includedServices", name, e.target.checked)} /> {name}</label>)}</div></div>
-                </> : <div className="crm-detail-field site-content-full"><strong>Tests available under this diagnostic service</strong><div className="site-catalog-checks">{(content.healthTestCatalog || []).map((name) => <label key={name}><input type="checkbox" checked={(item.tests || []).includes(name)} onChange={(e) => toggleAssignedEntry(active, index, "tests", name, e.target.checked)} /> {name}</label>)}</div></div>}
+                  <div className="crm-detail-field site-content-full"><small>Choose tests and services from the shared catalogues. Search long lists or select/clear all matching results.</small><CatalogAssignment title="Included tests" catalog={content.healthTestCatalog || []} selected={item.tests || []} onChange={(value) => updateItem(index, "tests", value)} /></div>
+                  <div className="crm-detail-field site-content-full"><CatalogAssignment title="Included services" catalog={content.healthServiceCatalog || []} selected={item.includedServices || []} onChange={(value) => updateItem(index, "includedServices", value)} /></div>
+                </> : <div className="crm-detail-field site-content-full"><CatalogAssignment title="Tests available under this diagnostic service" catalog={content.healthTestCatalog || []} selected={item.tests || []} onChange={(value) => updateItem(index, "tests", value)} /></div>}
               </div>}
               {(active === "aboutGallery" || active === "slideshowImages" || active === "services" || active === "healthPackages") && <div className="site-content-fields">
                 <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : active === "services" ? "services" : active === "healthPackages" ? "health-packages" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
