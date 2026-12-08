@@ -79,7 +79,7 @@
 .bq-admin-shell{--bq-navy:#00346b;--bq-blue:#0756a6;--bq-gold:#ffc107;--bq-ink:#15334e;--bq-muted:#718397;--bq-line:#e3ebf2;min-height:100vh;display:flex;background:#f4f8fc;color:var(--bq-ink);font-family:'DM Sans',sans-serif}
 .bq-admin-sidebar{position:sticky;top:0;display:flex;flex:0 0 258px;flex-direction:column;width:258px;height:100vh;padding:25px 17px 17px;background:linear-gradient(180deg,#052f59 0%,#032747 100%);color:#fff;box-shadow:8px 0 30px rgba(4,35,63,.08);z-index:30}
 .bq-admin-brand{display:flex;align-items:center;gap:11px;padding:3px 8px 29px;color:#fff;text-decoration:none}
-.bq-admin-brand-mark{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:linear-gradient(145deg,#0b68b5,#034077);font:800 25px/1 Manrope,sans-serif;color:#fff;box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.bq-admin-brand-mark{display:flex;align-items:center;justify-content:center;width:100%;height:76px;padding:0 3px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}.bq-admin-brand-mark img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
 .bq-admin-brand-mark span{color:var(--bq-gold)}
 .bq-admin-brand-copy strong,.bq-admin-brand-copy small{display:block}
 .bq-admin-brand-copy strong{font:800 14px Manrope,sans-serif;letter-spacing:.12em}
