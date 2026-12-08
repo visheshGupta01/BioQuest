@@ -156,7 +156,7 @@ export default function WebsiteContentManager() {
 
   function toggleItemCollapsed(index) {
     const key = `${active}-${index}`;
-    setCollapsedItems((current) => ({ ...current, [key]: !current[key] }));
+    setCollapsedItems((current) => ({ ...current, [key]: !(current[key] ?? true) }));
   }
   function updateItem(index, field, value) {
     setContent((current) => ({ ...current, [active]: current[active].map((item, i) => i === index ? { ...item, [field]: value } : item) }));
@@ -255,11 +255,11 @@ export default function WebsiteContentManager() {
               <div className="site-content-item-head">
                 <strong>{item.name || item.label || item.title || `${section.label.slice(0, -1)} ${index + 1}`}</strong>
                 <div className="site-content-item-controls">
-                  {(active === "healthPackages" || active === "services") && <button type="button" className="crm-action site-content-collapse" aria-expanded={!collapsedItems[`${active}-${index}`]} onClick={() => toggleItemCollapsed(index)}>{collapsedItems[`${active}-${index}`] ? "Expand" : "Collapse"} <span aria-hidden="true">{collapsedItems[`${active}-${index}`] ? "＋" : "−"}</span></button>}
+                  {(active === "healthPackages" || active === "services") && <button type="button" className="crm-action site-content-collapse" aria-expanded={!(collapsedItems[`${active}-${index}`] ?? true)} onClick={() => toggleItemCollapsed(index)}>{(collapsedItems[`${active}-${index}`] ?? true) ? "Expand" : "Collapse"} <span aria-hidden="true">{(collapsedItems[`${active}-${index}`] ?? true) ? "＋" : "−"}</span></button>}
                   <button type="button" className="crm-action danger" onClick={() => removeItem(index)}>Remove</button>
                 </div>
               </div>
-              {!((active === "healthPackages" || active === "services") && collapsedItems[`${active}-${index}`]) && <>
+              {!((active === "healthPackages" || active === "services") && (collapsedItems[`${active}-${index}`] ?? true)) && <>
               <div className="site-content-fields">
                 {itemFields[active].map(([field, label, type, required]) => <label className={type === "textarea" || type === "list" ? "crm-detail-field site-content-full" : "crm-detail-field"} key={field}>
                   {type === "checkbox" ? <span className="site-content-check"><input type="checkbox" checked={Boolean(item[field])} onChange={(e) => updateItem(index, field, e.target.checked)} /> {label}</span> : <>
