@@ -110,8 +110,7 @@ function BookingModal({ selected, onClose, whatsappNumber }) {
       `Preferred date: ${form.date}`,
       `Preferred time: ${form.time}`,
       form.notes ? `Additional requirements: ${form.notes}` : ""
-    ].filter(Boolean).join("
-");
+    ].filter(Boolean).join("\n");
     setError("");
     setWhatsappUrl(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
     setSent(true);
