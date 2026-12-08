@@ -74,6 +74,7 @@ export async function POST(request) {
 
     const collection = form.get("collection");
     const itemIndex = Number(form.get("index"));
+    const itemId = String(form.get("itemId") || "");
     const imageCollections = new Set(["healthPackages", "slideshowImages", "aboutGallery", "services", "detailedServices"]);
     if (!imageCollections.has(collection) || !Number.isInteger(itemIndex) || itemIndex < 0) {
       return fail("Upload target is invalid. Refresh the admin editor and try again.");
@@ -83,11 +84,33 @@ export async function POST(request) {
     await connectToDatabase();
     const existing = await SiteContent.findOne({ key: "global" }).lean();
     const items = Array.isArray(existing?.[collection]) ? [...existing[collection]] : [];
-    if (itemIndex >= items.length) return fail("The selected item no longer exists. Refresh the admin editor and try again.", 409);
-    items[itemIndex] = { ...items[itemIndex], image: result.secure_url, publicId: result.public_id };
+    const targetIndex = collection === "services" && itemId
+      ? items.findIndex((item) => String(item.id || "") === itemId)
+      : itemIndex;
+    if (targetIndex < 0 || targetIndex >= items.length) {
+      if (collection !== "services" || !itemId) return fail("The selected item no longer exists. Refresh the admin editor and try again.", 409);
+    }
+    const updatedItems = [...items];
+    if (targetIndex >= 0 && targetIndex < updatedItems.length) {
+      updatedItems[targetIndex] = { ...updatedItems[targetIndex], image: result.secure_url, publicId: result.public_id };
+    } else if (collection === "services" && itemId) {
+      const source = Array.isArray(existing?.detailedServices) ? existing.detailedServices : [];
+      const detailIndex = source.findIndex((item) => String(item.id || "") === itemId);
+      if (detailIndex < 0) return fail("The selected service no longer exists. Refresh the admin editor and try again.", 409);
+      const detailedServices = [...source];
+      detailedServices[detailIndex] = { ...detailedServices[detailIndex], image: result.secure_url, publicId: result.public_id };
+      await SiteContent.findOneAndUpdate({ key: "global" }, { $set: { detailedServices }, $setOnInsert: { key: "global" } }, { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+    }
+    const updates = { [collection]: updatedItems };
+    if (collection === "services" && itemId && Array.isArray(existing?.detailedServices)) {
+      const detailedServices = [...existing.detailedServices];
+      const detailIndex = detailedServices.findIndex((item) => String(item.id || "") === itemId);
+      if (detailIndex >= 0) detailedServices[detailIndex] = { ...detailedServices[detailIndex], image: result.secure_url, publicId: result.public_id };
+      updates.detailedServices = detailedServices;
+    }
     await SiteContent.findOneAndUpdate(
       { key: "global" },
-      { $set: { [collection]: items }, $setOnInsert: { key: "global" } },
+      { $set: updates, $setOnInsert: { key: "global" } },
       { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
 
