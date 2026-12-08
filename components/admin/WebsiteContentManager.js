@@ -20,12 +20,26 @@ const emptyContent = {
 
 const itemFields = {
   healthPackages: [
-    ["name", "Package name", "text", true], ["price", "Price (optional)", "text"], ["description", "Description", "textarea"],
-    ["tests", "Included tests (one per line)", "list"], ["image", "Image path or URL", "text"], ["featured", "Featured package", "checkbox"], ["visible", "Show on website", "checkbox"]
+    ["name", "Package name", "text", true], ["category", "Package category", "text"], ["price", "Price (display as entered)", "text"],
+    ["shortDescription", "Short description (homepage)", "textarea"], ["description", "Full description", "textarea", true],
+    ["benefits", "Health benefits", "textarea"], ["suitable", "Who should consider this package", "textarea"],
+    ["tests", "Included tests (one per line)", "list"], ["preparation", "Preparation instructions", "textarea"],
+    ["fasting", "Fasting requirement", "text"], ["sampleType", "Sample type / collection", "text"],
+    ["reportTime", "Report turnaround time", "text"], ["duration", "Estimated visit duration", "text"],
+    ["includedServices", "Other inclusions / services (one per line)", "list"], ["terms", "Package notes and terms", "textarea"],
+    ["imageAlt", "Image description (alt text)", "text"], ["image", "Image path or URL", "text"],
+    ["featured", "Feature on homepage", "checkbox"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   services: [
-    ["name", "Service name", "text", true], ["category", "Category", "text"], ["description", "Description", "textarea"],
-    ["image", "Image path or URL", "text"], ["features", "Features (one per line)", "list"], ["visible", "Show on website", "checkbox"]
+    ["id", "URL ID (unique, e.g. pathology)", "text", true], ["name", "Service / diagnostic category name", "text", true],
+    ["category", "Group / department", "text"], ["headline", "Headline", "text"], ["shortDescription", "Short description (homepage)", "textarea"],
+    ["description", "Description / overview", "textarea", true], ["intro", "Detailed introduction (services page)", "textarea"],
+    ["detail", "Detailed explanation / methodology", "textarea"], ["areas", "What it helps detect or assess (one per line)", "list"],
+    ["tests", "Available tests / investigations (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"],
+    ["features", "Key highlights (one per line)", "list"], ["preparation", "Preparation instructions", "textarea"],
+    ["sampleType", "Sample types", "text"], ["reportTime", "Report turnaround information", "text"],
+    ["imageAlt", "Image description (alt text)", "text"], ["image", "Image path or URL", "text"],
+    ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   reviews: [
     ["name", "Display name", "text", true], ["rating", "Rating (1–5)", "number"], ["date", "Review date", "date"],
@@ -60,8 +74,8 @@ function normalizeContact(contact = {}) {
 }
 
 function newItem(key, existingItems = []) {
-  if (key === "healthPackages") return { name: "", price: "", description: "", tests: [], image: "", featured: false, visible: true };
-  if (key === "services") return { name: "", category: "", description: "", image: "", features: [], visible: true };
+  if (key === "healthPackages") return { name: "", category: "", price: "", shortDescription: "", description: "", benefits: "", suitable: "", tests: [], preparation: "", fasting: "", sampleType: "", reportTime: "", duration: "", includedServices: [], terms: "", imageAlt: "", image: "", featured: false, order: existingItems.length + 1, visible: true };
+  if (key === "services") return { id: "", name: "", category: "", headline: "", shortDescription: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], preparation: "", sampleType: "", reportTime: "", imageAlt: "", image: "", order: existingItems.length + 1, visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: Math.max(0, ...existingItems.map((item) => Number(item.order) || 0)) + 1, visible: true };
