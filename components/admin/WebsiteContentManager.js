@@ -58,17 +58,17 @@ function mergeServiceContent(services = [], detailedServices = []) {
   const byId = new Map();
   [...detailedServices, ...services].forEach((item, index) => {
     const id = item.id || String(item.name || `service-${index}`).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const merged = { ...(byId.get(id) || {}), ...item };
     byId.set(id, {
-      ...(byId.get(id) || {}),
-      ...item,
+      ...merged,
       id,
-      shortDescription: item.shortDescription || item.description || "",
-      description: item.description || item.intro || "",
-      intro: item.intro || item.description || "",
-      areas: Array.isArray(item.areas) ? item.areas : (Array.isArray(item.features) ? item.features : []),
-      tests: Array.isArray(item.tests) ? item.tests : [],
-      benefits: Array.isArray(item.benefits) ? item.benefits : [],
-      features: Array.isArray(item.features) ? item.features : []
+      shortDescription: merged.shortDescription || merged.description || "",
+      description: merged.description || merged.intro || "",
+      intro: merged.intro || merged.description || "",
+      areas: Array.isArray(merged.areas) ? merged.areas : (Array.isArray(merged.features) ? merged.features : []),
+      tests: Array.isArray(merged.tests) ? merged.tests : [],
+      benefits: Array.isArray(merged.benefits) ? merged.benefits : [],
+      features: Array.isArray(merged.features) ? merged.features : []
     });
   });
   return [...byId.values()];
