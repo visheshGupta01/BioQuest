@@ -209,13 +209,9 @@ function PackageCard({ item, index, onBook }) {
         <div className={`${styles.testDetails} ${expanded ? styles.testDetailsOpen : ""}`} aria-hidden={!expanded}>
           <h3>Included tests</h3>
           <ul>{item.tests.map((test) => <li key={test}><span>✓</span>{test}</li>)}</ul>
-          {item.preparation && <p className={styles.includedServices}><strong>Preparation:</strong> {item.preparation}</p>}
-          {item.fasting && <p className={styles.includedServices}><strong>Fasting:</strong> {item.fasting}</p>}
           {item.sampleType && <p className={styles.includedServices}><strong>Sample / collection:</strong> {item.sampleType}</p>}
-          {item.reportTime && <p className={styles.includedServices}><strong>Report time:</strong> {item.reportTime}</p>}
           {item.duration && <p className={styles.includedServices}><strong>Estimated visit duration:</strong> {item.duration}</p>}
           {item.includedServices.length > 0 && <><h3>Additional inclusions</h3><ul>{item.includedServices.map((service) => <li key={service}><span>✓</span>{service}</li>)}</ul></>}
-          {item.terms && <p className={styles.includedServices}><strong>Package notes:</strong> {item.terms}</p>}
         </div>
         <div className={styles.packageActions}>
           <button className={styles.primaryButton} type="button" onClick={() => onBook(item)}>Book Package <span>→</span></button>
@@ -229,7 +225,7 @@ function PackageCard({ item, index, onBook }) {
 export default function HealthPackagesPage() {
   const [packages, setPackages] = useState([]);
   const [contentLoading, setContentLoading] = useState(true);
-  const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] });
+  const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", rows: [] });
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [selected, setSelected] = useState(null);
   const promiseRef = useRef(null);
@@ -256,13 +252,9 @@ export default function HealthPackagesPage() {
             name: item.name || "Health Package",
             description: item.shortDescription || item.description || item.note || "",
             tests: Array.isArray(item.tests) ? item.tests : [],
-            preparation: item.preparation || "",
-            fasting: item.fasting || "",
             sampleType: item.sampleType || "",
-            reportTime: item.reportTime || "",
             duration: item.duration || "",
             includedServices: Array.isArray(item.includedServices) ? item.includedServices : [],
-            terms: item.terms || "",
             benefits: item.benefits || "Please contact BioQuest for package details.",
             suitable: item.suitable || "Please contact BioQuest to discuss suitability.",
             price: item.price || "",
