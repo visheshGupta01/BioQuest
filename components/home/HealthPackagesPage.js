@@ -250,7 +250,7 @@ export default function HealthPackagesPage() {
           return {
             number: String(index + 1).padStart(2, "0"),
             name: item.name || "Health Package",
-            description: item.shortDescription || item.description || item.note || "",
+            description: item.description || item.note || "",
             tests: Array.isArray(item.tests) ? item.tests : [],
             sampleType: item.sampleType || "",
             duration: item.duration || "",
@@ -328,7 +328,6 @@ export default function HealthPackagesPage() {
             </tbody>
           </table>
         </div>
-        <p className={styles.compareNote}>{comparisonTable.note || "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit."}</p>
       </section>
       )}
 
