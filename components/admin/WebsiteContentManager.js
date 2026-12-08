@@ -26,7 +26,7 @@ const itemFields = {
     ["fasting", "Fasting requirement", "text"], ["sampleType", "Sample type / collection", "text"],
     ["reportTime", "Report turnaround time", "text"], ["duration", "Estimated visit duration", "text"],
     ["includedServices", "Other inclusions / services (one per line)", "list"], ["terms", "Package notes and terms", "textarea"],
-    ["alt", "Image alt text", "text"], ["image", "Image path or URL", "text"],
+    ["imageAlt", "Image alt text", "text"], ["image", "Image path or URL", "text"],
     ["featured", "Feature on homepage", "checkbox"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   services: [
@@ -37,7 +37,7 @@ const itemFields = {
     ["tests", "Available tests / investigations (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"],
     ["features", "Key highlights (one per line)", "list"], ["preparation", "Preparation instructions", "textarea"],
     ["sampleType", "Sample types", "text"], ["reportTime", "Report turnaround information", "text"],
-    ["imageAlt", "Image description (alt text)", "text"], ["image", "Image path or URL", "text"],
+    ["alt", "Image description (alt text)", "text"], ["image", "Image path or URL", "text"],
     ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   reviews: [
