@@ -9,7 +9,6 @@ const sections = [
   { key: "trustStats", label: "Trust Section Analytics", description: "Manage the homepage trust metrics. Publish only verified figures; hidden metrics stay in the dashboard.", addLabel: "Add metric" },
   { key: "aboutGallery", label: "About Lab Images", description: "Upload and manage real BioQuest laboratory and infrastructure photographs.", addLabel: "Add lab image" },
   { key: "slideshowImages", label: "Homepage Slideshow", description: "Upload, order and publish the images in the homepage highlights slideshow.", addLabel: "Add slide" },
-  { key: "whyChooseFeatures", label: "Why Choose Us Features", description: "Manage the six homepage feature cards, including their descriptions.", addLabel: "Add feature" },
   { key: "detailedServices", label: "Detailed Service Categories", description: "Manage all 15 detailed diagnostic categories and their full page content.", addLabel: "Add category" },
   { key: "contact", label: "Opening Hours & Contact", description: "Manage weekly opening hours displayed on the homepage footer and contact page, alongside contact details." },
 ];
