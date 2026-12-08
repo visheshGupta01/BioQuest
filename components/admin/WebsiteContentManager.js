@@ -18,7 +18,7 @@ const emptyContent = {
     ["description", "Description", "textarea", true], ["benefits", "Health benefits", "textarea"],
     ["suitable", "Who should consider this package", "textarea"],
     ["tests", "Included tests (one per line)", "list"],
-    ["sampleType", "Sample type / collection", "text"], ["duration", "Estimated visit duration", "text"],
+    ["duration", "Estimated visit duration", "text"],
     ["includedServices", "Other inclusions / services (one per line)", "list"],
     ["imageAlt", "Image alt text", "text"], ["image", "Image path or URL", "text"],
     ["featured", "Feature on homepage", "checkbox"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
@@ -30,7 +30,7 @@ const emptyContent = {
     ["areas", "What it helps detect or assess (one per line)", "list"],
     ["tests", "Available tests / investigations (one per line)", "list"],
     ["benefits", "Diagnostic benefits (one per line)", "list"], ["features", "Key highlights (one per line)", "list"],
-    ["sampleType", "Sample types", "text"], ["alt", "Image description (alt text)", "text"],
+    ["alt", "Image description (alt text)", "text"],
     ["image", "Image path or URL", "text"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   reviews: [
@@ -86,8 +86,8 @@ function normalizeContact(contact = {}) {
 }
 
 function newItem(key, existingItems = []) {
-  if (key === "healthPackages") return { name: "", price: "", description: "", benefits: "", suitable: "", tests: [], sampleType: "", duration: "", includedServices: [], imageAlt: "", image: "", featured: false, order: existingItems.length + 1, visible: true };
-  if (key === "services") return { id: "", name: "", headline: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], sampleType: "", alt: "", image: "", order: existingItems.length + 1, visible: true };
+  if (key === "healthPackages") return { name: "", price: "", description: "", benefits: "", suitable: "", tests: [], duration: "", includedServices: [], imageAlt: "", image: "", featured: false, order: existingItems.length + 1, visible: true };
+  if (key === "services") return { id: "", name: "", headline: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], alt: "", image: "", order: existingItems.length + 1, visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: Math.max(0, ...existingItems.map((item) => Number(item.order) || 0)) + 1, visible: true };
@@ -174,12 +174,12 @@ export default function WebsiteContentManager() {
     try {
       const normalizeList = (value) => Array.isArray(value) ? value : String(value || "").split("\n").map((entry) => entry.trim()).filter(Boolean);
       const serviceContent = (content.services || []).map((service) => ({
-        ...service,
+        ...(({ sampleType, ...rest }) => rest)(service),
         areas: normalizeList(service.areas), tests: normalizeList(service.tests),
         benefits: normalizeList(service.benefits), features: normalizeList(service.features)
       })).map(({ featured, ...service }) => service);
       const packageContent = (content.healthPackages || []).map((item) => ({
-        ...item, tests: normalizeList(item.tests), includedServices: normalizeList(item.includedServices)
+        ...(({ sampleType, ...rest }) => rest)(item), tests: normalizeList(item.tests), includedServices: normalizeList(item.includedServices)
       }));
       const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, healthPackages: packageContent, services: serviceContent, detailedServices: serviceContent, reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
