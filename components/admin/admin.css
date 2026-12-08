@@ -226,3 +226,10 @@
  .bq-admin-shell .cms-panel{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.bq-admin-shell .bq-admin-sidebar{transition:none!important}}
+
+
+/* Keep admin dashboard typography plain and consistent */
+.bq-admin-shell,
+.bq-admin-shell * {
+  font-style: normal !important;
+}
