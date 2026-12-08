@@ -13,32 +13,25 @@ const sections = [
 ];
 
 const emptyContent = {
-  healthPackages: [], healthPackageTable: { title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", note: "Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.", rows: [] }, services: [], reviews: [], trustStats: [], aboutGallery: [], slideshowImages: [], whyChooseFeatures: [], detailedServices: [],
-  contact: { phone: "", whatsapp: "", email: "", address: "", mapUrl: "", hoursNote: "", weeklyHours: { open: "", close: "", closed: false }, sundayHours: { open: "", close: "", closed: false } }
-};
-
-const itemFields = {
   healthPackages: [
-    ["name", "Package name", "text", true], ["category", "Package category", "text"], ["price", "Price (display as entered)", "text"],
-    ["shortDescription", "Short description (homepage)", "textarea"], ["description", "Full description", "textarea", true],
-    ["benefits", "Health benefits", "textarea"], ["suitable", "Who should consider this package", "textarea"],
-    ["tests", "Included tests (one per line)", "list"], ["preparation", "Preparation instructions", "textarea"],
-    ["fasting", "Fasting requirement", "text"], ["sampleType", "Sample type / collection", "text"],
-    ["reportTime", "Report turnaround time", "text"], ["duration", "Estimated visit duration", "text"],
-    ["includedServices", "Other inclusions / services (one per line)", "list"], ["terms", "Package notes and terms", "textarea"],
+    ["name", "Package name", "text", true], ["price", "Price", "text"],
+    ["description", "Description", "textarea", true], ["benefits", "Health benefits", "textarea"],
+    ["suitable", "Who should consider this package", "textarea"],
+    ["tests", "Included tests (one per line)", "list"],
+    ["sampleType", "Sample type / collection", "text"], ["duration", "Estimated visit duration", "text"],
+    ["includedServices", "Other inclusions / services (one per line)", "list"],
     ["imageAlt", "Image alt text", "text"], ["image", "Image path or URL", "text"],
     ["featured", "Feature on homepage", "checkbox"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   services: [
     ["id", "URL ID (unique, e.g. pathology)", "text", true], ["name", "Service / diagnostic category name", "text", true],
-    ["category", "Group / department", "text"], ["headline", "Headline", "text"], ["shortDescription", "Short description (homepage)", "textarea"],
-    ["description", "Description / overview", "textarea", true], ["intro", "Detailed introduction (services page)", "textarea"],
-    ["detail", "Detailed explanation / methodology", "textarea"], ["areas", "What it helps detect or assess (one per line)", "list"],
-    ["tests", "Available tests / investigations (one per line)", "list"], ["benefits", "Diagnostic benefits (one per line)", "list"],
-    ["features", "Key highlights (one per line)", "list"], ["preparation", "Preparation instructions", "textarea"],
-    ["sampleType", "Sample types", "text"], ["reportTime", "Report turnaround information", "text"],
-    ["alt", "Image description (alt text)", "text"], ["image", "Image path or URL", "text"],
-    ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
+    ["headline", "Headline", "text"], ["description", "Description", "textarea", true],
+    ["intro", "Detailed description", "textarea"], ["detail", "Detailed explanation / methodology", "textarea"],
+    ["areas", "What it helps detect or assess (one per line)", "list"],
+    ["tests", "Available tests / investigations (one per line)", "list"],
+    ["benefits", "Diagnostic benefits (one per line)", "list"], ["features", "Key highlights (one per line)", "list"],
+    ["sampleType", "Sample types", "text"], ["alt", "Image description (alt text)", "text"],
+    ["image", "Image path or URL", "text"], ["order", "Display order", "number"], ["visible", "Show on website", "checkbox"]
   ],
   reviews: [
     ["name", "Display name", "text", true], ["rating", "Rating (1–5)", "number"], ["date", "Review date", "date"],
@@ -93,8 +86,8 @@ function normalizeContact(contact = {}) {
 }
 
 function newItem(key, existingItems = []) {
-  if (key === "healthPackages") return { name: "", category: "", price: "", shortDescription: "", description: "", benefits: "", suitable: "", tests: [], preparation: "", fasting: "", sampleType: "", reportTime: "", duration: "", includedServices: [], terms: "", imageAlt: "", image: "", featured: false, order: existingItems.length + 1, visible: true };
-  if (key === "services") return { id: "", name: "", category: "", headline: "", shortDescription: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], preparation: "", sampleType: "", reportTime: "", alt: "", image: "", order: existingItems.length + 1, visible: true };
+  if (key === "healthPackages") return { name: "", price: "", description: "", benefits: "", suitable: "", tests: [], sampleType: "", duration: "", includedServices: [], imageAlt: "", image: "", featured: false, order: existingItems.length + 1, visible: true };
+  if (key === "services") return { id: "", name: "", headline: "", description: "", intro: "", detail: "", areas: [], tests: [], benefits: [], features: [], sampleType: "", alt: "", image: "", order: existingItems.length + 1, visible: true };
   if (key === "reviews") return { name: "", rating: 5, date: "", text: "", approved: false };
   if (key === "aboutGallery") return { title: "", image: "", publicId: "" };
   if (key === "slideshowImages") return { title: "", alt: "", image: "", publicId: "", order: Math.max(0, ...existingItems.map((item) => Number(item.order) || 0)) + 1, visible: true };
@@ -179,8 +172,16 @@ export default function WebsiteContentManager() {
   async function saveAll() {
     setSaving(true); setError(""); setNotice("");
     try {
-      const serviceContent = (content.services || []).map(({ featured, ...service }) => service);
-      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, services: serviceContent, detailedServices: serviceContent, reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
+      const normalizeList = (value) => Array.isArray(value) ? value : String(value || "").split("\n").map((entry) => entry.trim()).filter(Boolean);
+      const serviceContent = (content.services || []).map((service) => ({
+        ...service,
+        areas: normalizeList(service.areas), tests: normalizeList(service.tests),
+        benefits: normalizeList(service.benefits), features: normalizeList(service.features)
+      })).map(({ featured, ...service }) => service);
+      const packageContent = (content.healthPackages || []).map((item) => ({
+        ...item, tests: normalizeList(item.tests), includedServices: normalizeList(item.includedServices)
+      }));
+      const response = await fetch("/api/admin/site-content", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: { ...content, healthPackages: packageContent, services: serviceContent, detailedServices: serviceContent, reviews: (content.reviews || []).map(({ featured, ...review }) => review) } }) });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
       setContent({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) });
@@ -237,7 +238,7 @@ export default function WebsiteContentManager() {
                   {type === "checkbox" ? <span className="site-content-check"><input type="checkbox" checked={Boolean(item[field])} onChange={(e) => updateItem(index, field, e.target.checked)} /> {label}</span> : <>
                     <span>{label}{required ? " *" : ""}</span>
                     {type === "textarea" ? <textarea rows={3} required={Boolean(required)} value={item[field] || ""} onChange={(e) => updateItem(index, field, e.target.value)} /> :
-                    type === "list" ? <textarea rows={3} value={(item[field] || []).join("\n")} onChange={(e) => updateItem(index, field, e.target.value.split("\n").map((v) => v.trim()).filter(Boolean))} placeholder="One item per line" /> :
+                    type === "list" ? <textarea rows={4} value={Array.isArray(item[field]) ? item[field].join("\n") : (item[field] || "")} onChange={(e) => updateItem(index, field, e.target.value)} placeholder="Enter one item per line" /> :
                     <input type={type} required={Boolean(required)} min={type === "number" && field === "rating" ? 1 : undefined} max={field === "rating" ? 5 : undefined} value={item[field] ?? ""} onChange={(e) => updateItem(index, field, type === "number" ? Number(e.target.value) : e.target.value)} />}
                   </>}
                 </label>)}
