@@ -239,6 +239,16 @@ export default function HealthPackagesPage() {
         setComparisonTable({
           title: displayText(table.title, "Compare Our Health Packages"),
           description: displayText(table.description, "Compare the included screening tests before choosing a package."),
+          note: displayText(table.note),
+          includedTestsLabel: displayText(table.includedTestsLabel, "Included test"),
+          showIncludedTests: table.showIncludedTests !== false,
+          showPackageServices: table.showPackageServices !== false,
+          serviceLabel: displayText(table.serviceLabel, "Package services"),
+          serviceValues: table.serviceValues && typeof table.serviceValues === "object" ? table.serviceValues : {},
+          showPackagePrice: table.showPackagePrice !== false,
+          showNextStep: table.showNextStep !== false,
+          nextStepLabel: displayText(table.nextStepLabel, "Next step"),
+          bookButtonText: displayText(table.bookButtonText, "Book"),
           rows: Array.isArray(table.rows) ? table.rows.filter((row) => row && typeof row === "object") : []
         });
       }
@@ -323,7 +333,7 @@ export default function HealthPackagesPage() {
         </div>
         <div className={styles.compareWrap}>
           <table className={styles.compareTable}>
-            <thead><tr><th>Included test</th>{packages.map((item) => <th key={item.number}>{item.name}</th>)}</tr></thead>
+            <thead><tr><th>{comparisonTable.includedTestsLabel || "Included test"}</th>{packages.map((item) => <th key={item.number}>{item.name}</th>)}</tr></thead>
             <tbody>
               {comparisonTable.showIncludedTests !== false && [...new Set(packages.flatMap((item) => item.tests))].map((test) => (
                 <tr key={test}><th scope="row">{test}</th>{packages.map((item) => <td key={item.number}>{item.tests.includes(test) ? <span className={styles.checkMark} aria-label="Included">✓</span> : <span className={styles.notIncluded}>—</span>}</td>)}</tr>
