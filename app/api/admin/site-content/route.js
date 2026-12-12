@@ -12,7 +12,7 @@ export async function GET(request) {
   if (!(await authorised(request))) return fail("Unauthorised.", 401);
   try {
     return await withPostgres(async ({ db }) => {
-      const content = await readStructuredSiteContent(db);
+      const content = await readStructuredSiteContent(db, true);
       return NextResponse.json({ success: true, content, storage: "postgres-relational" }, { headers: { "Cache-Control": "no-store" } });
     });
   } catch (error) {
