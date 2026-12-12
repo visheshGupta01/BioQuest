@@ -37,22 +37,13 @@ function ReviewCard({ review }) {
   );
 }
 
-export default function PatientReviews() {
+export default function PatientReviews({ initialReviews = [] }) {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
-  const [managedReviews, setManagedReviews] = useState(null);
-  const [reviewsLoading, setReviewsLoading] = useState(true);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.configured && Array.isArray(data.content?.reviews)) {
-        const approved = data.content.reviews.filter((item) => item.approved === true).map((item, index) => ({ ...item, id: item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
-        setManagedReviews(approved);
-      }
-    }).catch(() => {}).finally(() => { if (active) setReviewsLoading(false); });
-    return () => { active = false; };
-  }, []);
-  const reviews = managedReviews || [];
+  const managedReviews = initialReviews
+    .filter((item) => item && item.approved === true)
+    .map((item, index) => ({ ...item, id: item.id || item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
+  const reviews = managedReviews;
   const [duration, setDuration] = useState(48);
 
   useEffect(() => {
