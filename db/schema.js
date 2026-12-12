@@ -73,7 +73,7 @@ export const healthPackages = pgTable("health_packages", {
   image: text("image").notNull().default(""), originalImage: text("original_image"), storageKey: text("storage_key"),
   imageAlt: text("image_alt").notNull().default(""), featured: boolean("featured").notNull().default(false),
   visible: boolean("visible").notNull().default(true), displayOrder: integer("display_order").notNull().default(0),
-}, (t) => [index("health_packages_visible_order_idx").on(t.visible, t.displayOrder)]);
+}, (t) => [uniqueIndex("health_packages_name_unique").on(t.name), index("health_packages_visible_order_idx").on(t.visible, t.displayOrder)]);
 export const services = pgTable("services", {
   id: text("id").primaryKey(), name: text("name").notNull(), category: text("category").notNull().default("Diagnostics"),
   headline: text("headline").notNull().default(""), description: text("description").notNull().default(""),
