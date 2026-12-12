@@ -12,6 +12,8 @@ import Footer from "../components/layout/Footer";
 import { getPublicSiteContent } from "../lib/public-site-content";
 
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Diagnostic Laboratory & Pathology Testing",
   description: "BioQuest Pathlabs offers diagnostic laboratory services, pathology testing and preventive health checkup packages. Explore services and enquire about appointments.",
