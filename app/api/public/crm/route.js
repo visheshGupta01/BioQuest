@@ -167,13 +167,18 @@ export async function POST(request) {
     });
 
     // Save to the CRM first. Email is a notification and must not undo a saved booking.
-    const { env } = await getCloudflareContext({ async: true });
-    const emailSent = await sendBookingNotification(env, {
-      contact,
-      bookingData: type === "booking" ? bookingData : enquiryData,
-      recordId: saved.id,
-      type,
-    });
+    let emailSent = false;
+    try {
+      const { env } = await getCloudflareContext({ async: true });
+      emailSent = await sendBookingNotification(env, {
+        contact,
+        bookingData: type === "booking" ? bookingData : enquiryData,
+        recordId: saved.id,
+        type,
+      });
+    } catch (emailContextError) {
+      console.error("BioQuest email runtime context unavailable; CRM record is saved:", emailContextError);
+    }
 
     return NextResponse.json({
       success: true,
