@@ -7,6 +7,11 @@
     "nodejs_compat"
   ],
   "upload_source_maps": true,
+  "vars": {
+    "BETTER_AUTH_URL": "https://bioquestpathlabs.com",
+    "ADMIN_EMAIL": "visheshgupta890@gmail.com",
+    "RESEND_FROM": "BioQuest Pathlabs <notifications@bioquestpathlabs.com>"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
