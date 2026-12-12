@@ -83,6 +83,9 @@ export const services = pgTable("services", {
   image: text("image").notNull().default(""), originalImage: text("original_image"), storageKey: text("storage_key"),
   visible: boolean("visible").notNull().default(true), displayOrder: integer("display_order").notNull().default(0),
 }, (t) => [index("services_visible_order_idx").on(t.visible, t.displayOrder)]);
+export const healthServiceCatalog = pgTable("health_service_catalog", {
+  id: uuid("id").primaryKey().defaultRandom(), name: text("name").notNull(),
+}, (t) => [uniqueIndex("health_service_catalog_name_unique").on(t.name)]);
 export const healthTests = pgTable("health_tests", {
   id: uuid("id").primaryKey().defaultRandom(), name: text("name").notNull(), category: text("category").notNull().default(""),
   description: text("description").notNull().default(""), visible: boolean("visible").notNull().default(true),
