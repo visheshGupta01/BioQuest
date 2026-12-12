@@ -20,38 +20,6 @@ export default function ServicesBento({ initialServices = [] }) {
   const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((data) => {
-        if (!active || !data.success) return;
-        const publishedServices = Array.isArray(data.content?.services)
-          ? data.content.services
-              .filter((service) => service && service.visible !== false && service.name)
-              .map((service, index) => ({ ...service, _position: index }))
-              .sort((a, b) => {
-                const aOrder = Number(a.order);
-                const bOrder = Number(b.order);
-                const aHasOrder = Number.isFinite(aOrder) && a.order !== undefined && a.order !== null && a.order !== "";
-                const bHasOrder = Number.isFinite(bOrder) && b.order !== undefined && b.order !== null && b.order !== "";
-                if (aHasOrder && bHasOrder && aOrder !== bOrder) return aOrder - bOrder;
-                if (aHasOrder !== bHasOrder) return aHasOrder ? -1 : 1;
-                return a._position - b._position;
-              })
-              .slice(0, 3)
-          : [];
-        setServices(publishedServices);
-      })
-      .catch(() => {
-        if (active) setServices([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => { active = false; };
-  }, []);
-
-  useEffect(() => {
     const target = gridRef.current;
     if (!target || hasEntered || services.length === 0) return;
 
