@@ -5,6 +5,7 @@ import { getAdminSession } from "../../../../../lib/admin-auth";
 import { withPostgres } from "../../../../../lib/postgres";
 import { updateStructuredImage } from "../../../../../lib/site-content-db";
 import { getOptimizedR2ImageUrl, getR2PublicUrl } from "../../../../../lib/r2-images";
+import { invalidatePublicSiteContentCache } from "../../../../../lib/public-site-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,7 +47,10 @@ export async function POST(request) {
     const originalUrl = `${getR2PublicUrl(env)}/${key}`;
     const optimizedUrl = getOptimizedR2ImageUrl(key, undefined, env);
     const imageFields = { image: optimizedUrl, originalImage: originalUrl, storageKey: key };
-    if (itemId) await withPostgres(({ db }) => updateStructuredImage(db, collection, index, itemId, imageFields));
+    if (itemId) {
+      await withPostgres(({ db }) => updateStructuredImage(db, collection, index, itemId, imageFields));
+      await invalidatePublicSiteContentCache();
+    }
     return NextResponse.json({
       success: true, saved: true,
       image: { url: optimizedUrl, originalUrl, storageKey: key, width: null, height: null, format: EXTENSIONS[file.type] },
