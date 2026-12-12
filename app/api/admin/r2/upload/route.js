@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getAdminSession } from "../../../../../lib/admin-auth";
@@ -59,7 +60,7 @@ export async function POST(request) {
     });
 
     await withPostgres(async ({ db }) => {
-      const [doc] = await db.select().from(siteContent).where((await import("drizzle-orm")).eq(siteContent.key, "global")).limit(1);
+      const [doc] = await db.select().from(siteContent).where(eq(siteContent.key, "global")).limit(1);
       const existing = doc?.content || {};
       const items = Array.isArray(existing[collection]) ? [...existing[collection]] : [];
       const targetIndex = collection === "services" && itemId
