@@ -28,6 +28,9 @@ CREATE TABLE IF NOT EXISTS service_tests (
  test_id uuid NOT NULL REFERENCES health_tests(id) ON DELETE CASCADE, display_order integer NOT NULL DEFAULT 0,
  PRIMARY KEY(service_id,test_id)
 );
+CREATE TABLE IF NOT EXISTS health_service_catalog (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL UNIQUE
+);
 CREATE TABLE IF NOT EXISTS package_service_items (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), package_id uuid NOT NULL REFERENCES health_packages(id) ON DELETE CASCADE,
  service_id uuid NOT NULL REFERENCES health_service_catalog(id) ON DELETE CASCADE, display_order integer NOT NULL DEFAULT 0
@@ -76,6 +79,3 @@ CREATE TABLE IF NOT EXISTS package_table_values (
 );
 -- The old JSONB record is intentionally retained temporarily for rollback and inspection.
 
-CREATE TABLE IF NOT EXISTS health_service_catalog (
- id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL UNIQUE
-);
