@@ -136,7 +136,7 @@ export default function CrmWorkspace() {
       {modal && (
         <div className="crm-modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setModal(""); }}>
           <form className="crm-modal crm-create-form" onSubmit={submitCreate}>
-            <div className="crm-modal-head"><div><span className="cms-kicker">NEW CRM RECORD</span><h2>{modal === "booking" ? "Create booking" : "Create enquiry"}</h2><p>Contact details are matched by phone number.</p></div><button type="button" className="crm-close" onClick={() => setModal("")}>×</button></div>
+            <div className="crm-modal-head"><div><span className="cms-kicker">NEW CRM RECORD</span><h2>{modal === "booking" ? "Create booking" : "Create enquiry"}</h2><p>Contact details are matched by phone number.</p></div><button type="button" className="crm-close" aria-label="Close create record dialog" onClick={() => setModal("")}>×</button></div>
             <div className="crm-form-grid">
               <label className="crm-detail-field"><span>Customer name *</span><input required maxLength={120} value={form.name} onChange={(e) => setForm({...form,name:e.target.value})}/></label>
               <label className="crm-detail-field"><span>Phone *</span><input required maxLength={24} value={form.phone} onChange={(e) => setForm({...form,phone:e.target.value})}/></label>
