@@ -88,26 +88,26 @@ export default function BookingSection({ initialPackages = [], initialServices =
           <h2>Book a test in a few easy steps.</h2>
           <p>Tell us what you need and our team will confirm your appointment shortly.</p>
           <form className="form" onSubmit={handleSubmit}>
-            <select className="input" id="package-select" name="service" defaultValue="" required disabled={serviceOptions.length === 0}>
+            <label className="booking-field"><span>Test or health package *</span><select className="input" id="package-select" name="service" defaultValue="" required disabled={serviceOptions.length === 0}>
               <option value="" disabled>{serviceOptions.length ? "Select a test or package" : "Contact us for available tests and packages"}</option>
               {serviceOptions.map((name) => <option key={name} value={name}>{name}</option>)}
               <option value="Other diagnostic service">Other diagnostic service</option>
-            </select>
-            <select className="input" name="collectionType" defaultValue="" required>
+            </select></label>
+            <label className="booking-field"><span>Sample collection preference *</span><select className="input" name="collectionType" defaultValue="" required>
               <option value="" disabled>Choose collection type</option>
               <option value="At a BioQuest centre">At a BioQuest centre</option>
               <option value="Home sample collection">Home sample collection</option>
-            </select>
-            <input className="input" type="date" name="appointmentDate" min={minimumDate || undefined} required />
-            <select className="input" name="appointmentTime" defaultValue="" required>
+            </select></label>
+            <label className="booking-field"><span>Preferred appointment date *</span><input className="input" type="date" name="appointmentDate" min={minimumDate || undefined} required /></label>
+            <label className="booking-field"><span>Preferred appointment time *</span><select className="input" name="appointmentTime" defaultValue="" required>
               <option value="" disabled>Preferred time</option>
               <option value="07:00">Morning · 7–10 AM</option>
               <option value="10:00">Midday · 10 AM–2 PM</option>
               <option value="16:00">Evening · 4–8 PM</option>
-            </select>
-            <input className="input" name="name" placeholder="Full name" autoComplete="name" maxLength={120} required />
-            <input className="input" name="phone" type="tel" placeholder="Phone number" autoComplete="tel" maxLength={24} required />
-            <input className="input full" name="email" type="email" placeholder="Email address (optional)" autoComplete="email" maxLength={254} />
+            </select></label>
+            <label className="booking-field"><span>Full name *</span><input className="input" name="name" autoComplete="name" maxLength={120} required /></label>
+            <label className="booking-field"><span>Phone number *</span><input className="input" name="phone" type="tel" autoComplete="tel" maxLength={24} required /></label>
+            <label className="booking-field full"><span>Email address (optional)</span><input className="input" name="email" type="email" autoComplete="email" maxLength={254} /></label>
             <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
               <label htmlFor="booking-website">Leave this field empty</label>
               <input id="booking-website" name="website" tabIndex={-1} autoComplete="off" />
