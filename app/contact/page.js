@@ -3,7 +3,7 @@ import ContactPage from "../../components/home/ContactPage";
 import Footer from "../../components/layout/Footer";
 
 export const metadata = {
-  title: "Contact BioQuest Pathlabs",
+  title: "Contact Us",
   description: "Contact BioQuest Pathlabs for pathology tests, diagnostic services, preventive health packages and appointment enquiries.",
   alternates: { canonical: "/contact" },
   openGraph: {
