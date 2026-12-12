@@ -63,9 +63,8 @@ export default function HeroSlideshow({ initialSlides = [] }) {
   return (
     <section
       ref={rootRef}
-      className={`hero-slideshow-section ${inView ? "is-visible" : ""} ${slidesLoading ? "is-loading" : ""}`}
+      className={`hero-slideshow-section ${inView ? "is-visible" : ""}`}
       aria-label="BioQuest highlights"
-      aria-busy={slidesLoading}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
