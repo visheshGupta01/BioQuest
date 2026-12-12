@@ -164,6 +164,7 @@ export default function WebsiteContentManager() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState("");
+  const [migratingImages, setMigratingImages] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [collapsedItems, setCollapsedItems] = useState({});
@@ -192,6 +193,28 @@ export default function WebsiteContentManager() {
     return () => { alive = false; };
   }, []);
 
+  async function migrateCloudinaryImages() {
+    setMigratingImages(true); setError(""); setNotice("");
+    let migrated = 0;
+    try {
+      let remaining = 1;
+      let batches = 0;
+      while (remaining > 0 && batches < 100) {
+        const response = await fetch("/api/admin/r2/migrate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ limit: 8 }) });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Image migration failed.");
+        migrated += Number(result.migrated || 0);
+        remaining = Number(result.remaining || 0);
+        batches += 1;
+        setNotice(`Migrating images to R2… ${migrated} copied, ${remaining} remaining.`);
+        if (!result.migrated && remaining > 0) throw new Error("Migration made no progress. Check the Worker logs before retrying.");
+      }
+      if (remaining > 0) throw new Error("Migration paused after 100 batches. Run it again to continue.");
+      setNotice(migrated ? `Migration complete. ${migrated} Cloudinary image(s) copied to R2. Original Cloudinary files were left untouched.` : "No Cloudinary images were found. Your image library is already migrated.");
+    } catch (e) { setError(e.message); }
+    finally { setMigratingImages(false); }
+  }
+
   async function uploadContentImage(index, file, collection, folder) {
     if (!file) return;
     setError(""); setNotice(""); setUploadingImage(`${collection}-${index}`);
@@ -202,10 +225,10 @@ export default function WebsiteContentManager() {
     form.append("index", String(index));
     if (collection === "services") form.append("itemId", content.services[index]?.id || "");
     try {
-      const response = await fetch("/api/admin/cloudinary/upload", { method: "POST", body: form });
+      const response = await fetch("/api/admin/r2/upload", { method: "POST", body: form });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
-      setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.secureUrl, publicId: result.image.publicId } : item) }));
+      setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.url, originalImage: result.image.originalUrl, storageKey: result.image.storageKey, publicId: result.image.storageKey } : item) }));
       setNotice(`Image uploaded and saved to MongoDB for ${collection === "slideshowImages" ? "the homepage slideshow" : collection === "services" ? "the services section" : collection === "healthPackages" ? "health packages" : "the website content"}. You can still use Save & publish for any other edits.`);
     } catch (e) { setError(e.message); }
     finally { setUploadingImage(""); }
@@ -300,7 +323,7 @@ export default function WebsiteContentManager() {
   return <div className="crm-workspace">
     <div className="crm-heading">
       <div><span className="cms-kicker">PUBLIC WEBSITE MANAGEMENT</span><h1>Website content</h1><p>Manage the information displayed across BioQuest’s public website.</p></div>
-      <div className="crm-heading-actions"><a className="cms-button secondary" href="/" target="_blank" rel="noreferrer">↗ View website</a><button className="cms-button primary" onClick={saveAll} disabled={loading || saving}>{saving ? "Saving…" : "Save & publish"}</button></div>
+      <div className="crm-heading-actions"><button className="cms-button secondary" type="button" onClick={migrateCloudinaryImages} disabled={migratingImages || loading || saving}>{migratingImages ? "Migrating images…" : "Migrate Cloudinary images"}</button><a className="cms-button secondary" href="/" target="_blank" rel="noreferrer">↗ View website</a><button className="cms-button primary" onClick={saveAll} disabled={loading || saving}>{saving ? "Saving…" : "Save & publish"}</button></div>
     </div>
     {error && <div className="crm-alert error" role="alert">{error}</div>}
     {notice && <div className="crm-alert success" role="status">{notice}</div>}
@@ -399,7 +422,7 @@ export default function WebsiteContentManager() {
               </div>}
               {(active === "aboutGallery" || active === "slideshowImages" || active === "services" || active === "healthPackages") && <div className="site-content-fields">
                 <label className="crm-detail-field site-content-full"><span>Upload image (JPG, PNG, WEBP or AVIF · max 8 MB)</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploadingImage === `${active}-${index}`} onChange={(e) => uploadContentImage(index, e.target.files?.[0], active, active === "slideshowImages" ? "homepage-slideshow" : active === "services" ? "services" : active === "healthPackages" ? "health-packages" : "about-lab")} />{uploadingImage === `${active}-${index}` && <small className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Uploading image…</small> }</label>
-                {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudinary · {item.publicId}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
+                {item.image ? <div className="crm-detail-field site-content-full"><span>Image preview</span><img src={item.image} alt={item.alt || item.title || "Image preview"} style={{ width: "100%", maxWidth: 440, maxHeight: 240, objectFit: "cover", borderRadius: 12 }} /><small className="crm-muted">Cloudflare R2 · {item.storageKey || item.publicId || "Existing image"}</small></div> : <p className="site-content-empty">No image uploaded yet.</p>}
               </div>}
               </>}
             </article>)}
