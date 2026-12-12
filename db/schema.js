@@ -102,7 +102,8 @@ export const serviceTests = pgTable("service_tests", {
 }, (t) => [primaryKey({ columns: [t.serviceId, t.testId] })]);
 export const packageServiceItems = pgTable("package_service_items", {
   id: uuid("id").primaryKey().defaultRandom(), packageId: uuid("package_id").notNull().references(() => healthPackages.id, { onDelete: "cascade" }),
-  name: text("name").notNull(), displayOrder: integer("display_order").notNull().default(0),
+  serviceId: uuid("service_id").notNull().references(() => healthServiceCatalog.id, { onDelete: "cascade" }),
+  displayOrder: integer("display_order").notNull().default(0),
 });
 export const reviews = pgTable("reviews", {
   id: uuid("id").primaryKey().defaultRandom(), name: text("name").notNull(), rating: integer("rating").notNull().default(5),
