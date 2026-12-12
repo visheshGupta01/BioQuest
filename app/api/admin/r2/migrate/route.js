@@ -60,7 +60,7 @@ export async function POST(request) {
             httpMetadata: { contentType, cacheControl: "public, max-age=31536000, immutable" },
             customMetadata: { migratedFrom: "cloudinary" },
           });
-          saved = { key, originalUrl: `${getR2PublicUrl()}/${key}`, url: getOptimizedR2ImageUrl(key) };
+          saved = { key, originalUrl: `${getR2PublicUrl(env)}/${key}`, url: getOptimizedR2ImageUrl(key, undefined, env) };
           urlToResult.set(oldUrl, saved);
           migrated += 1;
         }
