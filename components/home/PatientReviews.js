@@ -59,7 +59,7 @@ export default function PatientReviews({ initialReviews = [] }) {
     const observer = new ResizeObserver(updateDuration);
     observer.observe(group);
     return () => observer.disconnect();
-  }, [reviews]);
+  }, [reviews.length]);
 
   const hasReviews = reviews.length > 0;
 
