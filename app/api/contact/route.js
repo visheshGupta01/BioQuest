@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { withPostgres } from "../../../lib/postgres";
 import { crmCustomers, crmEnquiries, crmActivities } from "../../../db/schema";
 
@@ -26,9 +27,7 @@ function failure(message, status, error) {
   return NextResponse.json({
     ok: false,
     error: message,
-    ...(process.env.NODE_ENV === "development" && error
-      ? { debugReason: `${error.name || "Error"} — ${error.message || "Unknown error"}` }
-      : {}),
+
   }, { status });
 }
 
@@ -129,9 +128,10 @@ export async function POST(request) {
     }
 
     // Email is a notification; a mail failure must not discard the CRM enquiry.
-    const apiKey = process.env.RESEND_API_KEY;
-    const recipient = process.env.BIOQUEST_CONTACT_TO || "bioquestdiagnosticscenter@gmail.com";
-    const sender = process.env.RESEND_FROM_EMAIL;
+    const { env } = await getCloudflareContext({ async: true });
+    const apiKey = env.RESEND_API_KEY || process.env.RESEND_API_KEY;
+    const recipient = env.BIOQUEST_CONTACT_TO || process.env.BIOQUEST_CONTACT_TO || "bioquestdiagnosticscenter@gmail.com";
+    const sender = env.RESEND_FROM_EMAIL || process.env.RESEND_FROM_EMAIL;
 
     if (!apiKey || !sender) {
       console.error("BioQuest contact email is not configured. CRM enquiry saved:", String(enquiry.id));
