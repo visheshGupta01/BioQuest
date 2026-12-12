@@ -37,5 +37,6 @@ jobs:
       - name: Disable remote Hyperdrive for isolated CI build
         run: |
           sed -i 's/"remote": true/"remote": false/' wrangler.jsonc
+          sed -i '/"remote": false/a\      "localConnectionString": "postgres://ci:ci@127.0.0.1:5432/ci",' wrangler.jsonc
       - name: Build for Cloudflare Workers
         run: npm run build:cloudflare
