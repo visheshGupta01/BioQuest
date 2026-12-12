@@ -75,3 +75,7 @@ CREATE TABLE IF NOT EXISTS package_table_values (
  PRIMARY KEY(row_id,package_id)
 );
 -- The old JSONB record is intentionally retained temporarily for rollback and inspection.
+
+CREATE TABLE IF NOT EXISTS health_service_catalog (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL UNIQUE
+);
