@@ -6,6 +6,13 @@ CREATE TABLE IF NOT EXISTS health_packages (
  featured boolean NOT NULL DEFAULT false, visible boolean NOT NULL DEFAULT true, display_order integer NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS health_packages_visible_order_idx ON health_packages(visible, display_order);
+-- Additional package fields required by the current CMS editor.
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS short_description text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS category text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS preparation text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS fasting text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS report_time text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS terms text NOT NULL DEFAULT '';
 CREATE TABLE IF NOT EXISTS services (
  id text PRIMARY KEY, name text NOT NULL, category text NOT NULL DEFAULT 'Diagnostics', headline text NOT NULL DEFAULT '',
  description text NOT NULL DEFAULT '', intro text NOT NULL DEFAULT '', detail text NOT NULL DEFAULT '',
