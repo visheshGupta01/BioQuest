@@ -72,7 +72,7 @@ export default function PatientReviews({ initialReviews = [] }) {
           <p>Your trust inspires us to deliver accurate diagnostics and exceptional care.</p>
         </header>
 
-        {reviewsLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading patient reviews">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : hasReviews ? (
+        {hasReviews ? (
           <div className="patient-reviews-viewport" aria-label="Patient testimonials">
             <div className={`patient-reviews-track${reviews.length === 1 ? " patient-reviews-track--single" : ""}`} style={{ "--review-marquee-duration": `${duration}s` }}>
               <div className="patient-reviews-group" ref={groupRef}>
