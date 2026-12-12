@@ -4,7 +4,8 @@ import { crmCustomers, crmEnquiries, crmBookings, crmActivities } from "../../..
 
 export const dynamic = "force-dynamic";
 
-const fail = (message, status = 400) =>\n  NextResponse.json({ success: false, message }, { status });
+const fail = (message, status = 400) =>
+  NextResponse.json({ success: false, message }, { status });
 
 const clean = (value, max = 500) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
