@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "../../../../lib/admin-auth";
-import connectToDatabase from "../../../../lib/mongodb";
-import SiteContent from "../../../../models/SiteContent";
+import { withPostgres } from "../../../../lib/postgres";
+import { siteContent } from "../../../../db/schema";
+import { eq } from "drizzle-orm";
 import { DEFAULT_WHY_CHOOSE_FEATURES, DEFAULT_DETAILED_SERVICES } from "../../../../lib/site-content-detail-defaults";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const SECTIONS = ["healthPackages", "healthTestCatalog", "healthServiceCatalog", "healthPackageTable", "services", "reviews", "contact", "trustStats", "aboutGallery", "slideshowImages", "whyChooseFeatures", "detailedServices"];
@@ -56,33 +56,38 @@ async function authorised(request) {
   return Boolean(await getAdminSession(request.headers));
 }
 function serialize(doc) {
-  if (!doc) return { ...DEFAULTS };
-  const result = {};
-  for (const key of SECTIONS) result[key] = doc[key] ?? DEFAULTS[key];
-  return result;
+  const stored = doc?.content || {};
+  return Object.fromEntries(SECTIONS.map((key) => [key, stored[key] ?? DEFAULTS[key]]));
 }
 
 export async function GET(request) {
   if (!(await authorised(request))) return fail("Unauthorised.", 401);
   try {
-    await connectToDatabase();
-    let doc = await SiteContent.findOne({ key: "global" }).lean();
-    if (!doc) {
-      doc = await SiteContent.findOneAndUpdate(
-        { key: "global" },
-        { $setOnInsert: { key: "global", whyChooseFeatures: DEFAULT_WHY_CHOOSE_FEATURES, detailedServices: DEFAULT_DETAILED_SERVICES } },
-        { new: true, upsert: true, setDefaultsOnInsert: true }
-      ).lean();
-    } else if (!Array.isArray(doc.whyChooseFeatures) || !Array.isArray(doc.detailedServices)) {
-      const seed = {};
-      if (!Array.isArray(doc.whyChooseFeatures)) seed.whyChooseFeatures = DEFAULT_WHY_CHOOSE_FEATURES;
-      if (!Array.isArray(doc.detailedServices)) seed.detailedServices = DEFAULT_DETAILED_SERVICES;
-      doc = await SiteContent.findOneAndUpdate({ key: "global" }, { $set: seed }, { new: true }).lean();
-    }
-    return NextResponse.json({ success: true, content: serialize(doc) });
+    return await withPostgres(async ({ db }) => {
+      let [doc] = await db.select().from(siteContent).where(eq(siteContent.key, "global")).limit(1);
+      if (!doc) {
+        const content = {
+          ...DEFAULTS,
+          whyChooseFeatures: DEFAULT_WHY_CHOOSE_FEATURES,
+          detailedServices: DEFAULT_DETAILED_SERVICES,
+        };
+        [doc] = await db.insert(siteContent).values({ key: "global", content })
+          .onConflictDoUpdate({ target: siteContent.key, set: { content, updatedAt: new Date() } })
+          .returning();
+      } else {
+        const content = { ...DEFAULTS, ...(doc.content || {}) };
+        if (!Array.isArray(content.whyChooseFeatures)) content.whyChooseFeatures = DEFAULT_WHY_CHOOSE_FEATURES;
+        if (!Array.isArray(content.detailedServices)) content.detailedServices = DEFAULT_DETAILED_SERVICES;
+        if (JSON.stringify(content) !== JSON.stringify(doc.content || {})) {
+          [doc] = await db.update(siteContent).set({ content, updatedAt: new Date() })
+            .where(eq(siteContent.key, "global")).returning();
+        }
+      }
+      return NextResponse.json({ success: true, content: serialize(doc) });
+    });
   } catch (error) {
     console.error("Admin site content read failed:", error);
-    return fail("Unable to load website content. Check the database connection.", 503);
+    return fail("Unable to load website content. Check the PostgreSQL connection.", 503);
   }
 }
 
@@ -107,14 +112,12 @@ export async function PUT(request) {
     }
   }
   try {
-    await connectToDatabase();
-    const update = Object.fromEntries(SECTIONS.map((key) => [key, content[key]]));
-    const doc = await SiteContent.findOneAndUpdate(
-      { key: "global" },
-      { $set: update, $setOnInsert: { key: "global" } },
-      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
-    ).lean();
-    return NextResponse.json({ success: true, content: serialize(doc) });
+    return await withPostgres(async ({ db }) => {
+      const [doc] = await db.insert(siteContent).values({ key: "global", content })
+        .onConflictDoUpdate({ target: siteContent.key, set: { content, updatedAt: new Date() } })
+        .returning();
+      return NextResponse.json({ success: true, content: serialize(doc) });
+    });
   } catch (error) {
     console.error("Admin site content save failed:", error);
     return fail("Unable to save website content.", 503);
