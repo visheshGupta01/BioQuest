@@ -1,0 +1,38 @@
+name: Production build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bioquest-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cloudflare-build:
+    name: Next.js / OpenNext Cloudflare build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BETTER_AUTH_SECRET: ci-only-placeholder-secret-not-used-at-build-time-123456
+      BETTER_AUTH_URL: https://bioquestpathlabs.com
+      ADMIN_EMAIL: ci@example.invalid
+      RESEND_FROM: BioQuest CI <ci@example.invalid>
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build for Cloudflare Workers
+        run: npm run build:cloudflare
