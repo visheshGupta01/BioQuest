@@ -5,6 +5,8 @@ Target architecture: Neon PostgreSQL + Cloudflare Hyperdrive + Drizzle ORM + Bet
 ## Implemented on this branch
 
 - Request-scoped PostgreSQL clients created from `env.HYPERDRIVE.connectionString`; no live database client or pool is cached globally in the Worker.
+- Better Auth and admin identity are constructed from Cloudflare runtime bindings inside request handlers. Importing database/auth modules does not read required secrets or initialize a database connection.
+- R2 public URL and contact email settings are resolved from runtime bindings inside request handlers, with local `process.env` fallback only inside helper/request functions.
 - Better Auth uses the Drizzle PostgreSQL adapter. Public sign-up is blocked by the auth route; the private one-time setup endpoint provisions the first administrator.
 - Admin authentication/session checks use PostgreSQL.
 - Admin and public site-content APIs read/write the `site_content.content` JSONB document.
