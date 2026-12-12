@@ -36,7 +36,6 @@ function Reveal({ children, className = "" }) {
 export default function AboutPage({ initialGallery = [] }) {
   const [activeImage, setActiveImage] = useState(-1);
   const labGallery = initialGallery.filter((item) => item?.image && item?.title);
-  const galleryLoading = false;
   useEffect(() => {
     const onKey = (event) => {
       if (activeImage < 0) return;
