@@ -47,7 +47,7 @@ export const crmEnquiries = pgTable("crm_enquiries", {
   subject: text("subject").notNull().default("General enquiry"), message: text("message").notNull().default(""),
   source: text("source").notNull().default("Website"), status: text("status").notNull().default("new"),
   priority: text("priority").notNull().default("normal"), assignedTo: text("assigned_to").notNull().default(""),
-  notes: text("notes").array().notNull().default([]),
+  notes: jsonb("notes").notNull().default([]),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("crm_enquiries_status_created_idx").on(t.status, t.createdAt), index("crm_enquiries_customer_idx").on(t.customerId)]);
