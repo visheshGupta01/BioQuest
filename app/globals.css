@@ -4454,3 +4454,92 @@ section {
   line-height: 1.4;
   font-weight: 800;
 }
+
+/* Accessibility baseline: visible keyboard focus, readable secondary text and
+   comfortably sized controls without changing the visual hierarchy. */
+:root {
+  --muted: #536579;
+}
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid #0054b8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+:where(button, input, select, textarea) {
+  accent-color: #0054b8;
+}
+:where(button, [role="button"], a[aria-label], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, [role="button"]):not(.carousel-pagination button):not(.hero-fullscreen-dot) {
+  touch-action: manipulation;
+}
+:where(input, select, textarea) {
+  color: #102b43;
+}
+:where(input, select, textarea)::placeholder {
+  color: #536579;
+  opacity: 1;
+}
+:where(label, .field-label, .form-label) {
+  color: #102b43;
+}
+:where(.icon-button, button[aria-label], a[aria-label]) {
+  min-width: 44px;
+  min-height: 44px;
+}
+.carousel-pagination button {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  background: transparent;
+  border-radius: 999px;
+}
+.carousel-pagination button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #64788a;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+.carousel-pagination button.active::before {
+  width: 18px;
+  background: #9a6b00;
+}
+.hero-premium .hero-fullscreen-dot {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  background: transparent;
+}
+.hero-premium .hero-fullscreen-dot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #536579;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+.hero-premium .hero-fullscreen-dot.is-active::before {
+  width: 18px;
+  background: #ffc107;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
