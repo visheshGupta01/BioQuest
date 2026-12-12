@@ -1,16 +1,17 @@
-const routes = ["/", "/about", "/services", "/health-packages", "/contact"];
+const SITE_URL = 'https://bioquestpathlabs.com';
+
+const routes = [
+  { path: '/', priority: 1, changeFrequency: 'weekly' },
+  { path: '/services', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/health-packages', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
+];
 
 export default function sitemap() {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!configuredUrl) return [];
-
-  const baseUrl = configuredUrl.replace(/\/+$/, "");
-  const lastModified = new Date();
-
-  return routes.map((route) => ({
-    url: baseUrl + route,
-    lastModified,
-    changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1 : 0.7,
+  return routes.map(({ path, priority, changeFrequency }) => ({
+    url: SITE_URL + path,
+    changeFrequency,
+    priority,
   }));
 }
