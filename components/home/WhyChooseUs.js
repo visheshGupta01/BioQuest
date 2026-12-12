@@ -26,23 +26,12 @@ function ClockIcon() {
   );
 }
 
-export default function WhyChooseUs() {
+export default function WhyChooseUs({ initialContact = {}, initialFeatures = [] }) {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
-  const [contact, setContact] = useState(null);
-  const [features, setFeatures] = useState([]);
-  const [contentLoading, setContentLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((result) => {
-        if (active && result.success) { setContact(result.content?.contact || {}); setFeatures(Array.isArray(result.content?.whyChooseFeatures) ? result.content.whyChooseFeatures : []); }
-      })
-      .catch(() => {}).finally(() => { if (active) setContentLoading(false); });
-    return () => { active = false; };
-  }, []);
+  const contact = initialContact;
+  const features = initialFeatures;
+  const contentLoading = false;
 
   const formatTime = (value) => {
     if (!value) return "";
