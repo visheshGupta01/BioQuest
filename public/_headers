@@ -1,2 +1,7 @@
-/videos/intro.mp4
+# Next.js emits content-hashed static assets, so they can be cached for a year.
+/_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Keep the stable video URL fresh while avoiding repeat downloads.
+/videos/intro.mp4
+  Cache-Control: public, max-age=2592000
