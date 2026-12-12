@@ -227,7 +227,7 @@ export default function WebsiteContentManager() {
     form.append("folder", folder);
     form.append("collection", collection);
     form.append("index", String(index));
-    if (collection === "services") form.append("itemId", content.services[index]?.id || "");
+    form.append("itemId", content[collection]?.[index]?.id || "");
     try {
       const response = await fetch("/api/admin/r2/upload", { method: "POST", body: form });
       const result = await response.json();
