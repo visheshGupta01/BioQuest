@@ -49,8 +49,17 @@ export async function POST(request) {
       if (originHost !== host) return failure("Request could not be verified.", 403);
     }
 
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const ip = request.headers.get("cf-connecting-ip")
+      || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      || "unknown";
     const now = Date.now();
+    // Keep the best-effort isolate-local map bounded; Cloudflare edge throttling
+    // remains the required global control for production traffic.
+    if (rateLimit.size > 1000) {
+      for (const [key, entry] of rateLimit) {
+        if (now - entry.start >= WINDOW_MS) rateLimit.delete(key);
+      }
+    }
     const previous = rateLimit.get(ip);
     if (previous && now - previous.start < WINDOW_MS && previous.count >= MAX_REQUESTS) {
       return failure("Too many enquiries have been sent from this connection. Please try again later or call us.", 429);
