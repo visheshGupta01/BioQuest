@@ -127,18 +127,23 @@ export async function POST(request) {
     }
 
     // Email is a notification; a mail failure must not discard the CRM enquiry.
-    const { env } = await getCloudflareContext({ async: true });
+    let env = {};
+    try {
+      ({ env } = await getCloudflareContext({ async: true }));
+    } catch (contextError) {
+      console.error("BioQuest contact email runtime context unavailable; CRM enquiry is saved:", contextError);
+    }
     const apiKey = env.RESEND_API_KEY || process.env.RESEND_API_KEY;
-    const recipient = env.BIOQUEST_CONTACT_TO || process.env.BIOQUEST_CONTACT_TO || "bioquestdiagnosticscenter@gmail.com";
-    const sender = env.RESEND_FROM_EMAIL || process.env.RESEND_FROM_EMAIL;
+    const recipient = env.ADMIN_EMAIL || process.env.ADMIN_EMAIL;
+    const sender = env.RESEND_FROM || process.env.RESEND_FROM;
 
-    if (!apiKey || !sender) {
+    if (!apiKey || !sender || !recipient) {
       console.error("BioQuest contact email is not configured. CRM enquiry saved:", String(enquiry.id));
       return NextResponse.json({
         ok: true,
         saved: true,
         emailSent: false,
-        message: "Your enquiry has been received and saved. Our team has been notified in the admin system; please call us if your request is urgent.",
+        message: "Your enquiry has been received and saved. Our team can see it in the admin system; please call us if your request is urgent.",
       }, { status: 201 });
     }
 
