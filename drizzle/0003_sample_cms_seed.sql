@@ -328,7 +328,7 @@ FROM (
   ('Liver Function Test'),('Kidney Function Test'),('Blood glucose'),('Serum creatinine'),('Electrolytes'),
   ('Liver and kidney function tests, as appropriate'),('Blood culture'),('Urine culture'),('Bacterial identification'),('Fungal examination'),
   ('Antibiotic sensitivity testing'),('Biopsy examination'),('Histological analysis'),('Tumour evaluation'),('Special staining'),('PCR testing'),
-  ('DNA analysis'),('RNA analysis'),('Molecular infection screening'),('Selected genetic tests'),('Blood analysis'),('Body fluid examination'),
+  ('DNA analysis'),('RNA analysis'),('Molecular infection screening'),('Selected genetic tests'),('Blood analysis'),('Body fluid examination'),('Body fluid analysis'),
   ('Haemoglobin'),('Platelet count'),('Peripheral blood smear'),('ESR'),('Hepatitis B surface antigen'),('Hepatitis C antibody'),
   ('Dengue antibody testing'),('Selected antigen and antibody tests'),('Antinuclear Antibody (ANA)'),('Rheumatoid factor'),
   ('Immunoglobulin testing'),('IgE testing'),('Selected autoimmune markers'),('HPLC-based HbA1c testing'),('Haemoglobin variant analysis'),
