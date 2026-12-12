@@ -68,8 +68,11 @@ export const crmActivities = pgTable("crm_activities", {
 // Structured CMS
 export const healthPackages = pgTable("health_packages", {
   id: uuid("id").primaryKey().defaultRandom(), name: text("name").notNull(), price: numeric("price", { precision: 10, scale: 2 }),
-  description: text("description").notNull().default(""), benefits: text("benefits").notNull().default(""),
-  suitable: text("suitable").notNull().default(""), duration: text("duration").notNull().default(""),
+  description: text("description").notNull().default(""), shortDescription: text("short_description").notNull().default(""),
+  category: text("category").notNull().default(""), benefits: text("benefits").notNull().default(""),
+  suitable: text("suitable").notNull().default(""), preparation: text("preparation").notNull().default(""),
+  fasting: text("fasting").notNull().default(""), reportTime: text("report_time").notNull().default(""),
+  terms: text("terms").notNull().default(""), duration: text("duration").notNull().default(""),
   image: text("image").notNull().default(""), originalImage: text("original_image"), storageKey: text("storage_key"),
   imageAlt: text("image_alt").notNull().default(""), featured: boolean("featured").notNull().default(false),
   visible: boolean("visible").notNull().default(true), displayOrder: integer("display_order").notNull().default(0),
