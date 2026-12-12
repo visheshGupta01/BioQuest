@@ -233,7 +233,7 @@ export default function WebsiteContentManager() {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Image upload failed.");
       setContent((current) => ({ ...current, [collection]: current[collection].map((item, i) => i === index ? { ...item, image: result.image.url, originalImage: result.image.originalUrl, storageKey: result.image.storageKey, publicId: result.image.storageKey } : item) }));
-      setNotice(`Image uploaded and saved to MongoDB for ${collection === "slideshowImages" ? "the homepage slideshow" : collection === "services" ? "the services section" : collection === "healthPackages" ? "health packages" : "the website content"}. You can still use Save & publish for any other edits.`);
+      setNotice(`Image uploaded to Cloudflare R2 for ${collection === "slideshowImages" ? "the homepage slideshow" : collection === "services" ? "the services section" : collection === "healthPackages" ? "health packages" : "the website content"}. You can still use Save & publish for any other edits.`);
     } catch (e) { setError(e.message); }
     finally { setUploadingImage(""); }
   }
@@ -317,12 +317,18 @@ export default function WebsiteContentManager() {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Save failed.");
       setContent(prepareCatalogs({ ...emptyContent, ...result.content, slideshowImages: normalizeSlideshowImages(result.content.slideshowImages || []), whyChooseFeatures: result.content.whyChooseFeatures || [], detailedServices: result.content.detailedServices || [], services: mergeServiceContent(result.content.services || [], result.content.detailedServices || []).map(({ featured, ...service }) => service), contact: normalizeContact(result.content.contact) }));
-      setNotice("Website content saved. Published sections will load from MongoDB on the public website.");
+      setNotice("Website content saved. Published sections are now available on the public website.");
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
   }
 
-  const itemCount = (key) => key === "contact" ? "Contact information and opening hours" : `${content[key]?.length || 0} item(s)`;
+  const itemCount = (key) => {
+    if (key === "contact") return "Contact information & opening hours";
+    const count = Array.isArray(content[key]) ? content[key].length : 0;
+    const labels = { healthPackages: "package", services: "service", reviews: "review", trustStats: "metric", aboutGallery: "image", slideshowImages: "slide" };
+    const label = labels[key] || "item";
+    return `${count} ${label}${count === 1 ? "" : "s"}`;
+  };
 
   return <div className="crm-workspace">
     <div className="crm-heading">
@@ -333,7 +339,7 @@ export default function WebsiteContentManager() {
     {notice && <div className="crm-alert success" role="status">{notice}</div>}
     <div className="site-content-layout">
       <nav className="site-content-nav" aria-label="Website content sections">
-        {navigationSections.map((item) => <button key={item.key} className={active === item.key ? "active" : ""} onClick={() => setActive(item.key)}><strong>{item.label}</strong><small>{item.key === "comparisonTable" ? "Table settings & custom rows" : item.key === "services" ? `${content.healthTestCatalog?.length || 0} tests · ${content.healthServiceCatalog?.length || 0} services` : itemCount(item.key)}</small></button>)}
+        {navigationSections.map((item) => <button key={item.key} className={active === item.key ? "active" : ""} onClick={() => setActive(item.key)}><strong>{item.label}</strong><small>{item.key === "comparisonTable" ? "Table settings & custom rows" : itemCount(item.key)}</small></button>)}
       </nav>
       <section className="cms-panel site-content-editor">
         <div className="cms-panel-heading"><div><h2>{section.label}</h2><p>{section.description}</p></div></div>
