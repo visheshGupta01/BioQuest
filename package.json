@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npx --yes @opennextjs/cloudflare@1.21.0 build",
+    "build": "opennextjs-cloudflare build",
     "start": "next start",
     "audit": "npm audit",
     "build:next": "next build"
