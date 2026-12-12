@@ -3,6 +3,8 @@ import AboutPage from "../../components/home/AboutPage";
 import Footer from "../../components/layout/Footer";
 import { getPublicSiteContent } from "../../lib/public-site-content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "About Us",
   description: "Learn about BioQuest Pathlabs, our diagnostic laboratory approach, facilities and commitment to patient-focused testing.",
