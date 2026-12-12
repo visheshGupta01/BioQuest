@@ -108,7 +108,6 @@ function ContactForm() {
 
 export default function ContactPage({ initialContact = {} }) {
   const siteContact = initialContact;
-  const contactLoading = false;
   const phone = siteContact?.phone || "";
   const email = siteContact?.email || "";
   const address = siteContact?.address || "";
@@ -126,9 +125,8 @@ export default function ContactPage({ initialContact = {} }) {
       <div className={styles.wrap}><span className={styles.eyebrow}>CONTACT BIOQUEST DIAGNOSTICS</span><h1>We're Here <em>to Help You.</em></h1><p>Connect with BioQuest Diagnostics for laboratory tests, health packages, appointments and general enquiries.</p><div className={styles.heroActions}>{phone && <a href={`tel:${phone}`} className={styles.goldButton}>Call Our Team <span>↗</span></a>}{waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className={styles.glassButton}>Chat on WhatsApp</a>}</div></div>
     </section>
 
-    <section className={styles.section} aria-busy={contactLoading}>
+    <section className={styles.section}>
       <div className={styles.wrap}>
-        {contactLoading && <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading contact details…</div>}
         <Reveal className={styles.sectionHead}><span className={styles.eyebrow}>GET IN TOUCH</span><h2>We’re just a <em>message away.</em></h2><p>Choose the easiest way to connect with our team. We’ll help direct your enquiry to the right place.</p></Reveal>
         <div className={styles.contactGrid}>
           <article className={styles.contactCard}><span className={styles.contactIcon}>☎</span><span className={styles.cardKicker}>SPEAK WITH US</span><h3>Call Us</h3>{phone && <><p>{phone}</p><a href={`tel:${phone}`} className={styles.cardLink}>Call Now <span>→</span></a></>}</article>
