@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "../../../../lib/admin-auth";
 import { withPostgres } from "../../../../lib/postgres";
 import { readStructuredSiteContent, saveStructuredSiteContent } from "../../../../lib/site-content-db";
+import { invalidatePublicSiteContentCache } from "../../../../lib/public-site-content";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +43,7 @@ export async function PUT(request) {
   try {
     return await withPostgres(async ({ db }) => {
       const saved = await saveStructuredSiteContent(db, content);
+      await invalidatePublicSiteContentCache();
       return NextResponse.json({ success: true, content: saved, storage: "postgres-relational" }, { headers: { "Cache-Control": "no-store" } });
     });
   } catch (error) {
