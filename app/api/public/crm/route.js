@@ -4,12 +4,7 @@ import { crmCustomers, crmEnquiries, crmBookings, crmActivities } from "../../..
 
 export const dynamic = "force-dynamic";
 
-const fail = (message, status = 400, debugReason) =>
-  NextResponse.json({
-    success: false,
-    message,
-    ...(process.env.NODE_ENV === "development" && debugReason ? { debugReason } : {}),
-  }, { status });
+const fail = (message, status = 400) =>\n  NextResponse.json({ success: false, message }, { status });
 
 const clean = (value, max = 500) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
@@ -102,7 +97,6 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("Public CRM submission failed:", error);
-    return fail("We couldn't submit your request right now. Please try again or contact us by phone.", 503,
-      process.env.NODE_ENV === "development" ? `${error.name || "Error"} — ${error.message || "Unknown error"}` : undefined);
+    return fail("We could not submit your request right now. Please try again or contact us by phone.", 503);
   }
 }
