@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { toNextJsHandler } from "better-auth/next-js";
-import { auth, ensureAuthMongoConnection } from "../../../../lib/auth";
+import { withPostgres } from "../../../../lib/postgres";
+import { createAuth } from "../../../../lib/auth";
 
-const handlers = toNextJsHandler(auth);
+export const dynamic = "force-dynamic";
 
-async function guardPublicSignUp(request, handler) {
+async function handle(request, method) {
   const pathname = new URL(request.url).pathname;
   if (pathname.endsWith("/sign-up/email") || pathname.endsWith("/sign-up/username")) {
     return NextResponse.json(
@@ -12,17 +13,21 @@ async function guardPublicSignUp(request, handler) {
       { status: 403 }
     );
   }
+
   try {
-    await ensureAuthMongoConnection();
-    return await handler(request);
+    return await withPostgres(async ({ db }) => {
+      const auth = createAuth(db);
+      const handlers = toNextJsHandler(auth);
+      return handlers[method](request);
+    });
   } catch (error) {
-    console.error("Better Auth MongoDB request failed:", error);
+    console.error("Better Auth PostgreSQL request failed:", error);
     return NextResponse.json(
-      { message: "Authentication service is temporarily unavailable. Check the MongoDB connection and try again." },
+      { message: "Authentication service is temporarily unavailable. Check the Hyperdrive connection and try again." },
       { status: 503 }
     );
   }
 }
 
-export const GET = (request) => guardPublicSignUp(request, handlers.GET);
-export const POST = (request) => guardPublicSignUp(request, handlers.POST);
+export const GET = (request) => handle(request, "GET");
+export const POST = (request) => handle(request, "POST");
