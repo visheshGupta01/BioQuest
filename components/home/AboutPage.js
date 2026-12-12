@@ -33,23 +33,9 @@ function Reveal({ children, className = "" }) {
   return <div ref={ref} className={`${styles.reveal} ${shown ? styles.revealed : ""} ${className}`}>{children}</div>;
 }
 
-export default function AboutPage() {
+export default function AboutPage({ initialGallery = [] }) {
   const [activeImage, setActiveImage] = useState(-1);
-  const [labGallery, setLabGallery] = useState([]);
-  const [galleryLoading, setGalleryLoading] = useState(true);
-
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/public/site-content", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((result) => {
-        if (!alive || !result.success) return;
-        const images = (result.content?.aboutGallery || []).filter((item) => item?.image && item?.title);
-        if (images.length) setLabGallery(images);
-      })
-      .catch(() => {}).finally(() => { if (alive) setGalleryLoading(false); });
-    return () => { alive = false; };
-  }, []);
+  const labGallery = initialGallery.filter((item) => item?.image && item?.title);
   useEffect(() => {
     const onKey = (event) => {
       if (activeImage < 0) return;
@@ -111,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {(galleryLoading || labGallery.length > 0) && (
+      {labGallery.length > 0 && (
         <section className={`${styles.section} ${styles.gallerySection}`}>
           <div className={styles.wrap}>
             <Reveal className={styles.sectionHead}>
@@ -119,18 +105,12 @@ export default function AboutPage() {
               <h2>Our laboratory & <em>infrastructure.</em></h2>
               <p>Explore photographs published by BioQuest Diagnostics.</p>
             </Reveal>
-            {galleryLoading ? (
-              <div className="bq-loading-grid" role="status" aria-label="Loading laboratory gallery">
-                {[0, 1, 2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-image" /><div className="bq-skeleton bq-loading-line medium" /></div>)}
-              </div>
-            ) : (
-              <div className={styles.galleryGrid}>
-                {labGallery.map((item, index) => <button type="button" className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item._id || item.title || item.image} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
-                  <img src={item.image} alt={item.alt || item.title} loading="lazy" decoding="async" />
-                  <span>{item.title}</span>
-                </button>)}
-              </div>
-            )}
+            <div className={styles.galleryGrid}>
+              {labGallery.map((item, index) => <button type="button" className={`${styles.galleryItem} ${index < 6 ? styles[`galleryItem${index + 1}`] : ""}`} key={item.id || item.title || item.image} onClick={() => setActiveImage(index)} aria-label={`Open photo: ${item.title}`}>
+                <img src={item.image} alt={item.alt || item.title} loading="lazy" decoding="async" />
+                <span>{item.title}</span>
+              </button>)}
+            </div>
           </div>
         </section>
       )}

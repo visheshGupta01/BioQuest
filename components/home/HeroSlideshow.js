@@ -8,9 +8,9 @@ const defaultSlides = [
   { src: "/images/slideshow/slide3.jpeg", alt: "BioQuest Diagnostics preventive health checkup campaign" }
 ];
 
-export default function HeroSlideshow() {
-  const [slides, setSlides] = useState(defaultSlides);
-  const [slidesLoading, setSlidesLoading] = useState(true);
+export default function HeroSlideshow({ initialSlides = [] }) {
+  const publishedSlides = initialSlides.filter((item) => item?.image && item.visible !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ src: item.image, alt: item.alt || item.title || "BioQuest Pathlabs highlight" }));
+  const [slides] = useState(publishedSlides.length ? publishedSlides : defaultSlides);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -18,16 +18,7 @@ export default function HeroSlideshow() {
   const rootRef = useRef(null);
   const touchStart = useRef(null);
 
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/public/site-content", { cache: "no-store" }).then((response) => response.json()).then((data) => {
-      if (!alive || !data.success || !data.configured || !Array.isArray(data.content?.slideshowImages)) return;
-      const published = [...data.content.slideshowImages].filter((item) => item?.image && item.visible !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item) => ({ src: item.image, alt: item.alt || item.title || "BioQuest Diagnostics highlight" }));
-      setSlides(published);
-      setActive(0);
-    }).catch(() => {}).finally(() => { if (alive) setSlidesLoading(false); });
-    return () => { alive = false; };
-  }, []);
+
 
   const go = useCallback((direction) => { if (slides.length) setActive((current) => (current + direction + slides.length) % slides.length); }, [slides.length]);
   const select = (index) => setActive(index);
@@ -72,9 +63,8 @@ export default function HeroSlideshow() {
   return (
     <section
       ref={rootRef}
-      className={`hero-slideshow-section ${inView ? "is-visible" : ""} ${slidesLoading ? "is-loading" : ""}`}
+      className={`hero-slideshow-section ${inView ? "is-visible" : ""}`}
       aria-label="BioQuest highlights"
-      aria-busy={slidesLoading}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

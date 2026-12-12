@@ -16,39 +16,40 @@ export default function AdminLogin() {
     setError("");
     setLoading(true);
 
-    const { error: signInError } = await authClient.signIn.email({
-      email: email.trim(),
-      password,
-      rememberMe: true,
-      callbackURL: "/admin",
-    });
+    try {
+      const { error: signInError } = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+        rememberMe: true,
+        callbackURL: "/admin",
+      });
 
-    setLoading(false);
-    if (signInError) {
-      setError("Sign-in failed. Check your credentials and try again.");
-      return;
+      if (signInError) {
+        setError("Unable to sign in. Check your email and password.");
+        return;
+      }
+      router.replace("/admin");
+      router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    router.replace("/admin");
-    router.refresh();
   }
 
   return (
     <main className="cms-login-page">
       <section className="cms-login-card">
-        <a href="/" className="cms-brand cms-login-brand">
-          <span className="cms-brand-symbol">B</span>
-          <span><strong>BIOQUEST</strong><small>CONTENT STUDIO</small></span>
+        <a href="/" className="cms-login-brand" aria-label="BioQuest Pathlabs home">
+          <img src="/logo.png" alt="BioQuest Pathlabs" />
         </a>
-        <span className="cms-kicker">ADMINISTRATOR ACCESS</span>
-        <h1>Welcome back</h1>
-        <p>Sign in to manage BioQuest website content and enquiries.</p>
+        <h1>Sign in</h1>
         <form onSubmit={handleSubmit} className="cms-login-form">
           <label className="cms-field"><span>Email address</span><input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-          <label className="cms-field"><span>Password</span><input type="password" autoComplete="current-password" required minLength={12} value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+          <label className="cms-field"><span>Password</span><input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
           {error && <p className="cms-login-error" role="alert">{error}</p>}
-          <button className="cms-button primary cms-login-submit" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in securely"}</button>
+          <button className="cms-button primary cms-login-submit" type="submit" disabled={loading}>{loading ? "Signing in…" : "Sign in"}</button>
         </form>
-        <small className="cms-login-foot">Restricted to the authorised BioQuest administrator.</small>
       </section>
     </main>
   );

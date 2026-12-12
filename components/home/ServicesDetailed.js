@@ -45,24 +45,15 @@ function getOptimizedServiceImage(url) {
   }
 }
 
-export default function ServicesDetailed() {
+export default function ServicesDetailed({ initialServices = [] }) {
   const [activeService, setActiveService] = useState("");
-  const [services, setServices] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const services = mergePublishedServices(initialServices, initialServices);
+  const loading = false;
   const [revealed, setRevealed] = useState({});
   const serviceNavRef = useRef(null);
 
 
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (!active || !data.success) return;
-      const saved = mergePublishedServices(data.content?.services || [], data.content?.detailedServices || []);
-      setServices(saved);
-      if (saved.length) setActiveService(saved[0].id);
-    }).catch(() => {}).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, []);
+
 
   useEffect(() => {
     const nodes = services.map(({ id }) => document.getElementById(id)).filter(Boolean);

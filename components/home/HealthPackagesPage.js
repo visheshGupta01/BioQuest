@@ -223,66 +223,17 @@ function PackageCard({ item, index, onBook }) {
   );
 }
 
-export default function HealthPackagesPage() {
-  const [packages, setPackages] = useState([]);
-  const [contentLoading, setContentLoading] = useState(true);
-  const [comparisonTable, setComparisonTable] = useState({ title: "Compare Our Health Packages", description: "Compare the included screening tests before choosing a package.", rows: [] });
-  const [whatsappNumber, setWhatsappNumber] = useState("");
+export default function HealthPackagesPage({ initialPackages = [], initialComparisonTable = {}, initialContact = {} }) {
+  const [packages] = useState(() => initialPackages.filter((item) => item && typeof item === "object" && item.visible !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map((item, index) => {
+    const packageAsset = resolvePackageAsset(item.name);
+    return { number: String(index + 1).padStart(2, "0"), name: displayText(item.name, "Health Package"), description: displayText(item.description || item.note), tests: displayList(item.tests), duration: displayText(item.duration), includedServices: displayList(item.includedServices), benefits: displayText(item.benefits, "Please contact BioQuest for package details."), suitable: displayText(item.suitable, "Please contact BioQuest to discuss suitability."), price: displayText(item.price), image: displayText(item.image, packageAsset?.image || ""), imageAlt: displayText(item.imageAlt, packageAsset?.imageAlt || displayText(item.name, "Health package")) };
+  }));
+  const contentLoading = false;
+  const [comparisonTable] = useState(() => ({ title: displayText(initialComparisonTable.title, "Compare Our Health Packages"), description: displayText(initialComparisonTable.description, "Compare the included screening tests before choosing a package."), note: displayText(initialComparisonTable.note), includedTestsLabel: displayText(initialComparisonTable.includedTestsLabel, "Included test"), showIncludedTests: initialComparisonTable.showIncludedTests !== false, showPackageServices: initialComparisonTable.showPackageServices !== false, serviceLabel: displayText(initialComparisonTable.serviceLabel, "Package services"), serviceValues: initialComparisonTable.serviceValues && typeof initialComparisonTable.serviceValues === "object" ? initialComparisonTable.serviceValues : {}, showPackagePrice: initialComparisonTable.showPackagePrice !== false, showNextStep: initialComparisonTable.showNextStep !== false, nextStepLabel: displayText(initialComparisonTable.nextStepLabel, "Next step"), bookButtonText: displayText(initialComparisonTable.bookButtonText, "Book"), rows: Array.isArray(initialComparisonTable.rows) ? initialComparisonTable.rows.filter((row) => row && typeof row === "object") : [] }));
+  const [whatsappNumber] = useState(String(initialContact.whatsapp || initialContact.phone || "").replace(/\D/g, ""));
   const [selected, setSelected] = useState(null);
   const promiseRef = useRef(null);
   const [promiseVisible, setPromiseVisible] = useState(false);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.content?.healthPackageTable && typeof data.content.healthPackageTable === "object") {
-        const table = data.content.healthPackageTable;
-        setComparisonTable({
-          title: displayText(table.title, "Compare Our Health Packages"),
-          description: displayText(table.description, "Compare the included screening tests before choosing a package."),
-          note: displayText(table.note),
-          includedTestsLabel: displayText(table.includedTestsLabel, "Included test"),
-          showIncludedTests: table.showIncludedTests !== false,
-          showPackageServices: table.showPackageServices !== false,
-          serviceLabel: displayText(table.serviceLabel, "Package services"),
-          serviceValues: table.serviceValues && typeof table.serviceValues === "object" ? table.serviceValues : {},
-          showPackagePrice: table.showPackagePrice !== false,
-          showNextStep: table.showNextStep !== false,
-          nextStepLabel: displayText(table.nextStepLabel, "Next step"),
-          bookButtonText: displayText(table.bookButtonText, "Book"),
-          rows: Array.isArray(table.rows) ? table.rows.filter((row) => row && typeof row === "object") : []
-        });
-      }
-      if (active && data.success && data.configured && data.content?.contact) {
-        const contactNumber = data.content.contact.whatsapp || data.content.contact.phone;
-        if (contactNumber) setWhatsappNumber(String(contactNumber).replace(/\D/g, ""));
-      }
-      if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
-        const published = data.content.healthPackages.filter((item) => item && typeof item === "object" && item.visible !== false).sort((a, b) => {
-          const aOrder = Number(a.order), bOrder = Number(b.order);
-          const aHas = a.order !== undefined && a.order !== "" && Number.isFinite(aOrder);
-          const bHas = b.order !== undefined && b.order !== "" && Number.isFinite(bOrder);
-          return aHas && bHas ? aOrder - bOrder : aHas ? -1 : bHas ? 1 : 0;
-        });
-        setPackages(published.map((item, index) => {
-          const packageAsset = resolvePackageAsset(item.name);
-          return {
-            number: String(index + 1).padStart(2, "0"),
-            name: displayText(item.name, "Health Package"),
-            description: displayText(item.description || item.note),
-            tests: displayList(item.tests),
-            duration: displayText(item.duration),
-            includedServices: displayList(item.includedServices),
-            benefits: displayText(item.benefits, "Please contact BioQuest for package details."),
-            suitable: displayText(item.suitable, "Please contact BioQuest to discuss suitability."),
-            price: displayText(item.price),
-            image: displayText(item.image, packageAsset?.image || ""),
-            imageAlt: displayText(item.imageAlt, packageAsset?.imageAlt || displayText(item.name, "Health package"))
-          };
-        }));
-      }
-    }).catch(() => {}).finally(() => { if (active) setContentLoading(false); });
-    return () => { active = false; };
-  }, []);
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, []);

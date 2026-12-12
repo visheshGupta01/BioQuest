@@ -1,6 +1,9 @@
 import Navbar from "../../components/layout/Navbar";
 import AboutPage from "../../components/home/AboutPage";
 import Footer from "../../components/layout/Footer";
+import { getPublicSiteContent } from "../../lib/public-site-content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "About Us",
@@ -13,6 +16,8 @@ export const metadata = {
   },
 };
 
-export default function AboutRoute() {
-  return <><Navbar /><AboutPage /><Footer /></>;
+export default async function AboutRoute() {
+  let content = {};
+  try { content = (await getPublicSiteContent()).content || {}; } catch (error) { console.error("About page CMS content unavailable:", error); }
+  return <><Navbar /><AboutPage initialGallery={content.aboutGallery || []} /><Footer contact={content.contact || {}} /></>;
 }

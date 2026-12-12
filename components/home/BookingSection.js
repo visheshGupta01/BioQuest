@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-export default function BookingSection() {
+export default function BookingSection({ initialPackages = [], initialServices = [] }) {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
-  const [serviceOptions, setServiceOptions] = useState([]);
-  const [servicesLoading, setServicesLoading] = useState(true);
+  const serviceOptions = [...new Set([
+    ...initialPackages.filter((item) => item?.visible !== false && item?.name).map((item) => item.name),
+    ...initialServices.filter((item) => item?.name).map((item) => item.name),
+  ])];
   const [requestedPackage, setRequestedPackage] = useState("");
   const [minimumDate, setMinimumDate] = useState("");
 
@@ -15,18 +17,7 @@ export default function BookingSection() {
     const today = new Date();
     setMinimumDate([today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-"));
     setRequestedPackage(new URLSearchParams(window.location.search).get("package") || "");
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((data) => {
-        if (!active || !data.success || !data.configured) return;
-        const packages = (data.content?.healthPackages || []).filter((item) => item?.visible !== false && item?.name).map((item) => item.name);
-        const services = (data.content?.detailedServices || []).filter((item) => item?.name).map((item) => item.name);
-        setServiceOptions([...new Set([...packages, ...services])]);
-      })
-      .catch(() => {})
-      .finally(() => { if (active) setServicesLoading(false); });
-    return () => { active = false; };
+
   }, []);
 
   useEffect(() => {
@@ -97,8 +88,8 @@ export default function BookingSection() {
           <h2>Book a test in a few easy steps.</h2>
           <p>Tell us what you need and our team will confirm your appointment shortly.</p>
           <form className="form" onSubmit={handleSubmit}>
-            <select className="input" id="package-select" name="service" defaultValue="" required disabled={servicesLoading}>
-              <option value="" disabled>{servicesLoading ? "Loading available tests and packages…" : "Select a test or package"}</option>
+            <select className="input" id="package-select" name="service" defaultValue="" required disabled={serviceOptions.length === 0}>
+              <option value="" disabled>{serviceOptions.length ? "Select a test or package" : "Contact us for available tests and packages"}</option>
               {serviceOptions.map((name) => <option key={name} value={name}>{name}</option>)}
               <option value="Other diagnostic service">Other diagnostic service</option>
             </select>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Navbar.module.css";
@@ -8,6 +8,37 @@ import styles from "./Navbar.module.css";
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (!hash || pathname !== "/") return;
+
+      const targetId = decodeURIComponent(hash.slice(1));
+      let firstFrame;
+      let secondFrame;
+      firstFrame = window.requestAnimationFrame(() => {
+        secondFrame = window.requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        });
+      });
+
+      return () => {
+        window.cancelAnimationFrame(firstFrame);
+        window.cancelAnimationFrame(secondFrame);
+      };
+    };
+
+    const cancelScroll = scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => {
+      cancelScroll?.();
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, [pathname]);
   const links = [
     { label: "Discover", href: "/#discover" },
     { label: "About", href: "/about", route: true },

@@ -37,22 +37,13 @@ function ReviewCard({ review }) {
   );
 }
 
-export default function PatientReviews() {
+export default function PatientReviews({ initialReviews = [] }) {
   const sectionRef = useRef(null);
   const groupRef = useRef(null);
-  const [managedReviews, setManagedReviews] = useState(null);
-  const [reviewsLoading, setReviewsLoading] = useState(true);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.configured && Array.isArray(data.content?.reviews)) {
-        const approved = data.content.reviews.filter((item) => item.approved === true).map((item, index) => ({ ...item, id: item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
-        setManagedReviews(approved);
-      }
-    }).catch(() => {}).finally(() => { if (active) setReviewsLoading(false); });
-    return () => { active = false; };
-  }, []);
-  const reviews = managedReviews || [];
+  const managedReviews = initialReviews
+    .filter((item) => item && item.approved === true)
+    .map((item, index) => ({ ...item, id: item.id || item._id || `managed-review-${index}`, text: item.text || item.review || "" }));
+  const reviews = managedReviews;
   const [duration, setDuration] = useState(48);
 
   useEffect(() => {
@@ -68,7 +59,7 @@ export default function PatientReviews() {
     const observer = new ResizeObserver(updateDuration);
     observer.observe(group);
     return () => observer.disconnect();
-  }, [reviews]);
+  }, [reviews.length]);
 
   const hasReviews = reviews.length > 0;
 
@@ -81,7 +72,7 @@ export default function PatientReviews() {
           <p>Your trust inspires us to deliver accurate diagnostics and exceptional care.</p>
         </header>
 
-        {reviewsLoading ? <div className="bq-loading-grid" role="status" aria-label="Loading patient reviews">{[0,1,2].map((item) => <div className="bq-loading-card" key={item}><div className="bq-skeleton bq-loading-line medium"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line long"/><div className="bq-skeleton bq-loading-line short"/></div>)}</div> : hasReviews ? (
+        {hasReviews ? (
           <div className="patient-reviews-viewport" aria-label="Patient testimonials">
             <div className={`patient-reviews-track${reviews.length === 1 ? " patient-reviews-track--single" : ""}`} style={{ "--review-marquee-duration": `${duration}s` }}>
               <div className="patient-reviews-group" ref={groupRef}>

@@ -1,6 +1,9 @@
 import Navbar from "../../components/layout/Navbar";
 import ContactPage from "../../components/home/ContactPage";
 import Footer from "../../components/layout/Footer";
+import { getPublicSiteContent } from "../../lib/public-site-content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Contact Us",
@@ -13,6 +16,8 @@ export const metadata = {
   },
 };
 
-export default function ContactRoute() {
-  return <><Navbar /><ContactPage /><Footer /></>;
+export default async function ContactRoute() {
+  let contact = {};
+  try { contact = (await getPublicSiteContent()).content?.contact || {}; } catch (error) { console.error("Contact page CMS content unavailable:", error); }
+  return <><Navbar /><ContactPage initialContact={contact} /><Footer contact={contact} /></>;
 }

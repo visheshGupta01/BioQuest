@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
-import connectToDatabase from "../../../lib/mongodb";
-import CrmCustomer from "../../../models/CrmCustomer";
-import CrmEnquiry from "../../../models/CrmEnquiry";
-import CrmActivity from "../../../models/CrmActivity";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { withPostgres } from "../../../lib/postgres";
+import { crmCustomers, crmEnquiries, crmActivities } from "../../../db/schema";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const rateLimit = new Map();
@@ -25,13 +23,10 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function failure(message, status, error) {
+function failure(message, status) {
   return NextResponse.json({
     ok: false,
     error: message,
-    ...(process.env.NODE_ENV === "development" && error
-      ? { debugReason: `${error.name || "Error"} — ${error.message || "Unknown error"}` }
-      : {}),
   }, { status });
 }
 
@@ -102,36 +97,25 @@ export async function POST(request) {
     // Save the enquiry first so it is retained in the CRM even if the email provider is unavailable.
     let enquiry;
     try {
-      await connectToDatabase();
+      enquiry = await withPostgres(async ({ db }) => {
+        const now = new Date();
+        const [customer] = await db.insert(crmCustomers).values({
+          name, phone, email, source: "Website", lastContactAt: now, updatedAt: now,
+        }).onConflictDoUpdate({
+          target: crmCustomers.phone,
+          set: { name, email, source: "Website", lastContactAt: now, updatedAt: now },
+        }).returning();
 
-      const customer = await CrmCustomer.findOneAndUpdate(
-        { phone },
-        {
-          $set: {
-            name,
-            phone,
-            email,
-            source: "Website",
-            lastContactAt: new Date(),
-          },
-        },
-        { new: true, upsert: true, setDefaultsOnInsert: true, runValidators: true }
-      );
+        const [savedEnquiry] = await db.insert(crmEnquiries).values({
+          customerId: customer.id, subject: type, message, source: "Website", priority: "normal",
+        }).returning();
 
-      enquiry = await CrmEnquiry.create({
-        customer: customer._id,
-        subject: type,
-        message,
-        source: "Website",
-        priority: "normal",
-      });
-
-      await CrmActivity.create({
-        entityType: "enquiry",
-        entityId: enquiry._id,
-        action: "created",
-        description: `Website enquiry received from ${name}: ${type}.`,
-        performedBy: "Website visitor",
+        await db.insert(crmActivities).values({
+          entityType: "enquiry", entityId: savedEnquiry.id, action: "created",
+          description: `Website enquiry received from ${name}: ${type}.`,
+          performedBy: "Website visitor",
+        });
+        return savedEnquiry;
       });
     } catch (error) {
       console.error("BioQuest contact CRM save failed:", error);
@@ -143,12 +127,13 @@ export async function POST(request) {
     }
 
     // Email is a notification; a mail failure must not discard the CRM enquiry.
-    const apiKey = process.env.RESEND_API_KEY;
-    const recipient = process.env.BIOQUEST_CONTACT_TO || "bioquestdiagnosticscenter@gmail.com";
-    const sender = process.env.RESEND_FROM_EMAIL;
+    const { env } = await getCloudflareContext({ async: true });
+    const apiKey = env.RESEND_API_KEY || process.env.RESEND_API_KEY;
+    const recipient = env.BIOQUEST_CONTACT_TO || process.env.BIOQUEST_CONTACT_TO || "bioquestdiagnosticscenter@gmail.com";
+    const sender = env.RESEND_FROM_EMAIL || process.env.RESEND_FROM_EMAIL;
 
     if (!apiKey || !sender) {
-      console.error("BioQuest contact email is not configured. CRM enquiry saved:", String(enquiry._id));
+      console.error("BioQuest contact email is not configured. CRM enquiry saved:", String(enquiry.id));
       return NextResponse.json({
         ok: true,
         saved: true,
@@ -159,7 +144,7 @@ export async function POST(request) {
 
     const html = `
       <h2>New BioQuest website enquiry</h2>
-      <p><strong>CRM enquiry ID:</strong> ${escapeHtml(String(enquiry._id))}</p>
+      <p><strong>CRM enquiry ID:</strong> ${escapeHtml(String(enquiry.id))}</p>
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Mobile:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email || "Not provided")}</p>
