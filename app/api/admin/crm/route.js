@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { and, count, desc, eq } from "drizzle-orm";
+import { asc, count, desc, eq } from "drizzle-orm";
 import { getAdminSession } from "../../../../lib/admin-auth";
 import { withPostgres } from "../../../../lib/postgres";
 import { crmCustomers, crmEnquiries, crmBookings, crmActivities } from "../../../../db/schema";
@@ -34,7 +34,7 @@ export async function GET(request) {
           .orderBy(desc(crmEnquiries.createdAt)).limit(200),
         db.select({ booking: crmBookings, customer: crmCustomers })
           .from(crmBookings).leftJoin(crmCustomers, eq(crmBookings.customerId, crmCustomers.id))
-          .orderBy(desc(crmBookings.appointmentAt)).limit(200),
+          .orderBy(asc(crmBookings.appointmentAt)).limit(200),
         db.select().from(crmActivities).orderBy(desc(crmActivities.createdAt)).limit(30),
         db.select({ status: crmEnquiries.status, total: count() }).from(crmEnquiries).groupBy(crmEnquiries.status),
         db.select({ status: crmBookings.status, total: count() }).from(crmBookings).groupBy(crmBookings.status),
