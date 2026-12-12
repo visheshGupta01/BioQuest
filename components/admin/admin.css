@@ -16,19 +16,20 @@
 
 /* Admin authentication screens */
 .cms-login-page{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 15% 10%,#eaf4ff 0,transparent 35%),#f6f8fb;font-family:'DM Sans',sans-serif;color:#18334c}
-.cms-login-card{width:min(100%,440px);background:#fff;border:1px solid #e5ebf1;border-radius:18px;padding:38px;box-shadow:0 24px 70px #173c5d12}
-.cms-login-brand{padding:0 0 34px;margin-bottom:30px;border-bottom:1px solid #edf1f5}
-.cms-login-card>.cms-kicker{color:#b17d12}
-.cms-login-card h1{font:800 30px/1.2 Manrope,sans-serif;color:#00346b;margin:10px 0}
-.cms-login-card>p{font-size:12px;line-height:1.6;color:#718397;margin:0 0 25px}
-.cms-login-form{display:grid;gap:17px}
-.cms-login-form .cms-field input{height:44px}
-.cms-login-submit{height:44px;font-size:12px}
+.cms-login-card{width:min(100%,410px);background:#fff;border:1px solid #e5ebf1;border-radius:16px;padding:34px;box-shadow:0 20px 60px #173c5d10}
+.cms-login-brand{display:flex;justify-content:center;align-items:center;margin:0 auto 30px;padding:0 0 25px;border-bottom:1px solid #edf1f5}
+.cms-login-brand img{display:block;width:min(230px,75%);height:auto;object-fit:contain}
+.cms-login-card h1{font:700 25px/1.25 Manrope,sans-serif;color:#00346b;margin:0 0 23px;text-align:center;letter-spacing:-.03em}
+.cms-login-form{display:grid;gap:15px}
+.cms-login-form .cms-field input{height:46px;background:#fff}
+.cms-login-form .cms-field input:focus{outline:3px solid #0054b81c;border-color:#0054b8}
+.cms-login-submit{height:46px;width:100%;font-size:12px;margin-top:3px}
 .cms-login-submit:disabled{opacity:.65;cursor:wait}
 .cms-login-error{margin:0;color:#b42318;font-size:11px}
-.cms-login-foot{display:block;margin-top:22px;text-align:center;color:#8a9aaa;font-size:10px}
+.cms-login-form .cms-field>span{font-size:11px;color:#526a80}
+.cms-login-form .cms-field input{font-size:13px}
 .cms-signout{white-space:nowrap}
-@media(max-width:650px){.cms-login-card{padding:27px 22px}.cms-login-brand{padding-bottom:25px}}
+@media(max-width:650px){.cms-login-page{padding:18px}.cms-login-card{padding:27px 22px}.cms-login-brand{padding-bottom:22px;margin-bottom:25px}.cms-login-brand img{width:min(210px,78%)}}
 
 
 /* CRM workspace */
