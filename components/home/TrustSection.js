@@ -73,7 +73,6 @@ export default function TrustSection({ initialStats = [] }) {
     return () => observer.disconnect();
   }, [managedStats.length]);
 
-  if (statsLoading) return <div className="bq-loading-status" role="status"><span className="bq-loading-spinner" aria-hidden="true"/>Loading BioQuest statistics…</div>;
   if (!managedStats.length) return null;
 
   return (
