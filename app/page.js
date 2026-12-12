@@ -1,5 +1,3 @@
-
-
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/home/Hero";
 import HeroSlideshow from "../components/home/HeroSlideshow";
@@ -13,8 +11,14 @@ import PatientReviews from "../components/home/PatientReviews";
 import Footer from "../components/layout/Footer";
 
 export const metadata = {
-  title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
-  description: "Explore BioQuest Diagnostics laboratory services, preventive health packages, home sample collection information and appointment enquiries.",
+  title: "Diagnostic Laboratory & Pathology Testing",
+  description: "BioQuest Pathlabs offers diagnostic laboratory services, pathology testing and preventive health checkup packages. Explore services and enquire about appointments.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "BioQuest Pathlabs | Diagnostic Laboratory & Pathology Testing",
+    description: "Explore diagnostic laboratory services, pathology testing and preventive health checkup packages from BioQuest Pathlabs.",
+    url: "/",
+  },
 };
 
 export default function Home() {
