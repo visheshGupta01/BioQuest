@@ -1,6 +1,6 @@
 -- BioQuest structured CMS schema. Safe to apply after 0001_initial_postgres.sql.
 CREATE TABLE IF NOT EXISTS health_packages (
- id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, price numeric(10,2), description text NOT NULL DEFAULT '',
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL UNIQUE, price numeric(10,2), description text NOT NULL DEFAULT '',
  benefits text NOT NULL DEFAULT '', suitable text NOT NULL DEFAULT '', duration text NOT NULL DEFAULT '',
  image text NOT NULL DEFAULT '', original_image text, storage_key text, image_alt text NOT NULL DEFAULT '',
  featured boolean NOT NULL DEFAULT false, visible boolean NOT NULL DEFAULT true, display_order integer NOT NULL DEFAULT 0
