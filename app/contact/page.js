@@ -3,6 +3,8 @@ import ContactPage from "../../components/home/ContactPage";
 import Footer from "../../components/layout/Footer";
 import { getPublicSiteContent } from "../../lib/public-site-content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Contact Us",
   description: "Contact BioQuest Pathlabs for pathology tests, diagnostic services, preventive health packages and appointment enquiries.",
