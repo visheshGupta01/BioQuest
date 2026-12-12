@@ -4543,3 +4543,31 @@ section {
   }
 }
 
+
+
+/* Appointment form field wrappers retain the existing two-column layout. */
+.booking-field {
+  display: block;
+  min-width: 0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.booking-field > span {
+  display: block;
+  margin: 0 0 6px 2px;
+  color: #ffffff;
+}
+.booking-field.full {
+  grid-column: 1 / -1;
+}
+.booking-field .input {
+  display: block;
+  min-height: 48px;
+}
+.booking-field .input:focus-visible {
+  outline-color: #ffc107;
+}
+@media (max-width: 520px) {
+  .booking-field.full { grid-column: auto; }
+}
