@@ -18,7 +18,9 @@ async function handle(request, method) {
     return await withPostgres(async ({ db, env }) => {
       const auth = createAuth(db, env);
       const handlers = toNextJsHandler(auth);
-      return handlers[method](request);
+      // Keep the request-scoped PostgreSQL client alive until Better Auth has
+      // completed its database work and produced the HTTP response.
+      return await handlers[method](request);
     });
   } catch (error) {
     console.error("Better Auth PostgreSQL request failed:", error);
