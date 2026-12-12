@@ -106,16 +106,9 @@ function ContactForm() {
   </form>;
 }
 
-export default function ContactPage() {
-  const [siteContact, setSiteContact] = useState(null);
-  const [contactLoading, setContactLoading] = useState(true);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
-      if (active && data.success && data.content?.contact) setSiteContact(data.content.contact);
-    }).catch(() => {}).finally(() => { if (active) setContactLoading(false); });
-    return () => { active = false; };
-  }, []);
+export default function ContactPage({ initialContact = {} }) {
+  const siteContact = initialContact;
+  const contactLoading = false;
   const phone = siteContact?.phone || "";
   const email = siteContact?.email || "";
   const address = siteContact?.address || "";
