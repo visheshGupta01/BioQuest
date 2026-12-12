@@ -230,7 +230,7 @@ export default function HealthPackagesPage({ initialPackages = [], initialCompar
   }));
   const contentLoading = false;
   const [comparisonTable] = useState(() => ({ title: displayText(initialComparisonTable.title, "Compare Our Health Packages"), description: displayText(initialComparisonTable.description, "Compare the included screening tests before choosing a package."), note: displayText(initialComparisonTable.note), includedTestsLabel: displayText(initialComparisonTable.includedTestsLabel, "Included test"), showIncludedTests: initialComparisonTable.showIncludedTests !== false, showPackageServices: initialComparisonTable.showPackageServices !== false, serviceLabel: displayText(initialComparisonTable.serviceLabel, "Package services"), serviceValues: initialComparisonTable.serviceValues && typeof initialComparisonTable.serviceValues === "object" ? initialComparisonTable.serviceValues : {}, showPackagePrice: initialComparisonTable.showPackagePrice !== false, showNextStep: initialComparisonTable.showNextStep !== false, nextStepLabel: displayText(initialComparisonTable.nextStepLabel, "Next step"), bookButtonText: displayText(initialComparisonTable.bookButtonText, "Book"), rows: Array.isArray(initialComparisonTable.rows) ? initialComparisonTable.rows.filter((row) => row && typeof row === "object") : [] }));
-  const [whatsappNumber] = useState(String(initialContact.whatsapp || initialContact.phone || "").replace(/\\D/g, ""));
+  const [whatsappNumber] = useState(String(initialContact.whatsapp || initialContact.phone || "").replace(/\D/g, ""));
   const [selected, setSelected] = useState(null);
   const promiseRef = useRef(null);
   const [promiseVisible, setPromiseVisible] = useState(false);
