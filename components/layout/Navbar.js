@@ -21,8 +21,8 @@ export default function Navbar() {
     <>
       <header className="site-header">
         <div className="container nav">
-          <Link className="brand" href="/#home" aria-label="BioQuest Diagnostics home" onClick={() => setMenuOpen(false)}>
-            <img src="/logo.png" alt="BioQuest Diagnostics" />
+          <Link className="brand" href="/#home" aria-label="BioQuest Pathlabs home" onClick={() => setMenuOpen(false)}>
+            <img src="/logo.png" alt="BioQuest Pathlabs" />
           </Link>
           <nav className={`navlinks ${styles.links}`} aria-label="Main navigation">
             {links.map((item) => <Link key={item.label} href={item.href} className={active(item) ? styles.active : ""} aria-current={active(item) ? "page" : undefined}>{item.label}</Link>)}

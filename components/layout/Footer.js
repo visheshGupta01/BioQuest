@@ -190,7 +190,7 @@ export default function Footer() {
       <div className={styles.inner}>
         <div className={styles.top}>
           <div className={styles.brandLine}>
-            <strong>BIO-QUEST PATH LABS</strong>
+            <strong>BIOQUEST PATHLABS</strong>
             <span>
               Test Today <i>•</i> Healthier Tomorrow
             </span>
@@ -200,10 +200,10 @@ export default function Footer() {
         <div className={styles.columns}>
           <section className={styles.brandColumn} id="footer-contact">
             <a href="/#home" className={styles.logoLink}>
-              <img src="/logo.png" alt="Bio-Quest Path Labs" />
+              <img src="/logo.png" alt="BioQuest Pathlabs" />
             </a>
             <p className={styles.description}>
-              Bio-Quest Path Labs is committed to delivering accurate, reliable
+              BioQuest Pathlabs is committed to delivering accurate, reliable
               and advanced diagnostic services to support better healthcare and
               healthier lives.
             </p>
@@ -314,7 +314,7 @@ export default function Footer() {
               {contactEmail && (
                 <a
                   className={styles.emailTeamButton}
-                  href={`mailto:${contactEmail}?subject=${encodeURIComponent("Enquiry for BioQuest Diagnostics")}`}
+                  href={`mailto:${contactEmail}?subject=${encodeURIComponent("Enquiry for BioQuest Pathlabs")}`}
                 >
                   Email our team <span aria-hidden="true">→</span>
                 </a>
@@ -328,7 +328,7 @@ export default function Footer() {
               {mapEmbedUrl && (
                 <div className={styles.footerMapFrame}>
                   <iframe
-                    title="BioQuest Diagnostics location map"
+                    title="BioQuest Pathlabs location map"
                     src={mapEmbedUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -348,7 +348,7 @@ export default function Footer() {
           </div>
         </section>
         <div className={styles.bottom}>
-          <p>© 2026 Bio-Quest Path Labs. All Rights Reserved.</p>
+          <p>© 2026 BioQuest Pathlabs. All Rights Reserved.</p>
           <div className={styles.bottomActions}>
             <a className={styles.contactButton} href="/contact">
               <Icon name="phone" size={16} /> Contact Us

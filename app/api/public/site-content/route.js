@@ -7,6 +7,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const DEFAULTS = {
+  healthTestCatalog: [],
+  healthServiceCatalog: [],
   healthPackages: [],
   healthPackageTable: {"title":"Compare Our Health Packages","description":"Compare the included screening tests before choosing a package.","note":"Package contents, current pricing and service arrangements should be reconfirmed with BioQuest before your visit.","rows":[]},
   services: [],

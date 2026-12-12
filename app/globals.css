@@ -4443,3 +4443,14 @@ section {
   border-color: #ffc107 !important;
   color: #07233b !important;
 }
+
+
+/* Ensure featured package prices remain readable on the light card surface. */
+.health-package-price {
+  display: block;
+  margin: 5px 0 12px;
+  color: var(--hp-navy, #00346b);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 800;
+}

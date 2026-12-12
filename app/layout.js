@@ -3,10 +3,10 @@ import LogoIntro from '../components/layout/LogoIntro';
 import WhatsAppFloat from '../components/layout/WhatsAppFloat';
 
 export const metadata = {
-  applicationName: "BioQuest Diagnostics",
+  applicationName: "BioQuest Pathlabs",
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
-  title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
-  description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Diagnostics.",
+  title: "BioQuest Pathlabs | Test Today • Healthier Tomorrow",
+  description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Pathlabs.",
   icons: {
     icon: [
       { url: "/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -21,9 +21,9 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "BioQuest Diagnostics",
-    title: "BioQuest Diagnostics | Test Today • Healthier Tomorrow",
-    description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Diagnostics.",
+    siteName: "BioQuest Pathlabs",
+    title: "BioQuest Pathlabs | Test Today • Healthier Tomorrow",
+    description: "Explore diagnostic laboratory services, preventive health packages and appointment enquiries with BioQuest Pathlabs.",
   },
 };
 

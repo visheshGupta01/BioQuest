@@ -37,9 +37,10 @@ function PackageCard({ item, index, revealed }) {
       <div className="health-package-content">
         <span className="health-package-index">0{index + 1} / BIOQUEST CARE</span>
         <h3>{item.name}</h3>
-        <p className="health-package-note">{item.note}</p>
-        {item.price && <p className="health-package-price">Price: {item.price}</p>}
-        <ul>{item.tests.map((test) => <li key={test}>{test}</li>)}</ul>
+        <p className="health-package-note">{item.description || item.note}</p>
+        {item.price && <p className="health-package-price">Price: {String(item.price).match(/^(₹|Rs\.?)/i) ? item.price : `₹${item.price}`}</p>}
+        <ul>{item.tests.slice(0, 4).map((test) => <li key={test}>{test}</li>)}</ul>
+        {item.tests.length > 4 && <p className="health-package-note">+ {item.tests.length - 4} more tests included</p>}
         <button type="button" className="health-package-book" onClick={bookPackage}>
           Book Package <span aria-hidden="true">→</span>
         </button>
@@ -58,7 +59,7 @@ export default function HealthPackages({ showMoreLink = true }) {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (active && data.success && data.configured && Array.isArray(data.content?.healthPackages)) {
-        const published = data.content.healthPackages.filter((item) => item.visible !== false && item.featured === true);
+        const published = data.content.healthPackages.filter((item) => item.visible !== false && item.featured === true).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         setManagedPackages(published.map((item) => ({ ...item, note: item.description || item.note || "", tests: Array.isArray(item.tests) ? item.tests : [] })));
       }
     }).catch(() => {}).finally(() => { if (active) setPackagesLoading(false); });

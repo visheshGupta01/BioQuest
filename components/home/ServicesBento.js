@@ -104,7 +104,7 @@ export default function ServicesBento() {
                   <span className="service-card-shade" aria-hidden="true" />
                   <span className="service-card-content">
                     <strong>{service.name}</strong>
-                    {service.description ? <span>{service.description}</span> : null}
+                    {(service.shortDescription || service.description) ? <span>{service.description}</span> : null}
                   </span>
                 </a>
               </div>

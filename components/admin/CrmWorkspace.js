@@ -87,7 +87,6 @@ export default function CrmWorkspace() {
         <div><span className="cms-kicker">CUSTOMER RELATIONSHIP MANAGEMENT</span><h1>CRM workspace</h1><p>Manage enquiries, appointments and customer follow-ups in one place.</p></div>
         <div className="crm-heading-actions"><button className="cms-button secondary" onClick={load} disabled={loading}>↻ Refresh</button><button className="cms-button primary" onClick={() => openCreate("enquiry")}>＋ New enquiry</button><button className="cms-button primary" onClick={() => openCreate("booking")}>＋ New booking</button></div>
       </div>
-      <div className="crm-privacy-note"><strong>Patient privacy</strong><span>Store contact and appointment coordination details only. Do not add diagnoses, test results or medical reports to CRM notes.</span></div>
       {error && <div className="crm-alert error" role="alert">{error}</div>}
       {notice && <div className="crm-alert success" role="status">{notice}</div>}
       <div className="crm-metrics" aria-busy={loading}>

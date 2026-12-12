@@ -1,10 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./ServicesDetailed.module.css";
 
 
+
+function mergePublishedServices(services = [], detailedServices = []) {
+  const byId = new Map();
+  [...detailedServices, ...services].forEach((item, index) => {
+    if (!item) return;
+    const id = item.id || String(item.name || `service-${index}`).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const merged = { ...(byId.get(id) || {}), ...item };
+    byId.set(id, {
+      ...merged,
+      id,
+      headline: merged.headline || merged.name || "",
+      intro: merged.intro || merged.description || "",
+      detail: merged.detail || "",
+      areas: Array.isArray(merged.areas) ? merged.areas : (Array.isArray(merged.features) ? merged.features : []),
+      tests: Array.isArray(merged.tests) ? merged.tests : [],
+      benefits: Array.isArray(merged.benefits) ? merged.benefits : []
+    });
+  });
+  return [...byId.values()].filter((service) => service.visible !== false).sort((a, b) => {
+    const aOrder = Number(a.order), bOrder = Number(b.order);
+    const aHas = a.order !== undefined && a.order !== "" && Number.isFinite(aOrder);
+    const bHas = b.order !== undefined && b.order !== "" && Number.isFinite(bOrder);
+    if (aHas && bHas && aOrder !== bOrder) return aOrder - bOrder;
+    if (aHas !== bHas) return aHas ? -1 : 1;
+    return 0;
+  });
+}
 
 function getOptimizedServiceImage(url) {
   if (!url || typeof url !== "string") return url;
@@ -23,13 +50,14 @@ export default function ServicesDetailed() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [revealed, setRevealed] = useState({});
+  const serviceNavRef = useRef(null);
 
 
   useEffect(() => {
     let active = true;
     fetch("/api/public/site-content", { cache: "no-store" }).then((r) => r.json()).then((data) => {
       if (!active || !data.success) return;
-      const saved = Array.isArray(data.content?.detailedServices) ? data.content.detailedServices : [];
+      const saved = mergePublishedServices(data.content?.services || [], data.content?.detailedServices || []);
       setServices(saved);
       if (saved.length) setActiveService(saved[0].id);
     }).catch(() => {}).finally(() => { if (active) setLoading(false); });
@@ -60,6 +88,29 @@ export default function ServicesDetailed() {
     return () => { revealObserver.disconnect(); activeObserver.disconnect(); };
   }, [services]);
 
+  useEffect(() => {
+    const nav = serviceNavRef.current;
+    if (!nav || !activeService) return;
+    const activeButton = Array.from(nav.querySelectorAll("[data-service-nav-id]"))
+      .find((button) => button.dataset.serviceNavId === activeService);
+    if (!activeButton) return;
+    const targetLeft = activeButton.offsetLeft - (nav.clientWidth - activeButton.clientWidth) / 2;
+    nav.scrollTo({
+      left: Math.max(0, Math.min(targetLeft, nav.scrollWidth - nav.clientWidth)),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  }, [activeService]);
+
+  function handleServiceNavWheel(event) {
+    const nav = serviceNavRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const verticalDelta = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+    if (verticalDelta) {
+      event.preventDefault();
+      nav.scrollLeft += event.deltaY;
+    }
+  }
+
   function jumpToService(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
@@ -81,9 +132,9 @@ export default function ServicesDetailed() {
 
       {services.length > 0 && (
         <nav className={styles.serviceNav} aria-label="Service categories">
-          <div className={styles.navInner}>
+          <div ref={serviceNavRef} onWheel={handleServiceNavWheel} className={styles.navInner}>
             <span className={styles.navLabel}>EXPLORE SERVICES</span>
-            {services.map((service) => <button key={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
+            {services.map((service) => <button key={service.id} data-service-nav-id={service.id} type="button" onClick={() => jumpToService(service.id)} className={activeService === service.id ? styles.active : ""} aria-current={activeService === service.id ? "location" : undefined}>{service.name}</button>)}
           </div>
         </nav>
       )}
@@ -102,9 +153,10 @@ export default function ServicesDetailed() {
                 <div className={styles.cardEyebrow}>BIOQUEST DIAGNOSTICS <span>•</span> SERVICE {String(index + 1).padStart(2, "0")}</div>
                 <h2>{service.name}</h2><h3 className={styles.headline}>{service.headline}</h3>
                 <p className={styles.lead}>{service.intro}</p><p className={styles.detail}>{service.detail}</p>
-                <div className={styles.infoBlock}><h4>What It Helps Detect or Assess</h4><div className={styles.pills}>{service.areas.map((item) => <span key={item}>{item}</span>)}</div></div>
-                <div className={styles.infoBlock}><h4>Key Tests</h4><div className={styles.pills}>{service.tests.map((item) => <span key={item}>{item}</span>)}</div></div>
-                <div className={styles.infoBlock}><h4>Diagnostic Benefits</h4><ul>{service.benefits.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
+                <div className={styles.infoBlock}><h4>What It Helps Detect or Assess</h4><div className={styles.pills}>{(service.areas || []).map((item) => <span key={item}>{item}</span>)}</div></div>
+                <div className={styles.infoBlock}><h4>Key Tests</h4><div className={styles.pills}>{(service.tests || []).map((item) => <span key={item}>{item}</span>)}</div></div>
+                <div className={styles.infoBlock}><h4>Diagnostic Benefits</h4><ul>{(service.benefits || []).map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
+                
                 <Link className={styles.learnLink} href="/contact">Enquire about this service <span aria-hidden="true">→</span></Link>
               </div>
             </article>
