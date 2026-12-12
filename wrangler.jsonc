@@ -3,6 +3,14 @@
   "name": "bioquest",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-12",
+  "previews": {
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "40cf8a1c4477493b993f7f74dc7537ba"
+    }
+  ]
+},
   "compatibility_flags": [
     "nodejs_compat"
   ],
