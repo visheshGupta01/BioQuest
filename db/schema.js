@@ -1,6 +1,6 @@
 import {
   pgTable, text, boolean, timestamp, index, uniqueIndex, uuid, integer,
-  numeric, date, time, primaryKey,
+  numeric, date, time, primaryKey, jsonb,
 } from "drizzle-orm/pg-core";
 
 // Better Auth
@@ -155,3 +155,11 @@ export const packageTableValues = pgTable("package_table_values", {
   packageId: uuid("package_id").notNull().references(() => healthPackages.id, { onDelete: "cascade" }),
   value: text("value").notNull().default(""),
 }, (t) => [primaryKey({ columns: [t.rowId, t.packageId] })]);
+
+ // Legacy JSONB row retained only for one-time import into the relational CMS.
+export const siteContent = pgTable("site_content", {
+  key: text("key").primaryKey().default("global"),
+  content: jsonb("content").notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
