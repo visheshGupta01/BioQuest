@@ -210,6 +210,10 @@ export default function WebsiteContentManager() {
         if (!result.migrated && remaining > 0) throw new Error("Migration made no progress. Check the Worker logs before retrying.");
       }
       if (remaining > 0) throw new Error("Migration paused after 100 batches. Run it again to continue.");
+      const refreshResponse = await fetch("/api/admin/site-content", { cache: "no-store" });
+      const refreshed = await refreshResponse.json();
+      if (!refreshResponse.ok || !refreshed.success) throw new Error("Images were migrated, but the admin editor could not refresh. Reload this page before making further edits.");
+      setContent(prepareCatalogs({ ...emptyContent, ...refreshed.content, slideshowImages: normalizeSlideshowImages(refreshed.content.slideshowImages || []), whyChooseFeatures: refreshed.content.whyChooseFeatures || [], detailedServices: refreshed.content.detailedServices || [], services: mergeServiceContent(refreshed.content.services || [], refreshed.content.detailedServices || []).map(({ featured, ...service }) => service), reviews: (refreshed.content.reviews || []).map(({ featured, ...review }) => review), contact: normalizeContact(refreshed.content.contact) }));
       setNotice(migrated ? `Migration complete. ${migrated} Cloudinary image(s) copied to R2. Original Cloudinary files were left untouched.` : "No Cloudinary images were found. Your image library is already migrated.");
     } catch (e) { setError(e.message); }
     finally { setMigratingImages(false); }
@@ -323,7 +327,7 @@ export default function WebsiteContentManager() {
   return <div className="crm-workspace">
     <div className="crm-heading">
       <div><span className="cms-kicker">PUBLIC WEBSITE MANAGEMENT</span><h1>Website content</h1><p>Manage the information displayed across BioQuest’s public website.</p></div>
-      <div className="crm-heading-actions"><button className="cms-button secondary" type="button" onClick={migrateCloudinaryImages} disabled={migratingImages || loading || saving}>{migratingImages ? "Migrating images…" : "Migrate Cloudinary images"}</button><a className="cms-button secondary" href="/" target="_blank" rel="noreferrer">↗ View website</a><button className="cms-button primary" onClick={saveAll} disabled={loading || saving}>{saving ? "Saving…" : "Save & publish"}</button></div>
+      <div className="crm-heading-actions"><button className="cms-button secondary" type="button" onClick={migrateCloudinaryImages} disabled={migratingImages || loading || saving}>{migratingImages ? "Migrating images…" : "Migrate Cloudinary images"}</button><a className="cms-button secondary" href="/" target="_blank" rel="noreferrer">↗ View website</a><button className="cms-button primary" onClick={saveAll} disabled={loading || saving || migratingImages}>{saving ? "Saving…" : "Save & publish"}</button></div>
     </div>
     {error && <div className="crm-alert error" role="alert">{error}</div>}
     {notice && <div className="crm-alert success" role="status">{notice}</div>}
@@ -430,7 +434,7 @@ export default function WebsiteContentManager() {
           <button type="button" className="cms-button secondary site-content-add" onClick={addItem}>＋ {section.addLabel}</button>
           {!content[active]?.length && <p className="site-content-empty">No items yet. Add your first {section.label.toLowerCase().replace(/s$/, "")}.</p>}
         </>}
-        <div className="site-content-actions"><button className="cms-button primary" onClick={saveAll} disabled={saving || loading}>{saving ? "Saving…" : "Save & publish changes"}</button></div>
+        <div className="site-content-actions"><button className="cms-button primary" onClick={saveAll} disabled={saving || loading || migratingImages}>{saving ? "Saving…" : "Save & publish changes"}</button></div>
       </section>
     </div>
   </div>;
