@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getAdminSession } from "../../../../../lib/admin-auth";
-import connectToDatabase from "../../../../../lib/mongodb";
-import SiteContent from "../../../../../models/SiteContent";
+import { withPostgres } from "../../../../../lib/postgres";
+import { siteContent } from "../../../../../db/schema";
 import { getOptimizedR2ImageUrl, getR2PublicUrl } from "../../../../../lib/r2-images";
 
 export const runtime = "nodejs";
@@ -41,7 +41,7 @@ export async function POST(request) {
   }
 
   try {
-    const { env } = getCloudflareContext();
+    const { env } = await getCloudflareContext({ async: true });
     if (!env.BIOQUEST_MEDIA) return fail("R2 bucket binding BIOQUEST_MEDIA is missing. Check wrangler.jsonc and redeploy.", 503);
 
     const folders = {
@@ -58,49 +58,41 @@ export async function POST(request) {
       customMetadata: { originalName: String(file.name || "image").slice(0, 200) },
     });
 
-    await connectToDatabase();
-    const existing = await SiteContent.findOne({ key: "global" }).lean();
-    const items = Array.isArray(existing?.[collection]) ? [...existing[collection]] : [];
-    let targetIndex = collection === "services" && itemId
-      ? items.findIndex((item) => String(item.id || "") === itemId)
-      : itemIndex;
+    await withPostgres(async ({ db }) => {
+      const [doc] = await db.select().from(siteContent).where((await import("drizzle-orm")).eq(siteContent.key, "global")).limit(1);
+      const existing = doc?.content || {};
+      const items = Array.isArray(existing[collection]) ? [...existing[collection]] : [];
+      const targetIndex = collection === "services" && itemId
+        ? items.findIndex((item) => String(item.id || "") === itemId)
+        : itemIndex;
 
-    if (targetIndex < 0 || targetIndex >= items.length) {
-      if (collection !== "services" || !itemId) return fail("The selected item no longer exists. Refresh the admin editor and try again.", 409);
-    }
-
-    const originalUrl = `${getR2PublicUrl()}/${key}`;
-    const optimizedUrl = getOptimizedR2ImageUrl(key);
-    const imageFields = { image: optimizedUrl, originalImage: originalUrl, storageKey: key, publicId: key };
-    const updates = {};
-
-    if (targetIndex >= 0 && targetIndex < items.length) {
-      items[targetIndex] = { ...items[targetIndex], ...imageFields };
-      updates[collection] = items;
-    }
-
-    if (collection === "services" && itemId) {
-      const details = Array.isArray(existing?.detailedServices) ? [...existing.detailedServices] : [];
-      const detailIndex = details.findIndex((item) => String(item.id || "") === itemId);
-      if (detailIndex >= 0) {
-        details[detailIndex] = { ...details[detailIndex], ...imageFields };
-        updates.detailedServices = details;
+      if (targetIndex < 0 || targetIndex >= items.length) {
+        if (collection !== "services" || !itemId) throw new Error("The selected item no longer exists. Refresh the admin editor and try again.");
       }
-    }
-    if (collection === "detailedServices" && itemId) {
-      const services = Array.isArray(existing?.services) ? [...existing.services] : [];
-      const serviceIndex = services.findIndex((item) => String(item.id || "") === itemId);
-      if (serviceIndex >= 0) {
-        services[serviceIndex] = { ...services[serviceIndex], ...imageFields };
-        updates.services = services;
-      }
-    }
 
-    await SiteContent.findOneAndUpdate(
-      { key: "global" },
-      { $set: updates, $setOnInsert: { key: "global" } },
-      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
-    );
+      const originalUrl = `${getR2PublicUrl()}/${key}`;
+      const optimizedUrl = getOptimizedR2ImageUrl(key);
+      const imageFields = { image: optimizedUrl, originalImage: originalUrl, storageKey: key, publicId: key };
+      const updates = {};
+
+      if (targetIndex >= 0 && targetIndex < items.length) {
+        items[targetIndex] = { ...items[targetIndex], ...imageFields };
+        updates[collection] = items;
+      }
+      if (collection === "services" && itemId) {
+        const details = Array.isArray(existing.detailedServices) ? [...existing.detailedServices] : [];
+        const index = details.findIndex((item) => String(item.id || "") === itemId);
+        if (index >= 0) { details[index] = { ...details[index], ...imageFields }; updates.detailedServices = details; }
+      }
+      if (collection === "detailedServices" && itemId) {
+        const services = Array.isArray(existing.services) ? [...existing.services] : [];
+        const index = services.findIndex((item) => String(item.id || "") === itemId);
+        if (index >= 0) { services[index] = { ...services[index], ...imageFields }; updates.services = services; }
+      }
+      const content = { ...existing, ...updates };
+      await db.insert(siteContent).values({ key: "global", content })
+        .onConflictDoUpdate({ target: siteContent.key, set: { content, updatedAt: new Date() } });
+    });
 
     return NextResponse.json({
       success: true,
