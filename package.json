@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "build:cloudflare": "npx --yes @opennextjs/cloudflare@1.21.0 build",
+    "preview": "npx --yes @opennextjs/cloudflare@1.21.0 preview",
+    "deploy": "npx --yes @opennextjs/cloudflare@1.21.0 deploy",
+    "start": "next start",
+    "audit": "npm audit"
   },
   "dependencies": {
     "next": "^16.0.0",
