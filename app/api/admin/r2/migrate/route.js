@@ -5,6 +5,7 @@ import { getAdminSession } from "../../../../../lib/admin-auth";
 import { withPostgres } from "../../../../../lib/postgres";
 import { readStructuredSiteContent, updateStructuredImage } from "../../../../../lib/site-content-db";
 import { getOptimizedR2ImageUrl, getR2PublicUrl } from "../../../../../lib/r2-images";
+import { invalidatePublicSiteContentCache } from "../../../../../lib/public-site-content";
 
 export const dynamic = "force-dynamic";
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
@@ -53,6 +54,7 @@ export async function POST(request) {
     }
     const refreshed = await withPostgres(({ db }) => readStructuredSiteContent(db, false));
     remaining = collections.reduce((sum, [key]) => sum + (refreshed[key] || []).filter((item) => isCloudinaryUrl(item.image)).length, 0);
+    if (migrated > 0) await invalidatePublicSiteContentCache();
     return NextResponse.json({ success: true, migrated, remaining, message: "Cloudinary originals were retained." }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Cloudinary to R2 migration failed:", error);
