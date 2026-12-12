@@ -23,11 +23,10 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function failure(message, status, error) {
+function failure(message, status) {
   return NextResponse.json({
     ok: false,
     error: message,
-
   }, { status });
 }
 
