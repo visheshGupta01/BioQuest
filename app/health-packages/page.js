@@ -1,6 +1,7 @@
 import Navbar from "../../components/layout/Navbar";
 import HealthPackagesPage from "../../components/home/HealthPackagesPage";
 import Footer from "../../components/layout/Footer";
+import { getPublicSiteContent } from "../../lib/public-site-content";
 
 export const metadata = {
   title: "Preventive Health Checkup Packages",
@@ -13,12 +14,14 @@ export const metadata = {
   },
 };
 
-export default function HealthPackagesRoute() {
+export default async function HealthPackagesRoute() {
+  let content = {};
+  try { content = (await getPublicSiteContent()).content || {}; } catch (error) { console.error("Health packages CMS content unavailable:", error); }
   return (
     <>
       <Navbar />
-      <main><HealthPackagesPage /></main>
-      <Footer />
+      <main><HealthPackagesPage initialPackages={content.healthPackages || []} initialComparisonTable={content.healthPackageTable || {}} initialContact={content.contact || {}} /></main>
+      <Footer contact={content.contact || {}} />
     </>
   );
 }
