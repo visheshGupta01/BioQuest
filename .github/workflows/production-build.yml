@@ -34,5 +34,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Disable remote Hyperdrive for isolated CI build
+        run: sed -i 's/"remote": true/"remote": false/' wrangler.jsonc
       - name: Build for Cloudflare Workers
         run: npm run build:cloudflare
