@@ -1,17 +1,13 @@
 import { NextResponse } from "next/server";
-import { withPostgres } from "../../../../lib/postgres";
-import { readStructuredSiteContent } from "../../../../lib/site-content-db";
+import { getPublicSiteContent } from "../../../../lib/public-site-content";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    return await withPostgres(async ({ db }) => {
-      const content = await readStructuredSiteContent(db);
-      const configured = Object.values(content).some((value) => Array.isArray(value) ? value.length > 0 : value && typeof value === "object" ? Object.keys(value).length > 0 : false);
-      return NextResponse.json({ success: true, configured, content, storage: "postgres-relational" }, {
-        headers: { "Cache-Control": "no-store" }
-      });
+    const result = await getPublicSiteContent();
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "public, max-age=60, s-maxage=60" },
     });
   } catch (error) {
     console.error("Public structured content read failed:", error);
