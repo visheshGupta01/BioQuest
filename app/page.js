@@ -9,6 +9,10 @@ import HomeCollection from "../components/home/HomeCollection";
 import BookingSection from "../components/home/BookingSection";
 import PatientReviews from "../components/home/PatientReviews";
 import Footer from "../components/layout/Footer";
+import { withPostgres } from "../lib/postgres";
+import { readStructuredSiteContent } from "../lib/site-content-db";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Diagnostic Laboratory & Pathology Testing",
@@ -21,7 +25,18 @@ export const metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  let services = [];
+  let healthPackages = [];
+
+  try {
+    const content = await withPostgres(({ db }) => readStructuredSiteContent(db));
+    services = Array.isArray(content.services) ? content.services : [];
+    healthPackages = Array.isArray(content.healthPackages) ? content.healthPackages : [];
+  } catch (error) {
+    console.error("Homepage CMS content could not be loaded:", error);
+  }
+
   return (
     <>
       <Navbar />
@@ -29,9 +44,9 @@ export default function Home() {
         <Hero />
         <TrustSection />
         <HeroSlideshow />
-        <ServicesBento />
+        <ServicesBento initialServices={services} />
         <WhyChooseUs />
-        <HealthPackages />
+        <HealthPackages initialPackages={healthPackages} />
         <HomeCollection />
         <BookingSection />
         <PatientReviews />
