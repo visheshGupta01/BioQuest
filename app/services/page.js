@@ -3,6 +3,8 @@ import ServicesDetailed from "../../components/home/ServicesDetailed";
 import Footer from "../../components/layout/Footer";
 import { getPublicSiteContent } from "../../lib/public-site-content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Diagnostic & Pathology Laboratory Services",
   description: "Explore diagnostic laboratory services at BioQuest Pathlabs, including pathology and specialist testing. Contact our team to confirm test availability.",
