@@ -17,7 +17,9 @@ function isCloudinaryUrl(value) {
   return typeof value === "string" && /^https?:\/\/res\.cloudinary\.com\//i.test(value);
 }
 
-function countRemaining(content) {\n  return COLLECTIONS.reduce((count, collection) => count + (Array.isArray(content?.[collection]) ? content[collection].filter((item) => isCloudinaryUrl(item?.image)).length : 0), 0);\n}
+function countRemaining(content) {
+  return COLLECTIONS.reduce((count, collection) => count + (Array.isArray(content?.[collection]) ? content[collection].filter((item) => isCloudinaryUrl(item?.image)).length : 0), 0);
+}
 
 export async function POST(request) {
   const session = await getAdminSession(request.headers);
