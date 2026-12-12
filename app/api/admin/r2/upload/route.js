@@ -29,7 +29,7 @@ export async function POST(request) {
   const index = Number(form.get("index"));
   const itemId = String(form.get("itemId") || "");
   const allowed = new Set(["healthPackages", "slideshowImages", "aboutGallery", "services", "detailedServices"]);
-  if (!allowed.has(collection) || !Number.isInteger(index) || index < 0 || ((collection === "services" || collection === "detailedServices") && !itemId)) {
+  if (!allowed.has(collection) || !Number.isInteger(index) || index < 0) {
     return fail("Upload target is invalid. Refresh the admin editor and try again.");
   }
 
@@ -46,7 +46,7 @@ export async function POST(request) {
     const originalUrl = `${getR2PublicUrl(env)}/${key}`;
     const optimizedUrl = getOptimizedR2ImageUrl(key, undefined, env);
     const imageFields = { image: optimizedUrl, originalImage: originalUrl, storageKey: key };
-    await withPostgres(({ db }) => updateStructuredImage(db, collection, index, itemId, imageFields));
+    if (itemId) await withPostgres(({ db }) => updateStructuredImage(db, collection, index, itemId, imageFields));
     return NextResponse.json({
       success: true, saved: true,
       image: { url: optimizedUrl, originalUrl, storageKey: key, width: null, height: null, format: EXTENSIONS[file.type] },
