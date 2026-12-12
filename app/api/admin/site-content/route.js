@@ -66,11 +66,13 @@ export async function GET(request) {
     return await withPostgres(async ({ db }) => {
       let [doc] = await db.select().from(siteContent).where(eq(siteContent.key, "global")).limit(1);
       if (!doc) {
-        const content = {
-          ...DEFAULTS,
-          whyChooseFeatures: DEFAULT_WHY_CHOOSE_FEATURES,
-          detailedServices: DEFAULT_DETAILED_SERVICES,
-        };
+        const content = Object.fromEntries(SECTIONS.map((key) => [
+          key,
+          key === "contact" ? {} :
+            key === "healthPackageTable" ? DEFAULTS.healthPackageTable :
+            key === "whyChooseFeatures" ? DEFAULT_WHY_CHOOSE_FEATURES :
+            key === "detailedServices" ? DEFAULT_DETAILED_SERVICES : [],
+        ]));
         [doc] = await db.insert(siteContent).values({ key: "global", content })
           .onConflictDoUpdate({ target: siteContent.key, set: { content, updatedAt: new Date() } })
           .returning();
