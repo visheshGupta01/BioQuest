@@ -47,7 +47,7 @@ export async function POST(request) {
           image: getOptimizedR2ImageUrl(key, undefined, env),
           originalImage: `${getR2PublicUrl(env)}/${key}`, storageKey: key,
         };
-        await withPostgres(({ db }) => updateStructuredImage(db, collection, index, collection === "services" ? items[index].id : "", imageFields));
+        await withPostgres(({ db }) => updateStructuredImage(db, collection, index, items[index].id || "", imageFields));
         migrated += 1;
       }
     }
