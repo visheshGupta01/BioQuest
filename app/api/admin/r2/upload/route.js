@@ -59,8 +59,8 @@ export async function POST(request) {
       customMetadata: { originalName: String(file.name || "image").slice(0, 200) },
     });
 
-    const originalUrl = `${getR2PublicUrl()}/${key}`;
-    const optimizedUrl = getOptimizedR2ImageUrl(key);
+    const originalUrl = `${getR2PublicUrl(env)}/${key}`;
+    const optimizedUrl = getOptimizedR2ImageUrl(key, undefined, env);
 
     await withPostgres(async ({ db }) => {
       const [doc] = await db.select().from(siteContent).where(eq(siteContent.key, "global")).limit(1);
