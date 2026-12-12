@@ -3,7 +3,7 @@ import AboutPage from "../../components/home/AboutPage";
 import Footer from "../../components/layout/Footer";
 
 export const metadata = {
-  title: "About BioQuest Pathlabs",
+  title: "About Us",
   description: "Learn about BioQuest Pathlabs, our diagnostic laboratory approach, facilities and commitment to patient-focused testing.",
   alternates: { canonical: "/about" },
   openGraph: {
