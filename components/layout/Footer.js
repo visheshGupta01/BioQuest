@@ -124,21 +124,8 @@ function formatOpeningHours(contact) {
 const policy = (email, subject) =>
   email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "/contact";
 
-export default function Footer() {
-  const [siteContact, setSiteContact] = useState(null);
-  useEffect(() => {
-    let active = true;
-    fetch("/api/public/site-content", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((data) => {
-        if (active && data.success && data.content?.contact)
-          setSiteContact(data.content.contact);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+export default function Footer({ contact = {} }) {
+  const siteContact = contact;
   const contactPhone = siteContact?.phone || "";
   const contactEmail = siteContact?.email || "";
   const contactAddress = siteContact?.address || "";
