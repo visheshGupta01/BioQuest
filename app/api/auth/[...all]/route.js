@@ -15,15 +15,15 @@ async function handle(request, method) {
   }
 
   try {
-    return await withPostgres(async ({ db }) => {
-      const auth = createAuth(db);
+    return await withPostgres(async ({ db, env }) => {
+      const auth = createAuth(db, env);
       const handlers = toNextJsHandler(auth);
       return handlers[method](request);
     });
   } catch (error) {
     console.error("Better Auth PostgreSQL request failed:", error);
     return NextResponse.json(
-      { message: "Authentication service is temporarily unavailable. Check the Hyperdrive connection and try again." },
+      { message: "Authentication service is temporarily unavailable. Check the Hyperdrive binding and auth configuration." },
       { status: 503 }
     );
   }
