@@ -29,6 +29,8 @@
       "bucket_name": "bioquest-media"
     }
   ],
+  // `remote` is for local Wrangler/OpenNext execution; deployed requests still use the Worker binding.
+  // Local execution will connect to the configured Neon database, so avoid test writes against production.
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
@@ -36,5 +38,7 @@
       "remote": true
     }
   ],
+  // Intentionally empty: previews must not share production Neon or R2 resources.
+  // Add dedicated staging Hyperdrive and R2 bindings before enabling Worker Previews.
   "previews": {}
 }
