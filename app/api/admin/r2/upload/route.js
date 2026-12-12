@@ -14,6 +14,14 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/a
 const EXTENSIONS = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
 const fail = (message, status = 400) => NextResponse.json({ success: false, message }, { status });
 
+function matchesImageSignature(bytes, mimeType) {
+  if (mimeType === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (mimeType === "image/png") return bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+  if (mimeType === "image/webp") return bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
+  if (mimeType === "image/avif") return bytes.length >= 12 && String.fromCharCode(...bytes.slice(4, 8)) === "ftyp" && ["avif", "avis"].includes(String.fromCharCode(...bytes.slice(8, 12)));
+  return false;
+}
+
 export async function POST(request) {
   if (!(await getAdminSession(request.headers))) return fail("Unauthorised.", 401);
   const contentLength = Number(request.headers.get("content-length") || 0);
@@ -40,7 +48,11 @@ export async function POST(request) {
     const folders = { "homepage-slideshow": "slideshow", "about-lab": "about", services: "services", "health-packages": "packages", "detailed-services": "services" };
     const folder = folders[String(form.get("folder") || "")] || "misc";
     const key = `bioquest/${folder}/${randomUUID()}.${EXTENSIONS[file.type]}`;
-    await env.BIOQUEST_MEDIA.put(key, await file.arrayBuffer(), {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!matchesImageSignature(bytes, file.type)) {
+      return fail("The uploaded file content does not match its image type. Please choose a valid image.", 415);
+    }
+    await env.BIOQUEST_MEDIA.put(key, bytes, {
       httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" },
       customMetadata: { originalName: String(file.name || "image").slice(0, 200) },
     });
