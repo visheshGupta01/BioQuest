@@ -3,6 +3,8 @@ import HealthPackagesPage from "../../components/home/HealthPackagesPage";
 import Footer from "../../components/layout/Footer";
 import { getPublicSiteContent } from "../../lib/public-site-content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Preventive Health Checkup Packages",
   description: "Explore preventive health checkup packages at BioQuest Pathlabs. Compare package details and contact our team to confirm current availability.",
