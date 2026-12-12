@@ -6,8 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "build:cloudflare": "npx --yes @opennextjs/cloudflare@1.21.0 build",
-    "preview": "npx --yes @opennextjs/cloudflare@1.21.0 preview",
-    "deploy": "npx --yes @opennextjs/cloudflare@1.21.0 deploy",
+    "preview": "npx --yes @opennextjs/cloudflare@1.21.0 build && npx --yes @opennextjs/cloudflare@1.21.0 preview",
+    "deploy": "npx --yes @opennextjs/cloudflare@1.21.0 build && npx --yes @opennextjs/cloudflare@1.21.0 deploy",
+    "upload": "npx --yes @opennextjs/cloudflare@1.21.0 build && npx --yes @opennextjs/cloudflare@1.21.0 upload",
     "start": "next start",
     "audit": "npm audit"
   },
