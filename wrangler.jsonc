@@ -27,5 +27,11 @@
       "binding": "BIOQUEST_MEDIA",
       "bucket_name": "bioquest-media"
     }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "40cf8a1c4477493b993f7f74dc7537ba"
+    }
   ]
 }
