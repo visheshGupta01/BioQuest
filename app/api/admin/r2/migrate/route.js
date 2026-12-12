@@ -2,11 +2,11 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getAdminSession } from "../../../../../lib/admin-auth";
-import connectToDatabase from "../../../../../lib/mongodb";
-import SiteContent from "../../../../../models/SiteContent";
+import { withPostgres } from "../../../../../lib/postgres";
+import { siteContent } from "../../../../../db/schema";
+import { eq } from "drizzle-orm";
 import { getOptimizedR2ImageUrl, getR2PublicUrl } from "../../../../../lib/r2-images";
 
-export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const COLLECTIONS = ["healthPackages", "slideshowImages", "aboutGallery", "services", "detailedServices"];
@@ -17,20 +17,21 @@ function isCloudinaryUrl(value) {
   return typeof value === "string" && /^https?:\/\/res\.cloudinary\.com\//i.test(value);
 }
 
-function countRemaining(doc) {
-  return COLLECTIONS.reduce((count, collection) => count + (Array.isArray(doc?.[collection]) ? doc[collection].filter((item) => isCloudinaryUrl(item?.image)).length : 0), 0);
-}
+function countRemaining(content) {\n  return COLLECTIONS.reduce((count, collection) => count + (Array.isArray(content?.[collection]) ? content[collection].filter((item) => isCloudinaryUrl(item?.image)).length : 0), 0);\n}
 
 export async function POST(request) {
   const session = await getAdminSession(request.headers);
   if (!session) return NextResponse.json({ success: false, message: "Unauthorised." }, { status: 401 });
 
   try {
-    const { env } = getCloudflareContext();
+    const { env } = await getCloudflareContext({ async: true });
     if (!env.BIOQUEST_MEDIA) return NextResponse.json({ success: false, message: "R2 bucket binding BIOQUEST_MEDIA is missing. Check wrangler.jsonc and redeploy." }, { status: 503 });
-    await connectToDatabase();
-    const doc = await SiteContent.findOne({ key: "global" }).lean();
+    const doc = await withPostgres(async ({ db }) => {
+      const [row] = await db.select().from(siteContent).where(eq(siteContent.key, "global")).limit(1);
+      return row || null;
+    });
     if (!doc) return NextResponse.json({ success: true, migrated: 0, remaining: 0 });
+    const storedContent = doc.content || {};
 
     const body = await request.json().catch(() => ({}));
     const limit = Math.min(10, Math.max(1, Number(body.limit) || 8));
@@ -39,7 +40,7 @@ export async function POST(request) {
     const updates = {};
 
     for (const collection of COLLECTIONS) {
-      const items = Array.isArray(doc[collection]) ? [...doc[collection]] : [];
+      const items = Array.isArray(storedContent[collection]) ? [...storedContent[collection]] : [];
       let changed = false;
       for (let index = 0; index < items.length; index += 1) {
         const oldUrl = items[index]?.image;
@@ -70,13 +71,13 @@ export async function POST(request) {
     }
 
     if (Object.keys(updates).length) {
-      await SiteContent.findOneAndUpdate(
-        { key: "global" },
-        { $set: updates },
-        { new: true, runValidators: true }
-      );
+      await withPostgres(async ({ db }) => {
+        const content = { ...storedContent, ...updates };
+        await db.insert(siteContent).values({ key: "global", content })
+          .onConflictDoUpdate({ target: siteContent.key, set: { content, updatedAt: new Date() } });
+      });
     }
-    const updated = { ...doc, ...updates };
+    const updated = { ...storedContent, ...updates };
     return NextResponse.json({ success: true, migrated, remaining: countRemaining(updated), message: "Cloudinary originals were retained." }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("Cloudinary to R2 migration failed:", error);
