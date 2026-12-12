@@ -59,6 +59,9 @@ export async function POST(request) {
       customMetadata: { originalName: String(file.name || "image").slice(0, 200) },
     });
 
+    const originalUrl = `${getR2PublicUrl()}/${key}`;
+    const optimizedUrl = getOptimizedR2ImageUrl(key);
+
     await withPostgres(async ({ db }) => {
       const [doc] = await db.select().from(siteContent).where(eq(siteContent.key, "global")).limit(1);
       const existing = doc?.content || {};
@@ -71,8 +74,6 @@ export async function POST(request) {
         if (collection !== "services" || !itemId) throw new Error("The selected item no longer exists. Refresh the admin editor and try again.");
       }
 
-      const originalUrl = `${getR2PublicUrl()}/${key}`;
-      const optimizedUrl = getOptimizedR2ImageUrl(key);
       const imageFields = { image: optimizedUrl, originalImage: originalUrl, storageKey: key, publicId: key };
       const updates = {};
 
