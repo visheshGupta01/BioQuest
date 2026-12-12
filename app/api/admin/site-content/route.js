@@ -35,6 +35,10 @@ export async function PUT(request) {
   }
   if (content.contact !== undefined && (!content.contact || typeof content.contact !== "object" || Array.isArray(content.contact))) return fail("Invalid contact information.");
   if (content.healthPackageTable?.rows !== undefined && !Array.isArray(content.healthPackageTable.rows)) return fail("Invalid comparison table rows.");
+  if ((content.healthPackages || []).some((item) => !String(item?.name || "").trim())) return fail("Every health package needs a name.");
+  if (new Set((content.healthPackages || []).map((item) => String(item?.name || "").trim().toLowerCase())).size !== (content.healthPackages || []).length) return fail("Health package names must be unique.");
+  if ((content.services || content.detailedServices || []).some((item) => !String(item?.id || "").trim() || !String(item?.name || "").trim())) return fail("Every diagnostic service needs a unique URL ID and a name.");
+
   try {
     return await withPostgres(async ({ db }) => {
       const saved = await saveStructuredSiteContent(db, content);
