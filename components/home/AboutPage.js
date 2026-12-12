@@ -33,23 +33,10 @@ function Reveal({ children, className = "" }) {
   return <div ref={ref} className={`${styles.reveal} ${shown ? styles.revealed : ""} ${className}`}>{children}</div>;
 }
 
-export default function AboutPage() {
+export default function AboutPage({ initialGallery = [] }) {
   const [activeImage, setActiveImage] = useState(-1);
-  const [labGallery, setLabGallery] = useState([]);
-  const [galleryLoading, setGalleryLoading] = useState(true);
-
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/public/site-content", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((result) => {
-        if (!alive || !result.success) return;
-        const images = (result.content?.aboutGallery || []).filter((item) => item?.image && item?.title);
-        if (images.length) setLabGallery(images);
-      })
-      .catch(() => {}).finally(() => { if (alive) setGalleryLoading(false); });
-    return () => { alive = false; };
-  }, []);
+  const labGallery = initialGallery.filter((item) => item?.image && item?.title);
+  const galleryLoading = false;
   useEffect(() => {
     const onKey = (event) => {
       if (activeImage < 0) return;
