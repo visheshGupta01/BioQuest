@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS service_tests (
 );
 CREATE TABLE IF NOT EXISTS package_service_items (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), package_id uuid NOT NULL REFERENCES health_packages(id) ON DELETE CASCADE,
- name text NOT NULL, display_order integer NOT NULL DEFAULT 0
+ service_id uuid NOT NULL REFERENCES health_service_catalog(id) ON DELETE CASCADE, display_order integer NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS reviews (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, rating integer NOT NULL DEFAULT 5 CHECK (rating BETWEEN 1 AND 5),
