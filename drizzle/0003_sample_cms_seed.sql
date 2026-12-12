@@ -12,6 +12,14 @@
 
 BEGIN;
 
+-- Preserve all package fields present in the source document.
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS short_description text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS category text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS preparation text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS fasting text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS report_time text NOT NULL DEFAULT '';
+ALTER TABLE health_packages ADD COLUMN IF NOT EXISTS terms text NOT NULL DEFAULT '';
+
 CREATE TABLE IF NOT EXISTS sample_data_manifest (
   dataset_key text PRIMARY KEY,
   label text NOT NULL,
@@ -56,13 +64,19 @@ DELETE FROM package_table_settings;
 -- Missing/invalid report times are normalized to a readable "24 hours".
 -- ---------------------------------------------------------------------------
 INSERT INTO health_packages
-  (id, name, price, description, benefits, suitable, duration, image, original_image,
-   storage_key, image_alt, featured, visible, display_order)
+  (id, name, price, description, short_description, category, benefits, suitable, preparation,
+   fasting, report_time, terms, duration, image, original_image, storage_key, image_alt, featured, visible, display_order)
 VALUES
 ('10000000-0000-4000-8000-000000000001','Essential Health Checkup',929,
  'A basic preventive health screening designed to assess general health.',
+ 'SAMPLE SHORT DESCRIPTION: Basic preventive screening for general health.',
+ 'Preventive Health',
  'SAMPLE BENEFITS: General health overview; routine screening; baseline health information.',
  'SAMPLE SUITABILITY: Adults considering a routine preventive health check.',
+ 'SAMPLE PREPARATION: Confirm fasting and preparation requirements with the clinic before the test.',
+ 'SAMPLE: Fasting may be required for selected tests; confirm with the clinic.',
+ '24 hours (sample estimate)',
+ 'SAMPLE TERMS: Package contents, eligibility and price must be confirmed before booking.',
  '30 min',
  'https://assets.bioquestpathlabs.com/cdn-cgi/image/width=1600,quality=85,format=auto/bioquest/packages/3dd11776-2e8f-4e95-84cd-6a1c5a848cfa.jpg',
  'https://assets.bioquestpathlabs.com/bioquest/packages/3dd11776-2e8f-4e95-84cd-6a1c5a848cfa.jpg',
@@ -70,8 +84,14 @@ VALUES
  'SAMPLE IMAGE: Essential Health Checkup package', true, true, 1),
 ('10000000-0000-4000-8000-000000000002','Comprehensive Full Body Checkup',1499,
  'A broader health assessment covering multiple major organ systems.',
+ 'SAMPLE SHORT DESCRIPTION: Broader preventive health assessment.',
+ 'Preventive Health',
  'SAMPLE BENEFITS: Broader routine screening; multiple organ-function markers.',
  'SAMPLE SUITABILITY: Adults seeking a broader preventive screening package.',
+ 'SAMPLE PREPARATION: Confirm fasting and preparation requirements with the clinic before the test.',
+ 'SAMPLE: Fasting may be required for selected tests; confirm with the clinic.',
+ '24 hours (sample estimate)',
+ 'SAMPLE TERMS: Package contents, eligibility and price must be confirmed before booking.',
  '45 min',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648756/bioquest/health-packages/package-00a79cc3-8bd1-42ad-84a4-73fae71e5048.png',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648756/bioquest/health-packages/package-00a79cc3-8bd1-42ad-84a4-73fae71e5048.png',
@@ -79,8 +99,14 @@ VALUES
  'SAMPLE IMAGE: Comprehensive Full Body Checkup package', true, true, 2),
 ('10000000-0000-4000-8000-000000000003','Advanced Wellness Checkup',1999,
  'A preventive package covering nutritional, metabolic and wellness parameters.',
+ 'SAMPLE SHORT DESCRIPTION: Preventive screening including selected wellness markers.',
+ 'Wellness',
  'SAMPLE BENEFITS: Includes selected vitamin and metabolic screening markers.',
  'SAMPLE SUITABILITY: Adults discussing preventive screening with a healthcare professional.',
+ 'SAMPLE PREPARATION: Confirm fasting and preparation requirements with the clinic before the test.',
+ 'SAMPLE: Fasting may be required for selected tests; confirm with the clinic.',
+ '24 hours (sample estimate)',
+ 'SAMPLE TERMS: Package contents, eligibility and price must be confirmed before booking.',
  '45 min',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648761/bioquest/health-packages/package-9aa4fdbb-afdb-4651-a653-b932a7d49be4.png',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648761/bioquest/health-packages/package-9aa4fdbb-afdb-4651-a653-b932a7d49be4.png',
@@ -88,8 +114,14 @@ VALUES
  'SAMPLE IMAGE: Advanced Wellness Checkup package', false, true, 3),
 ('10000000-0000-4000-8000-000000000004','Diabetes Care Package',1199,
  'A specialised screening package for blood sugar assessment and diabetes monitoring.',
+ 'SAMPLE SHORT DESCRIPTION: Selected tests for glucose and metabolic monitoring.',
+ 'Diabetes Care',
  'SAMPLE BENEFITS: Includes selected glucose and metabolic markers.',
  'SAMPLE SUITABILITY: People whose clinician has recommended diabetes-related monitoring.',
+ 'SAMPLE PREPARATION: Confirm fasting requirements and timing with the clinic.',
+ 'SAMPLE: Fasting may be required; confirm with the clinic.',
+ '24 hours (sample estimate)',
+ 'SAMPLE TERMS: Package contents, eligibility and price must be confirmed before booking.',
  '30 min',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648767/bioquest/health-packages/package-1fcc605f-c9bd-44f3-9991-642f82927bde.png',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648767/bioquest/health-packages/package-1fcc605f-c9bd-44f3-9991-642f82927bde.png',
@@ -97,8 +129,14 @@ VALUES
  'SAMPLE IMAGE: Diabetes Care Package', false, true, 4),
 ('10000000-0000-4000-8000-000000000005','Heart Health Checkup',1399,
  'A screening package focused on cardiovascular risk factors and metabolic health.',
+ 'SAMPLE SHORT DESCRIPTION: Selected cardiovascular risk and metabolic markers.',
+ 'Heart Health',
  'SAMPLE BENEFITS: Selected lipid and metabolic markers for clinician review.',
  'SAMPLE SUITABILITY: Adults discussing cardiovascular risk assessment with a clinician.',
+ 'SAMPLE PREPARATION: Confirm fasting requirements and timing with the clinic.',
+ 'SAMPLE: Fasting may be required; confirm with the clinic.',
+ '24 hours (sample estimate)',
+ 'SAMPLE TERMS: Package contents, eligibility and price must be confirmed before booking.',
  '30 min',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648773/bioquest/health-packages/package-d4e969ae-0e9a-4a9f-8476-6c1cfad66104.png',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648773/bioquest/health-packages/package-d4e969ae-0e9a-4a9f-8476-6c1cfad66104.png',
@@ -106,8 +144,14 @@ VALUES
  'SAMPLE IMAGE: Heart Health Checkup package', false, true, 5),
 ('10000000-0000-4000-8000-000000000006','Senior Citizen Health Checkup',1799,
  'A health screening package designed to support older adults.',
+ 'SAMPLE SHORT DESCRIPTION: Selected preventive screening for older adults.',
+ 'Senior Wellness',
  'SAMPLE BENEFITS: Selected routine health markers for discussion with a clinician.',
  'SAMPLE SUITABILITY: Older adults; package selection should be individualized by a clinician.',
+ 'SAMPLE PREPARATION: Confirm fasting and preparation requirements with the clinic before the test.',
+ 'SAMPLE: Fasting may be required for selected tests; confirm with the clinic.',
+ '24 hours (sample estimate)',
+ 'SAMPLE TERMS: Package contents, eligibility and price must be confirmed before booking.',
  '45 min',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648778/bioquest/health-packages/package-c7b969c8-6fe5-4bf7-8bcc-6a83b978bdf5.png',
  'https://res.cloudinary.com/dtcpnc1u0/image/upload/v1796648778/bioquest/health-packages/package-c7b969c8-6fe5-4bf7-8bcc-6a83b978bdf5.png',
